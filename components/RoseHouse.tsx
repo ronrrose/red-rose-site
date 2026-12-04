@@ -58,10 +58,11 @@ export default function RoseHouse() {
 
   // Back on the figure once it is visible again, so keyboard users land where they started.
   useEffect(() => {
-    if (phase === "idle" && returnFocus.current) {
-      returnFocus.current = false;
-      figureRef.current?.focus({ preventScroll: true });
-    }
+    if (phase !== "idle" || !returnFocus.current) return;
+    returnFocus.current = false;
+    // One frame later, once the dialog is gone.
+    const id = requestAnimationFrame(() => figureRef.current?.focus({ preventScroll: true }));
+    return () => cancelAnimationFrame(id);
   }, [phase]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
@@ -153,7 +154,10 @@ export default function RoseHouse() {
   }, [phase]);
 
   const close = useCallback(() => {
-    if (phase !== "playing" && phase !== "ended") return;
+    if (phase === "idle" || phase === "closing") return;
+    // Also works while the doorway is still opening: drop the pending steps first.
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
     const box = boxRef.current;
     videoRef.current?.pause();
     setPhase("closing");
@@ -244,9 +248,11 @@ export default function RoseHouse() {
           type="button"
           onClick={open}
           aria-haspopup="dialog"
-          aria-label="Play Rose's 28 second introduction, with captions. Rose is an AI-generated host."
           className="group absolute inset-x-[6%] bottom-0 top-[5%] rounded-t-full focus-visible:outline-offset-4"
-          style={{ visibility: overlayVisible ? "hidden" : "visible" }}
+          // Opacity, not visibility: the site's reduced-motion rule gives every
+          // property a 0.01ms transition, and a button still "hidden" for that
+          // frame refuses focus when the dialog closes.
+          style={{ opacity: overlayVisible ? 0 : 1, transition: "none" }}
         >
           <span aria-hidden="true" className="rose-floor" />
           <Image
@@ -266,6 +272,8 @@ export default function RoseHouse() {
               <span className="block text-xs text-white/80">28 sec with Rose</span>
             </span>
           </span>
+          {/* The name is the visible text plus this, so it passes WCAG 2.5.3 (label in name). */}
+          <span className="sr-only">. Plays Rose&apos;s introduction with captions. Rose is an AI-generated host.</span>
         </button>
       </div>
       <figcaption className="mt-4 flex items-start gap-2 text-xs text-secondary">

@@ -176,7 +176,7 @@ for (const width of [1024, 1280, 1440]) {
 
 test("homepage Rose doorway: disclosed as AI, opens a labelled dialog, Escape returns focus", async ({ page }) => {
   await page.goto("/");
-  const rose = page.getByRole("button", { name: /Rose's 28 second introduction/ });
+  const rose = page.getByRole("button", { name: /Step inside.*28 sec with Rose.*AI-generated host/ });
   await expect(rose).toBeVisible();
   // The disclosure is in text before anyone presses play.
   await expect(page.getByText(/Rose is Red Rose's AI-generated host, not a real person/)).toBeVisible();
