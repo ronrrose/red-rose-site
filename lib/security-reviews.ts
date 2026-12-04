@@ -1,7 +1,5 @@
 import {
-  ADDRESS_COUNTRY,
-  ADDRESS_LOCALITY,
-  ADDRESS_REGION,
+  POSTAL_ADDRESS_SCHEMA,
   PHONE_SCHEMA,
   SITE_URL,
 } from "@/lib/site-config";
@@ -158,12 +156,7 @@ export function securityReviewsSchema() {
         url: PAGE_URL,
         telephone: PHONE_SCHEMA,
         image: `${SITE_URL}/logo.png`,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: ADDRESS_LOCALITY,
-          addressRegion: ADDRESS_REGION,
-          addressCountry: ADDRESS_COUNTRY,
-        },
+        address: POSTAL_ADDRESS_SCHEMA,
         areaServed: AREA_SERVED,
         description: DESCRIPTION,
         parentOrganization: { "@id": `${SITE_URL}/#organization` },
