@@ -195,3 +195,73 @@
   opacity: 1;
   transform: none;
 }
+
+/* ── Rose, "the house" (components/RoseHouse.tsx) ──
+   The figure is visible at rest; the only idle motion is a slight scale on an
+   element that is already shown, so a restarted animation can never hide it. */
+.rose-arch {
+  border-radius: 9999px 9999px 0 0;
+  background: linear-gradient(#1a0505, #0e0e0f 70%);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  box-shadow: 0 0 120px rgba(239, 68, 68, 0.16), inset 0 0 80px rgba(139, 26, 26, 0.35);
+}
+.rose-arch::before,
+.rose-arch::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 22px);
+}
+.rose-arch::before { left: 0; border-right: 1px solid rgba(239, 68, 68, 0.25); border-radius: 9999px 0 0 0; }
+.rose-arch::after { right: 0; border-radius: 0 9999px 0 0; }
+.rose-floor {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 120%;
+  height: 56px;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(239, 68, 68, 0.35), rgba(139, 26, 26, 0.15) 55%, transparent);
+}
+.rose-figure {
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.55));
+  animation: rose-breathe 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes rose-breathe {
+  0%, 100% { transform: none; }
+  50% { transform: scale(1.006) translateY(-1px); }
+}
+.rose-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: linear-gradient(90deg, #1a0505, #0e0e0f);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rose-ctl {
+  display: inline-flex;
+  height: 44px;
+  width: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+}
+.rose-ctl:hover { background: rgba(0, 0, 0, 0.75); }
+.rose-video::cue {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 17px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rose-figure { animation: none; }
+  .rose-door { transition: none; }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { Link } from "@/i18n/navigation";
-import HeroAva from "@/components/HeroAva";
+import RoseHouse from "@/components/RoseHouse";
 import ServiceCard from "@/components/ServiceCard";
 import TestimonialCard from "@/components/TestimonialCard";
 import CTABanner from "@/components/CTABanner";
@@ -51,7 +51,7 @@ export default function HomeContent() {
       {/*
         Homepage hero, static markup on purpose (see components/Hero.tsx for
         why nothing above the fold animates). One action: book the checkup.
-        Ava is the visual and only plays on a click.
+        Rose, standing in a lit doorway, is the visual and only plays on a click.
       */}
       <section className="relative overflow-hidden pt-28 pb-16 md:pt-40 md:pb-24">
         <div className="absolute inset-0 pointer-events-none hero-glow" />
@@ -87,7 +87,7 @@ export default function HomeContent() {
               </Link>
             </p>
           </div>
-          <HeroAva />
+          <RoseHouse />
         </div>
       </section>
 
