@@ -2,14 +2,14 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 /**
- * Text to speech for Ava, so she answers in the same voice as the recorded
- * greeting instead of the visitor's browser voice.
+ * Text to speech for Rose, so she answers in her own voice instead of the
+ * visitor's browser voice.
  *
  * This endpoint spends money on every call, billed per character, and it is
  * public. That makes it a more attractive target than /api/chat: there is no
  * model to refuse anything, just a meter. So the limits below are deliberately
  * tighter than the chat route's, and the character cap matters as much as the
- * request cap. A reply from Ava is two to four sentences by instruction, so
+ * request cap. A reply from Rose is two to four sentences by instruction, so
  * 900 characters is generous for honest traffic and a hard ceiling for the
  * rest.
  *
@@ -55,10 +55,15 @@ function clientIp(req: Request): string {
  * Resolve which voice to speak with, once per instance.
  *
  * ELEVENLABS_VOICE_ID wins when set. Otherwise the account's own voice list is
- * searched for the one used in the recorded greeting, so the live answer and
- * the greeting match without anyone having to paste an ID anywhere.
+ * searched for a voice named Rose.
+ *
+ * There is deliberately no "any female voice" or "first voice" fallback any
+ * more. The account may still hold Ava's voice (Lauren Parker), and Rose
+ * answering in Ava's voice would be a different woman's voice under Rose's
+ * face. With no Rose voice the route reports no_voice and the page answers in
+ * text only, which is the honest failure.
  */
-const GREETING_VOICE_NAME = "lauren parker";
+const ROSE_VOICE_NAME = "rose";
 let cachedVoiceId: string | null = null;
 
 async function resolveVoiceId(apiKey: string): Promise<string | null> {
@@ -78,17 +83,12 @@ async function resolveVoiceId(apiKey: string): Promise<string | null> {
     const voices = data.voices || [];
     if (voices.length === 0) return null;
 
-    const byName = voices.find(
-      (v) => (v.name || "").trim().toLowerCase() === GREETING_VOICE_NAME
-    );
-    const byFirstName = voices.find((v) =>
-      (v.name || "").toLowerCase().includes("lauren")
-    );
-    const female = voices.find(
-      (v) => (v.labels?.gender || "").toLowerCase() === "female"
-    );
+    const rose =
+      voices.find((v) => (v.name || "").trim().toLowerCase() === ROSE_VOICE_NAME) ||
+      voices.find((v) => /\brose\b/i.test(v.name || ""));
+    if (!rose) return null;
 
-    cachedVoiceId = (byName || byFirstName || female || voices[0]).voice_id;
+    cachedVoiceId = rose.voice_id;
     return cachedVoiceId;
   } catch {
     return null;

@@ -16,7 +16,7 @@ import CTABanner from "@/components/CTABanner";
 import Reveal from "@/components/Reveal";
 import { PHONE_DISPLAY, PHONE_HREF, PRIMARY_CTA_LABEL } from "@/lib/site-config";
 
-/* Tiers: what each includes. No published prices (Ava and the FAQ say the same).
+/* Tiers: what each includes. No published prices (Rose and the FAQ say the same).
    Each practice gets a price after its free IT checkup. ────────────────────────────────────────── */
 const tiers = [
   {

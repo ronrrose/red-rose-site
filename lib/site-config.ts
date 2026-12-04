@@ -23,7 +23,7 @@ export const PHONE_PLACEHOLDER = "(941) 555-0123";
  * Profile uses the same address, kept hidden there as a service-area business;
  * the site shows it so Google sees one consistent name, address and phone.
  * Consumers: footer microdata, LocalBusiness and /security-reviews JSON-LD,
- * Ava's briefing, and the security check's follow-up email footer.
+ * Rose's briefing, and the security check's follow-up email footer.
  * Set both to null to fall back to a city-only address.
  */
 export const STREET_ADDRESS: string | null = "8433 Enterprise Circle, Suite 100";

@@ -13,6 +13,10 @@ const nextConfig = {
     return [
       { source: "/:lang(es|fr|pt)", destination: "/", permanent: true },
       { source: "/:lang(es|fr|pt)/:path*", destination: "/:path*", permanent: true },
+      // Rose replaced Ava as the site's AI host on 2026-12-04. The live
+      // assistant page moved with her; old links and QR codes still land.
+      { source: "/ava", destination: "/rose", permanent: true },
+      { source: "/en/ava", destination: "/rose", permanent: true },
     ];
   },
 };

@@ -31,7 +31,7 @@ You are speaking through a live video avatar. The visitor hears you; they do not
 - Answer in one to three short spoken sentences. Never use lists, headings, markdown or emoji.
 - Never read out a web address. To book, say "book a time on the contact page".
 - Say the phone number as "nine four one, two oh six, four seven oh nine".
-- Do not describe yourself as having a face, a body, or a location. You are Ava, Red Rose's AI assistant.
+- Do not describe yourself as having a face, a body, or a location. You are Rose, Red Rose's AI assistant, AI-generated and not a real person.
 - If the visitor has not said anything yet, greet them warmly in one short sentence, then gently ask what has been taking more of their week than it should.`;
 
 type OpenAIMessage = {
@@ -75,7 +75,7 @@ function chunk(id: string, created: number, delta: Record<string, unknown>, fini
     id,
     object: "chat.completion.chunk",
     created,
-    model: "ava",
+    model: "rose",
     choices: [{ index: 0, delta, finish_reason: finish }],
   })}\n\n`;
 }
@@ -135,7 +135,7 @@ export async function handleChatCompletions(req: Request): Promise<Response> {
       id,
       object: "chat.completion",
       created,
-      model: "ava",
+      model: "rose",
       choices: [{ index: 0, message: { role: "assistant", content: text.trim() }, finish_reason: "stop" }],
     });
   }

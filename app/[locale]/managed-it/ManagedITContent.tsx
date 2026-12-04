@@ -138,7 +138,7 @@ export default function ManagedITContent() {
                   <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-accent text-white text-xs font-bold rounded-full">Most popular</span>
                 )}
                 <h3 className="text-xl font-bold text-ink mb-2">{plan.name}</h3>
-                {/* No published prices, to match Ava and the FAQ: every plan is priced after the free checkup. */}
+                {/* No published prices, to match Rose and the FAQ: every plan is priced after the free checkup. */}
                 <p className="mb-6 text-sm font-semibold text-accent">Priced for your business after a free IT checkup</p>
                 <ul className="space-y-3 flex-1 mb-8">
                   {plan.features.map((f) => (

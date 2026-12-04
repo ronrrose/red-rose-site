@@ -47,10 +47,12 @@ type Phase = "idle" | "listening" | "thinking" | "speaking";
 
 /**
  * A short boomerang loop (forward, then the same frames reversed) rather than
- * the full greeting. Two reasons, both about how it reads rather than how it
+ * the full greeting. Cut from public/rose/rose-intro.mp4, 11.5s to 14.5s, with
+ * the audio dropped; the poster is the loop's own first frame, so resting on
+ * frame zero and showing the poster look identical. Two reasons, both about how it reads rather than how it
  * is built:
  *
- * Looping the 22 second greeting meant a hard cut back to frame zero every
+ * Looping the 28 second greeting meant a hard cut back to frame zero every
  * time, which the eye catches immediately. A boomerang has no seam at all,
  * because the last frame IS the first frame.
  *
@@ -59,11 +61,11 @@ type Phase = "idle" | "listening" | "thinking" | "speaking";
  * the long neck extensions elsewhere in the greeting look theatrical on a
  * three second repeat even though they read fine once.
  */
-const VIDEO_SRC = "/ava-loop.mp4";
-const POSTER_SRC = "/assistant-greeting-poster.jpg";
+const VIDEO_SRC = "/rose/rose-loop.mp4";
+const POSTER_SRC = "/rose/rose-loop-poster.jpg";
 
 /**
- * Ava, answering out loud.
+ * Rose, answering out loud.
  *
  * This is deliberately NOT real-time lip sync. Render based lip sync takes
  * sixty to ninety seconds a clip, so it cannot answer a question, and the
@@ -88,7 +90,7 @@ const POSTER_SRC = "/assistant-greeting-poster.jpg";
  * consent state, browser speech recognition ships audio to the browser
  * vendor's servers, and these visitors run medical practices.
  */
-export default function AvaLive() {
+export default function RoseLive() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
@@ -133,7 +135,7 @@ export default function AvaLive() {
   const speakFallback = useCallback(async (_text: string) => {}, []);
 
   /**
-   * Speak in Ava's own voice, the same one as the recorded greeting.
+   * Speak in Rose's own voice, when one is configured (see /api/speak).
    *
    * If that cannot happen (no key configured, the service is down, rate
    * limited, or the browser refuses to start audio) she answers in text only.
@@ -196,7 +198,7 @@ export default function AvaLive() {
 
         if (!res.ok || !res.body) {
           const j = await res.json().catch(() => null);
-          throw new Error(j?.error || "Ava could not answer just then.");
+          throw new Error(j?.error || "Rose could not answer just then.");
         }
 
         const reader = res.body.getReader();
@@ -309,7 +311,7 @@ export default function AvaLive() {
               ? "Thinking"
               : phase === "speaking"
               ? "Speaking"
-              : "Ava, AI assistant"}
+              : "Rose, AI-generated assistant"}
           </div>
         </div>
 
@@ -356,7 +358,7 @@ export default function AvaLive() {
               type="button"
               onClick={onMicClick}
               disabled={busy}
-              aria-label={phase === "listening" ? "Stop listening" : "Talk to Ava"}
+              aria-label={phase === "listening" ? "Stop listening" : "Talk to Rose"}
               className="shrink-0 rounded-xl border border-line p-2.5 text-secondary transition-colors hover:bg-raised/50 disabled:opacity-40"
             >
               {phase === "listening" ? (
@@ -389,7 +391,7 @@ export default function AvaLive() {
       </div>
 
       <p className="mt-3 text-center text-xs text-faded">
-        Ava is an AI assistant, not a person. Her face is a looping recording,
+        Rose is an AI-generated assistant, not a real person. Her face is a looping recording,
         so her mouth does not form these words. What you say or type is
         processed by our AI and voice providers and may be saved so our team
         can follow up; please don&apos;t share patient information. For

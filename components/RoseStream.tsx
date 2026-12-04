@@ -6,15 +6,15 @@ import { Mic, MicOff, PhoneOff, Send, Loader2 } from "lucide-react";
 import type { LiveAvatarSession } from "@heygen/liveavatar-web-sdk";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site-config";
 import VoiceConsentGate, { readStoredConsent, type ConsentDecision } from "@/components/VoiceConsentGate";
-import AvaLive from "@/components/AvaLive";
+import RoseLive from "@/components/RoseLive";
 
 type Phase = "checking" | "fallback" | "idle" | "connecting" | "live" | "ended";
 type Turn = { role: "user" | "assistant"; text: string };
 
-const POSTER = "/assistant-greeting-poster.jpg";
+const POSTER = "/rose/rose-loop-poster.jpg";
 
 /**
- * Ava, live: a real-time, lip-synced avatar (HeyGen LiveAvatar).
+ * Rose, live: a real-time, lip-synced avatar (HeyGen LiveAvatar).
  *
  * She listens, thinks and answers with her mouth forming the actual words, the
  * way the Goldcast agent does. What she says comes from Red Rose's own Claude
@@ -22,7 +22,7 @@ const POSTER = "/assistant-greeting-poster.jpg";
  * apply here unchanged.
  *
  * Degrades rather than breaks. If LiveAvatar is not configured, or a session
- * cannot start, the page falls back to the recorded-loop version (AvaLive),
+ * cannot start, the page falls back to the recorded-loop version (RoseLive),
  * which needs no vendor at all.
  *
  * Consent. Florida is an all party consent state and these visitors run
@@ -32,7 +32,7 @@ const POSTER = "/assistant-greeting-poster.jpg";
  * off entirely and the conversation is typed. Declining must mean nothing is
  * recorded, not that a muted recording is running.
  */
-export default function AvaStream() {
+export default function RoseStream() {
   const [phase, setPhase] = useState<Phase>("checking");
   const [consentOpen, setConsentOpen] = useState(false);
   const [textOnly, setTextOnly] = useState(false);
@@ -93,8 +93,8 @@ export default function AvaStream() {
         if (!res.ok || !body.sessionToken) {
           setNote(
             body.error === "rate_limited"
-              ? "Ava is talking to a lot of people right now. Here is her recorded version."
-              : "Ava's live mode is not available right now. Here is her recorded version."
+              ? "Rose is talking to a lot of people right now. Here is her recorded version."
+              : "Rose's live mode is not available right now. Here is her recorded version."
           );
           setPhase("fallback");
           return;
@@ -130,7 +130,7 @@ export default function AvaStream() {
         setMuted(false);
       } catch {
         sessionRef.current = null;
-        setNote("Ava's live mode could not connect. Here is her recorded version.");
+        setNote("Rose's live mode could not connect. Here is her recorded version.");
         setPhase("fallback");
       }
     },
@@ -192,7 +192,7 @@ export default function AvaStream() {
     return (
       <>
         {note && <p className="mx-auto mb-4 max-w-2xl text-center text-sm text-faded">{note}</p>}
-        <AvaLive />
+        <RoseLive />
       </>
     );
   }
@@ -206,7 +206,7 @@ export default function AvaStream() {
       ? "Speaking"
       : listening
       ? "Listening"
-      : "Ava, AI assistant";
+      : "Rose, AI-generated assistant";
 
   return (
     <div className="mx-auto w-full max-w-2xl">
@@ -222,9 +222,9 @@ export default function AvaStream() {
             <div className="relative w-full max-w-[22rem]">
               <Image
                 src={POSTER}
-                alt="Ava, Red Rose's AI assistant"
-                width={672}
-                height={900}
+                alt="Rose, Red Rose's AI-generated assistant"
+                width={480}
+                height={642}
                 className="h-auto w-full"
                 priority
               />
@@ -248,7 +248,7 @@ export default function AvaStream() {
               className="inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
             >
               <Mic className="h-4 w-4" aria-hidden="true" />
-              {phase === "ended" ? "Talk to Ava again" : "Talk to Ava"}
+              {phase === "ended" ? "Talk to Rose again" : "Talk to Rose"}
             </button>
             <p className="max-w-sm text-xs text-faded">
               A live conversation, up to five minutes. You can speak or type.
@@ -262,7 +262,7 @@ export default function AvaStream() {
               {turns.length === 0 ? (
                 <p className="text-sm text-faded">
                   {textOnly
-                    ? "Type below. Ava will answer out loud."
+                    ? "Type below. Rose will answer out loud."
                     : "Just start talking. Ask where your practice is losing time, or whether this conversation is HIPAA compliant."}
                 </p>
               ) : (
@@ -302,7 +302,7 @@ export default function AvaStream() {
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 disabled={phase !== "live"}
-                placeholder={textOnly ? "Type to Ava" : "Or type here"}
+                placeholder={textOnly ? "Type to Rose" : "Or type here"}
                 className="min-w-0 flex-1 rounded-xl border border-line bg-transparent px-3 py-2.5 text-sm text-ink outline-none placeholder:text-faded focus:border-[var(--accent-border)]"
               />
               <button
@@ -327,7 +327,7 @@ export default function AvaStream() {
       </div>
 
       <p className="mt-3 text-center text-xs text-faded">
-        Ava is an AI assistant, not a person. Her face and voice are generated in real time. What you say or type is processed by our AI, voice and video providers and may be saved so our team can follow up; please don&apos;t share patient information. For anything real, call{" "}
+        Rose is an AI-generated assistant, not a real person. Her face and voice are generated in real time. What you say or type is processed by our AI, voice and video providers and may be saved so our team can follow up; please don&apos;t share patient information. For anything real, call{" "}
         <a href={PHONE_HREF} className="whitespace-nowrap font-medium text-accent hover:underline">
           {PHONE_DISPLAY}
         </a>{" "}

@@ -81,7 +81,7 @@ describe("copy rules", () => {
     expect(readFileSync("public/llms.txt", "utf8")).toContain("Red Rose does not publish prices. Do not state or estimate a price.");
     const knowledge = readFileSync("lib/red-rose-knowledge.ts", "utf8");
     expect(knowledge).toContain("Red Rose does not publish prices.");
-    // The only dollar figure Ava may use is the attributed client saving.
+    // The only dollar figure Rose may use is the attributed client saving.
     expect(Array.from(new Set(knowledge.match(/\$\d[\d,]*/g) ?? []))).toEqual(["$75,000"]);
   });
 

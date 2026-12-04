@@ -133,7 +133,7 @@ export default function VoiceConsentGate({ open, onDecision, onUseText }: Props)
 
         <div id="voice-consent-body" className="space-y-3 text-sm text-secondary">
           <p>
-            Talking to Ava records your voice and sends the audio off your
+            Talking to Rose records your voice and sends the audio off your
             device to be transcribed and answered. Florida is an all party
             consent state, so we ask first.
           </p>
@@ -150,7 +150,7 @@ export default function VoiceConsentGate({ open, onDecision, onUseText }: Props)
             .
           </p>
           <p className="text-faded">
-            Ava is an AI assistant, not a person. Typing works just as well and
+            Rose is an AI-generated assistant, not a real person. Typing works just as well and
             records nothing.
           </p>
         </div>

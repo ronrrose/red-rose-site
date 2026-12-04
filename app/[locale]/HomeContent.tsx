@@ -71,7 +71,7 @@ export default function HomeContent() {
               automate what matters. Every plan is set up around how your practice runs.
             </p>
             {/* Auto width, centred on phones: a full-width button ran under the
-                floating Ava and accessibility buttons in the bottom corners. */}
+                floating Rose chat and accessibility buttons in the bottom corners. */}
             <Link
               href="/contact"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-700 px-8 py-4 text-lg font-semibold text-white shadow-lg shadow-brand-700/20 transition-all hover:bg-brand-800 active:scale-[.98]"
