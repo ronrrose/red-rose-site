@@ -1,5 +1,5 @@
 import { Resend } from "resend";
-import { BOOKING_URL, CONTACT_EMAIL, PHONE_DISPLAY, PRIMARY_CTA_LABEL, SITE_URL } from "@/lib/site-config";
+import { BOOKING_URL, CONTACT_EMAIL, FULL_ADDRESS, PHONE_DISPLAY, PRIMARY_CTA_LABEL, SITE_URL, STREET_ADDRESS } from "@/lib/site-config";
 import { RESULT_DISCLAIMER, REVIEW_BADGE, type ScanResult } from "@/lib/security-check/types";
 import { QUIZ, scoreQuiz, type QuizAnswers } from "@/lib/security-check/quiz";
 import { OFFERS, REVIEW_CTA_LABEL } from "@/lib/security-check/offers";
@@ -272,7 +272,8 @@ export function followupConfig(): FollowupConfig {
   if (process.env.SECURITY_CHECK_FOLLOWUPS_ENABLED !== "true") {
     return { enabled: false, reason: "SECURITY_CHECK_FOLLOWUPS_ENABLED is not true" };
   }
-  const postal = (process.env.SECURITY_CHECK_POSTAL_ADDRESS ?? "").trim();
+  // CAN-SPAM needs a physical postal address; the office address is the default.
+  const postal = (process.env.SECURITY_CHECK_POSTAL_ADDRESS ?? "").trim() || (STREET_ADDRESS ? `Red Rose Technologies LLC, ${FULL_ADDRESS}` : "");
   if (postal.length < 10) return { enabled: false, reason: "SECURITY_CHECK_POSTAL_ADDRESS is not set" };
   // Unsubscribe links are signed only with the dedicated secret; no links, no marketing mail.
   if (!hasDedicatedSecret()) return { enabled: false, reason: "SECURITY_CHECK_SECRET is not set" };

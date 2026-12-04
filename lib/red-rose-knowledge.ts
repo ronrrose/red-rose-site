@@ -1,7 +1,6 @@
 import {
-  ADDRESS_LOCALITY,
-  ADDRESS_REGION,
   CONTACT_EMAIL,
+  FULL_ADDRESS,
   PHONE_DISPLAY,
   SERVICE_AREA_LINE,
 } from "@/lib/site-config";
@@ -24,7 +23,7 @@ export function buildKnowledgeBase(): string {
   return `
 # Red Rose Technologies LLC
 
-Location: ${ADDRESS_LOCALITY}, ${ADDRESS_REGION}. ${SERVICE_AREA_LINE}
+Location: ${FULL_ADDRESS}. ${SERVICE_AREA_LINE}
 Phone: ${PHONE_DISPLAY}
 Email: ${CONTACT_EMAIL}
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { ADDRESS_LOCALITY, ADDRESS_REGION, PHONE_DISPLAY, PHONE_HREF } from "@/lib/site-config";
+import { ADDRESS_LOCALITY, ADDRESS_REGION, PHONE_DISPLAY, PHONE_HREF, POSTAL_CODE, STREET_ADDRESS } from "@/lib/site-config";
 import { POSITIONING } from "@/lib/positioning";
 import TrustStrip from "@/components/TrustStrip";
 
@@ -40,9 +40,22 @@ export default function Footer() {
             <div className="flex items-start gap-3 text-faded text-sm" itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
               <MapPin className="w-4 h-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
               <span>
+                {STREET_ADDRESS && (
+                  <>
+                    <span itemProp="streetAddress">{STREET_ADDRESS}</span>
+                    <br />
+                  </>
+                )}
                 <span itemProp="addressLocality">{ADDRESS_LOCALITY}</span>,{" "}
                 <span itemProp="addressRegion">{ADDRESS_REGION}</span>
-                {" | Serving Clients Nationwide"}
+                {POSTAL_CODE && (
+                  <>
+                    {" "}
+                    <span itemProp="postalCode">{POSTAL_CODE}</span>
+                  </>
+                )}
+                <br />
+                Serving clients nationwide
               </span>
             </div>
           </div>

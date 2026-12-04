@@ -19,17 +19,34 @@ export const PHONE_SCHEMA = "+1-941-206-4709";
 export const PHONE_PLACEHOLDER = "(941) 555-0123";
 
 /* ── Address ──────────────────────────────────────────────────────────────
- * No street address is published yet. A Lakewood Ranch office address will be
- * added once the lease is active: set STREET_ADDRESS and POSTAL_CODE below and
- * every consumer (footer microdata, LocalBusiness JSON-LD) picks them up.
- * Leave them null to publish a city-only address.
+ * The Lakewood Ranch office (Ron's workspace at Suite 100). The Google Business
+ * Profile uses the same address, kept hidden there as a service-area business;
+ * the site shows it so Google sees one consistent name, address and phone.
+ * Consumers: footer microdata, LocalBusiness and /security-reviews JSON-LD,
+ * Ava's briefing, and the security check's follow-up email footer.
+ * Set both to null to fall back to a city-only address.
  */
-export const STREET_ADDRESS: string | null = null;
-export const POSTAL_CODE: string | null = null;
+export const STREET_ADDRESS: string | null = "8433 Enterprise Circle, Suite 100";
+export const POSTAL_CODE: string | null = "34202";
 
 export const ADDRESS_LOCALITY = "Lakewood Ranch";
 export const ADDRESS_REGION = "FL";
 export const ADDRESS_COUNTRY = "US";
+
+/** "8433 Enterprise Circle, Suite 100, Lakewood Ranch, FL 34202", or city and state only. */
+export const FULL_ADDRESS = [STREET_ADDRESS, `${ADDRESS_LOCALITY}, ${ADDRESS_REGION}${POSTAL_CODE ? ` ${POSTAL_CODE}` : ""}`]
+  .filter(Boolean)
+  .join(", ");
+
+/** schema.org PostalAddress for every JSON-LD block, so they never disagree. */
+export const POSTAL_ADDRESS_SCHEMA = {
+  "@type": "PostalAddress",
+  ...(STREET_ADDRESS ? { streetAddress: STREET_ADDRESS } : {}),
+  addressLocality: ADDRESS_LOCALITY,
+  addressRegion: ADDRESS_REGION,
+  ...(POSTAL_CODE ? { postalCode: POSTAL_CODE } : {}),
+  addressCountry: ADDRESS_COUNTRY,
+} as const;
 
 /** The single line shown in the site footer. */
 export const SERVICE_AREA_LINE =

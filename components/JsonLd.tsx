@@ -1,7 +1,5 @@
 import {
-  ADDRESS_COUNTRY,
-  ADDRESS_LOCALITY,
-  ADDRESS_REGION,
+  POSTAL_ADDRESS_SCHEMA,
   PHONE_SCHEMA,
   PROFILE_URLS,
   SITE_URL,
@@ -23,12 +21,7 @@ export default function JsonLd() {
         telephone: PHONE_SCHEMA,
         email: "info@redrosetechnologies.com",
         priceRange: "$$",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: ADDRESS_LOCALITY,
-          addressRegion: ADDRESS_REGION,
-          addressCountry: ADDRESS_COUNTRY,
-        },
+        address: POSTAL_ADDRESS_SCHEMA,
         areaServed: [
           { "@type": "City", name: "Lakewood Ranch" },
           { "@type": "City", name: "Bradenton" },
