@@ -173,3 +173,22 @@ for (const width of [1024, 1280, 1440]) {
     expect({ scrolled, offenders }).toEqual({ scrolled: 0, offenders: [] });
   });
 }
+
+test("homepage Rose doorway: disclosed as AI, opens a labelled dialog, Escape returns focus", async ({ page }) => {
+  await page.goto("/");
+  const rose = page.getByRole("button", { name: /Step inside.*28 sec with Rose.*AI-generated host/ });
+  await expect(rose).toBeVisible();
+  // The disclosure is in text before anyone presses play.
+  await expect(page.getByText(/Rose is Red Rose's AI-generated host, not a real person/)).toBeVisible();
+
+  await rose.click();
+  const dialog = page.getByRole("dialog", { name: /Rose's introduction, AI-generated video/ });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText("AI-generated", { exact: true })).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Close video" })).toBeFocused();
+  expect(await axe(page)).toEqual([]);
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(rose).toBeFocused();
+});

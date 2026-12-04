@@ -6,9 +6,9 @@ import { useTranslations } from "next-intl";
 import { Play, Phone } from "lucide-react";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site-config";
 
-const VIDEO_SRC = "/assistant-greeting.mp4";
-const CAPTIONS_SRC = "/assistant-greeting.vtt";
-const POSTER_SRC = "/assistant-greeting-poster.jpg";
+const VIDEO_SRC = "/rose/rose-intro.mp4";
+const CAPTIONS_SRC = "/rose/rose-intro.vtt";
+const POSTER_SRC = "/rose/rose-intro-poster.jpg";
 
 /**
  * A pre-rendered introduction from the Red Rose AI assistant, shown on the
