@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from "crypto";
 
 /**
- * Server side plumbing for Ava's live, lip-synced avatar (HeyGen LiveAvatar).
+ * Server side plumbing for Rose's live, lip-synced avatar (HeyGen LiveAvatar).
  *
  * The division of labour:
  * - LiveAvatar owns the face, the lip sync, speech recognition and the
@@ -15,6 +15,18 @@ import { createHmac, timingSafeEqual } from "crypto";
  * Only LIVEAVATAR_API_KEY is required. Everything else LiveAvatar needs (the
  * secret it calls back with, the LLM configuration) is provisioned from it on
  * first use, so nobody has to paste IDs between dashboards.
+ *
+ * Environment (all server side, set in Vercel):
+ * - LIVEAVATAR_API_KEY (or HEYGEN_LIVEAVATAR_API_KEY): required. Without it
+ *   the page uses the recorded-loop fallback and nothing is billed.
+ * - LIVEAVATAR_AVATAR_ID: optional. Pins Rose's avatar. Without it the
+ *   account's active avatars are searched for one named Rose.
+ * - LIVEAVATAR_VOICE_ID: optional. A LiveAvatar voice ID (from GET /v1/voices),
+ *   which is not the same thing as a HeyGen studio voice ID. Without it the
+ *   avatar's own voice is used, then an account voice named Rose.
+ * - LIVEAVATAR_LLM_CONFIG_ID: optional. Skips provisioning the LLM config.
+ * - LIVEAVATAR_PUBLIC_ORIGIN: optional. The origin LiveAvatar calls back to.
+ * - LIVEAVATAR_SANDBOX=true: optional. Sandbox sessions for testing.
  */
 
 const API = "https://api.liveavatar.com";
@@ -41,6 +53,8 @@ export function readLiveAvatarKey(): string | undefined {
  * reusing records holding the old bearer.
  */
 export function llmBearer(apiKey: string): string {
+  // The context string predates Rose. It is kept as is: changing it would
+  // rotate the bearer for no gain.
   return createHmac("sha256", apiKey).update("red-rose-ava-llm-v1").digest("hex");
 }
 
@@ -93,14 +107,14 @@ async function ensureLlmConfiguration(apiKey: string): Promise<string> {
   if (cachedLlmConfigId) return cachedLlmConfigId;
 
   const tag = bearerTag(apiKey);
-  const displayName = `Red Rose Ava (Claude) ${tag}`;
+  const displayName = `Red Rose Rose (Claude) ${tag}`;
 
   const existing =
     (await la<{ id: string; display_name: string }[]>(apiKey, "/v1/llm-configurations")) || [];
   const found = existing.find((c) => c.display_name === displayName);
   if (found) return (cachedLlmConfigId = found.id);
 
-  const secretName = `red-rose-ava-llm-${tag}`;
+  const secretName = `red-rose-rose-llm-${tag}`;
   const secrets =
     (await la<{ id: string; secret_name: string }[]>(apiKey, "/v1/secrets")) || [];
   let secretId = secrets.find((s) => s.secret_name === secretName)?.id;
@@ -124,7 +138,7 @@ async function ensureLlmConfiguration(apiKey: string): Promise<string> {
     method: "POST",
     body: JSON.stringify({
       display_name: displayName,
-      model_name: "ava",
+      model_name: "rose",
       secret_id: secretId,
       base_url: `${PUBLIC_ORIGIN}/api/liveavatar/llm`,
     }),
@@ -145,47 +159,48 @@ type Avatar = {
 
 let cachedAvatar: Avatar | null = null;
 
+/** "Rose", "Rose v2", "Red Rose Rose"; not "Roseanne" and not "Ava". */
+export function isRoseName(name: string | undefined | null): boolean {
+  return /\brose\b/i.test((name || "").replace(/\bred rose\b/gi, " "));
+}
+
 /**
- * Ava's own avatar, never a stock one.
+ * Rose's own avatar, never a stock one and never Ava.
  *
  * A stock LiveAvatar face would be a different woman from the one in the
- * greeting and on the chat button. So this only ever uses an avatar in Red
- * Rose's own account, preferring one named Ava, and reports "no_avatar"
- * rather than quietly substituting a stranger.
+ * homepage greeting and on the chat button. So this only uses an avatar in
+ * Red Rose's own account whose name contains "Rose" (or the one pinned by
+ * LIVEAVATAR_AVATAR_ID), and reports "no_avatar" rather than substituting
+ * someone else. In particular an older avatar of Ava must never answer as
+ * Rose, which is why there is no "first avatar in the account" fallback.
  */
 async function resolveAvatar(apiKey: string): Promise<Avatar | null> {
   if (cachedAvatar) return cachedAvatar;
   const forced = process.env.LIVEAVATAR_AVATAR_ID;
   if (forced) {
     const a = await la<Avatar>(apiKey, `/v1/avatars/${encodeURIComponent(forced)}`);
-    return (cachedAvatar = a ? a : { id: forced, name: "Ava" });
+    return (cachedAvatar = a ? a : { id: forced, name: "Rose" });
   }
   const page = await la<{ results: Avatar[] }>(apiKey, "/v1/avatars?page_size=100");
   const mine = (page?.results || []).filter((a) => (a.status || "ACTIVE") === "ACTIVE");
-  const ava = mine.find((a) => /\bava\b/i.test(a.name)) || mine[0] || null;
-  return (cachedAvatar = ava);
+  const rose = mine.find((a) => isRoseName(a.name)) || null;
+  return (cachedAvatar = rose);
 }
 
 async function resolveVoiceId(apiKey: string, avatar: Avatar): Promise<string | undefined> {
   if (process.env.LIVEAVATAR_VOICE_ID) return process.env.LIVEAVATAR_VOICE_ID;
   if (avatar.default_voice?.id) return avatar.default_voice.id;
 
-  // Image avatars ship without a voice, so one has to be chosen. Prefer the
-  // account's own voices (a bound ElevenLabs voice lands here), then a public
-  // female English voice.
-  for (const voiceType of ["private", "public"] as const) {
-    const page = await la<{ results: { id: string; name: string; language: string; gender: string }[] }>(
-      apiKey,
-      `/v1/voices?voice_type=${voiceType}&page_size=100`
-    ).catch(() => null);
-    const voices = page?.results || [];
-    const pick =
-      voices.find((v) => /lauren|ava/i.test(v.name)) ||
-      voices.find((v) => /female/i.test(v.gender) && /^en/i.test(v.language)) ||
-      (voiceType === "private" ? voices[0] : undefined);
-    if (pick) return pick.id;
-  }
-  return undefined;
+  // Image avatars ship without a voice, so one has to be found: an account
+  // voice named Rose (an imported ElevenLabs, Fish Audio or Cartesia voice
+  // lands in the private list). No stock voice is substituted. Without a
+  // Rose voice no session is started and the page uses the recorded fallback,
+  // rather than putting a stranger's voice in Rose's mouth.
+  const page = await la<{ results: { id: string; name: string }[] }>(
+    apiKey,
+    "/v1/voices?voice_type=private&page_size=100"
+  ).catch(() => null);
+  return (page?.results || []).find((v) => isRoseName(v.name))?.id;
 }
 
 /* ── Session token ──────────────────────────────────────────────────── */
@@ -201,6 +216,7 @@ export async function createSessionToken(apiKey: string): Promise<{ sessionToken
     ensureLlmConfiguration(apiKey),
     resolveVoiceId(apiKey, avatar),
   ]);
+  if (!voiceId) throw new LiveAvatarError("no_voice", 409, "");
 
   const data = await la<{ session_id: string; session_token: string }>(apiKey, "/v1/sessions/token", {
     method: "POST",
@@ -213,7 +229,7 @@ export async function createSessionToken(apiKey: string): Promise<{ sessionToken
       llm_configuration_id: llmConfigId,
       video_settings: { quality: "high", encoding: "H264" },
       avatar_persona: {
-        ...(voiceId ? { voice_id: voiceId } : {}),
+        voice_id: voiceId,
         language: "en",
       },
     }),

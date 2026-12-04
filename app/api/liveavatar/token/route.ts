@@ -1,4 +1,4 @@
-import { createSessionToken, LiveAvatarError, readLiveAvatarKey } from "@/lib/liveavatar";
+import { createSessionToken, isRoseName, LiveAvatarError, readLiveAvatarKey } from "@/lib/liveavatar";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -46,10 +46,11 @@ function clientIp(req: Request): string {
 /**
  * Lets the page decide, without spending anything, whether to offer live mode.
  *
- * With ?check=1 it also confirms the setup end to end: that the key is valid
- * and an avatar of Ava exists in the account. Listing avatars is free, but it
- * is a network call, so it only runs on request rather than on every page view.
- * Reports booleans and the avatar's name only, never any credential.
+ * With ?check=1 it also confirms the setup end to end: that the key is valid,
+ * an avatar of Rose exists in the account, and so does a voice named Rose
+ * (needed for an image avatar, which has no voice of its own). Listing is
+ * free, but it is a network call, so it only runs on request rather than on
+ * every page view. Reports booleans and names only, never any credential or ID.
  */
 export async function GET(req: Request) {
   const apiKey = readLiveAvatarKey();
@@ -65,12 +66,23 @@ export async function GET(req: Request) {
     if (!res.ok) return Response.json({ configured, keyValid: false, upstream: res.status });
     const json = (await res.json()) as { data?: { results?: { name: string; status?: string }[] } };
     const active = (json.data?.results || []).filter((a) => (a.status || "ACTIVE") === "ACTIVE");
-    const ava = active.find((a) => /\bava\b/i.test(a.name)) || active[0];
+    const rose = active.find((a) => isRoseName(a.name));
+    const voices = await fetch("https://api.liveavatar.com/v1/voices?voice_type=private&page_size=100", {
+      headers: { "X-API-KEY": apiKey!, Accept: "application/json" },
+      cache: "no-store",
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null) as { data?: { results?: { name: string }[] } } | null;
+    const voiceNames = (voices?.data?.results || []).map((v) => v.name);
     return Response.json({
       configured,
       keyValid: true,
-      avatar: ava ? ava.name : null,
+      avatar: rose ? rose.name : null,
+      avatarPinned: !!process.env.LIVEAVATAR_AVATAR_ID,
+      roseVoice: voiceNames.find((n) => isRoseName(n)) || null,
+      voicePinned: !!process.env.LIVEAVATAR_VOICE_ID,
       avatarsInAccount: (json.data?.results || []).map((a) => `${a.name} (${a.status || "?"})`),
+      privateVoicesInAccount: voiceNames,
     });
   } catch {
     return Response.json({ configured, keyValid: false });
@@ -92,11 +104,11 @@ export async function POST(req: Request) {
     // Report which step failed, never any credential. These codes are what
     // makes a failed live session diagnosable from the outside.
     if (e instanceof LiveAvatarError) {
-      const reason = e.message === "no_avatar" ? "no_avatar" : "upstream";
+      const reason = e.message === "no_avatar" || e.message === "no_voice" ? e.message : "upstream";
       console.error("liveavatar token failed:", e.message, e.status, e.detail.slice(0, 500));
       return Response.json(
         { error: reason, step: e.message, upstream: e.status },
-        { status: reason === "no_avatar" ? 409 : 502 }
+        { status: reason === "upstream" ? 502 : 409 }
       );
     }
     console.error("liveavatar token failed:", e);

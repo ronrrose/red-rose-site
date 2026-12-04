@@ -31,7 +31,7 @@ const GREETING: Message = {
   id: 0,
   role: "assistant",
   content:
-    "Hi, I'm Ava, Red Rose's AI assistant. Running a practice is hard enough without technology working against you. What has been taking more of your week than it should?",
+    "Hi, I'm Rose, Red Rose's AI assistant. Running a practice is hard enough without technology working against you. What has been taking more of your week than it should?",
 };
 
 export default function ChatWidget() {
@@ -124,13 +124,14 @@ export default function ChatWidget() {
     <ExpandableChat
       size="lg"
       position="bottom-right"
-      /* Ava's own face rather than a generic robot glyph. The button is the
+      /* Rose's own face rather than a generic robot glyph. The button is the
          first thing a visitor sees, and the same face greets them on the
-         contact page, so the two should match. It is still labelled as the
-         AI assistant everywhere it speaks. */
+         homepage and the contact page, so they should match. The crop comes
+         from the brand kit master (rose-brand-face/rose-master.png). She is
+         still labelled as an AI-generated assistant everywhere she speaks. */
       icon={
         <Image
-          src="/ava-face.jpg"
+          src="/rose/rose-face.jpg"
           alt=""
           width={56}
           height={56}
@@ -143,6 +144,9 @@ export default function ChatWidget() {
         <p className="text-sm text-muted-foreground">
           IT, security and automation questions, answered
         </p>
+        <p className="text-xs text-muted-foreground">
+          Rose is our AI-generated assistant, not a real person.
+        </p>
       </ExpandableChatHeader>
 
       <ExpandableChatBody>
@@ -152,13 +156,12 @@ export default function ChatWidget() {
               key={message.id}
               variant={message.role === "user" ? "sent" : "received"}
             >
-              {/* Ava's face beside her own messages. The initials were a
-                  placeholder from before she had one, and they left the chat
-                  the only place on the site where she is faceless. The
-                  fallback still reads RR if the image cannot load. */}
+              {/* Rose's face beside her own messages, so the chat is not the
+                  only place on the site where she is faceless. The fallback
+                  still reads RR if the image cannot load. */}
               <ChatBubbleAvatar
                 className="h-8 w-8 shrink-0"
-                src={message.role === "user" ? undefined : "/ava-face.jpg"}
+                src={message.role === "user" ? undefined : "/rose/rose-face.jpg"}
                 fallback={message.role === "user" ? "You" : "RR"}
               />
               <ChatBubbleMessage

@@ -202,7 +202,7 @@ describe("site-wide positioning", () => {
     }
   });
 
-  it("teaches Ava the service with the exact CVP wording and no price", () => {
+  it("teaches Rose the service with the exact CVP wording and no price", () => {
     const k = readFileSync("lib/red-rose-knowledge.ts", "utf8").replace(/\s+/g, " ");
     expect(k).toContain("AI-Assisted Security Reviews");
     expect(k).toContain(CVP);
