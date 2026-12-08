@@ -11,7 +11,7 @@ import fixture from "./fixtures/scan-result.json";
  * results, lead form and quiz states are tested without touching the network.
  */
 
-const PAGES = ["/", "/about", "/contact", "/privacy", "/dental", "/free-security-check", "/security-reviews"];
+const PAGES = ["/", "/managed-it", "/credits", "/about", "/contact", "/privacy", "/dental", "/free-security-check", "/security-reviews"];
 
 /**
  * Below-the-fold sections fade in on scroll (components/Reveal.tsx) and sit
@@ -127,22 +127,28 @@ test("security reviews: static hero, booking link, six FAQs and matching FAQPage
   expect(faq.mainEntity.map((e: { name: string; acceptedAnswer: { text: string } }) => ({ q: e.name, a: e.acceptedAnswer.text }))).toEqual(visible);
 });
 
-test("trust strip: three text items, no images, in the footer and below the homepage hero", async ({ page }) => {
-  await page.goto("/");
+test("trust strip: three text items, no images, in the footer of the classic pages", async ({ page }) => {
+  await page.goto("/about");
   const items = ["Microsoft Partner (6963034)", "Verified in Anthropic's Cyber Verification Program (Defense Access)", "HIPAA-focused MSP for healthcare and nonprofits"];
-  for (const strip of [page.locator("main section[aria-label=Credentials]").first(), page.locator("footer ul[aria-label=Credentials]")]) {
-    await expect(strip.locator("li")).toHaveText(items);
-    await expect(strip.locator("img, svg")).toHaveCount(0);
-  }
-  // Right below the hero: the strip is the second section in main.
-  await expect(page.locator("main > section").nth(1)).toHaveAttribute("aria-label", "Credentials");
+  const strip = page.locator("footer ul[aria-label=Credentials]");
+  await expect(strip.locator("li")).toHaveText(items);
+  await expect(strip.locator("img, svg")).toHaveCount(0);
+});
+
+test("homepage credentials: Ron's list carries the exact program phrase and the Partner ID, as text", async ({ page }) => {
+  await page.goto("/");
+  const ron = page.locator("#ron");
+  await expect(ron).toContainText("Verified in Anthropic's Cyber Verification Program (Defense Access)");
+  await expect(ron).toContainText("Partner ID 6963034");
+  await expect(ron).toContainText("HIPAA Security Specialist");
 });
 
 for (const width of [1024, 1280, 1440]) {
   test(`nav labels stay on one line at ${width}`, async ({ page }, info) => {
     test.skip(info.project.name !== "desktop-1440", "sets its own viewport; once is enough");
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
+    // The classic nav (every page but the redesigned home, /managed-it and /credits).
+    await page.goto("/about");
     // The first lg:flex group holds the page links; the second is the phone and CTA.
     const links = page.locator('nav[aria-label="Main navigation"] .lg\\:flex').first().locator("a");
     await expect(links).toHaveCount(8);
@@ -174,21 +180,36 @@ for (const width of [1024, 1280, 1440]) {
   });
 }
 
-test("homepage Rose doorway: disclosed as AI, opens a labelled dialog, Escape returns focus", async ({ page }) => {
+test("homepage Rose: disclosed as AI before play, plays her captioned tour in place, pauses, passes axe", async ({ page }) => {
   await page.goto("/");
-  const rose = page.getByRole("button", { name: /Step inside.*28 sec with Rose.*AI-generated host/ });
-  await expect(rose).toBeVisible();
-  // The disclosure is in text before anyone presses play.
-  await expect(page.getByText(/Rose is Red Rose's AI-generated host, not a real person/)).toBeVisible();
+  const hero = page.locator("[data-rose]");
+  // The disclosure is in text and in the picture's name before anyone presses play.
+  await expect(hero.getByText("Rose, AI-generated host", { exact: true })).toBeVisible();
+  await expect(hero.getByRole("img", { name: /AI-generated host/ })).toBeVisible();
 
-  await rose.click();
-  const dialog = page.getByRole("dialog", { name: /Rose's introduction, AI-generated video/ });
-  await expect(dialog).toBeVisible();
-  await expect(dialog.getByText("AI-generated", { exact: true })).toBeVisible();
-  await expect(dialog.getByRole("button", { name: "Close video" })).toBeFocused();
+  await hero.getByRole("button", { name: "Play the tour" }).click();
+  const film = hero.locator("video");
+  await expect.poll(() => film.evaluate((v) => (v as HTMLVideoElement).currentTime), { timeout: 15_000 }).toBeGreaterThan(0.5);
+  await expect(film.locator("track[kind=captions]")).toHaveCount(1);
   expect(await axe(page)).toEqual([]);
 
-  await page.keyboard.press("Escape");
-  await expect(dialog).toBeHidden();
-  await expect(rose).toBeFocused();
+  await hero.getByRole("button", { name: "Pause" }).click();
+  await expect.poll(() => film.evaluate((v) => (v as HTMLVideoElement).paused)).toBe(true);
 });
+
+for (const width of [1024, 1280, 1440]) {
+  test(`redesign nav fits on one line at ${width}`, async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop-1440", "sets its own viewport; once is enough");
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ["/", "/managed-it"]) {
+      await page.goto(path);
+      const links = page.locator("header.nav .nav__links > .nav__item > a.nav__link");
+      await expect(links).toHaveCount(4);
+      for (const h of await links.evaluateAll((as) => as.map((a) => a.getBoundingClientRect().height))) expect(h).toBeLessThan(40);
+      const lastRight = await links.last().evaluate((a) => a.getBoundingClientRect().right);
+      const ctaLeft = await page.locator("header.nav .nav__actions").evaluate((d) => d.getBoundingClientRect().left);
+      expect(lastRight).toBeLessThanOrEqual(ctaLeft);
+      expect(await sideways(page)).toBe(0);
+    }
+  });
+}

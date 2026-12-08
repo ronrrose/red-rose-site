@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import LocaleLayout from "./[locale]/layout";
-import NotFound from "./[locale]/not-found";
+import LocaleLayout from "./[locale]/(classic)/layout";
+import NotFound from "./[locale]/(classic)/not-found";
 
 /**
  * 404 for requests the locale middleware never sees (paths with a file

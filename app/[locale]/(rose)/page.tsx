@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import { localeAlternates, pageOpenGraph } from "@/lib/metadata";
-import HomeContent from "./HomeContent";
 import type { Locale } from "@/i18n/config";
+import RosePage from "@/components/rose/RosePage";
+import html from "@/content/rose/home.html";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { locale: Locale };
-}): Promise<Metadata> {
+// Title and description are unchanged from the previous homepage (they carry its search ranking).
+export async function generateMetadata({ params }: { params: { locale: Locale } }): Promise<Metadata> {
   return {
     title: { absolute: "Red Rose Technologies | Managed IT & Cybersecurity for Medical and Dental Practices" },
     description:
@@ -22,5 +20,5 @@ export async function generateMetadata({
 }
 
 export default function HomePage() {
-  return <HomeContent />;
+  return <RosePage html={html} />;
 }

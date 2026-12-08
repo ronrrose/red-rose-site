@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site-config";
 import { POSITIONING_DESCRIPTION } from "@/lib/positioning";
-import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
@@ -60,6 +59,8 @@ export const metadata: Metadata = {
   },
 };
 
+// No stylesheet here: the (classic) group and /admin import globals.css (Tailwind),
+// the (rose) group loads its own design system from public/assets.
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {

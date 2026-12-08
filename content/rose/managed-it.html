@@ -1,0 +1,348 @@
+<style>
+  .nav__logo img { width: 36px; height: 36px; }
+  .door-tag { display: inline-flex; align-items: center; gap: 8px; }
+  .door-tag b { font-weight: 600; color: var(--p-accent); }
+  #watch .frame img { object-position: 50% 45%; }
+  #testing .frame img { object-position: 50% 40%; }
+  .plans { align-items: stretch; }
+  .plans .card--plan { display: flex; flex-direction: column; }
+  .plans .card--plan .btn { margin-top: auto; }
+  .plans .t-small { margin: 0; }
+  /* the docked Rose (same as the home page): her head and shoulders rise out of a red disc, bottom right */
+  .rose-dock { position: fixed; z-index: 40; right: 24px; bottom: 24px; display: flex; align-items: flex-end; gap: 12px; pointer-events: none;
+    opacity: 0; transform: translateY(16px); transition: opacity .4s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1); }
+  .rose-dock.is-on { opacity: 1; transform: none; }
+  .rose-dock.is-on > * { pointer-events: auto; }
+  .rose-dock__say { max-width: 260px; padding: 12px 14px; border-radius: 16px 16px 4px 16px; background: #fff; color: var(--p-ink); font-size: 15px; line-height: 1.4;
+    border: 1px solid rgb(26 3 6 / .08); box-shadow: 0 14px 32px -16px rgb(26 3 6 / .4); display: grid; gap: 10px; margin-bottom: 18px; }
+  .rose-dock__say[hidden] { display: none; }
+  .rose-dock__say p { margin: 0; }
+  .rose-dock__tag { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--p-muted); }
+  .rose-dock__tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--p-accent); }
+  .rose-dock .rose__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rose-dock .rose__actions .btn { height: 36px; font-size: 14px; padding-inline: 12px; }
+  .rose-dock__me { position: relative; width: 96px; height: 140px; border: 0; padding: 0; background: none; cursor: pointer; flex: none; }
+  .rose-dock__me::before { content: ""; position: absolute; left: 0; bottom: 0; width: 96px; height: 96px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 30%, #b12a2a, #5a0f12 70%, #1a0306); box-shadow: 0 12px 28px -10px rgb(26 3 6 / .55), inset 0 0 0 1px rgb(255 255 255 / .12); }
+  .rose-dock__me img { position: absolute; left: -6px; bottom: 0; width: 108px; height: 140px; object-fit: cover; object-position: 50% 0;
+    -webkit-mask: radial-gradient(circle 48px at 50% calc(100% - 48px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat;
+            mask: radial-gradient(circle 48px at 50% calc(100% - 48px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat; }
+  .rose-dock__me:hover img, .rose-dock__me:focus-visible img { transform: translateY(-2px); transition: transform .3s cubic-bezier(.22,1,.36,1); }
+  .rose-dock__me:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 4px; border-radius: 50%; }
+  .rose-dock__close { position: absolute; right: -6px; top: 34px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: #fff; color: var(--p-ink);
+    box-shadow: 0 2px 8px rgb(26 3 6 / .25); font-size: 14px; line-height: 24px; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .rose-dock { transition: opacity .2s; transform: none; } }
+  @media (max-width: 639px) {
+    .nav__bar > .nav__logo .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .rose-dock { right: 16px; bottom: 16px; }
+    .rose-dock__say { max-width: 200px; }
+    .rose-dock__me { width: 76px; height: 112px; } .rose-dock__me::before { width: 76px; height: 76px; }
+    .rose-dock__me img { left: -4px; width: 84px; height: 112px;
+      -webkit-mask: radial-gradient(circle 38px at 50% calc(100% - 38px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat;
+              mask: radial-gradient(circle 38px at 50% calc(100% - 38px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat; }
+  }
+</style>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="/"><img src="/img/logo-160.png" alt="" width="36" height="36"><span class="nav__name">Red Rose Technologies</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="/#doors" aria-current="page">Services <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Three teams</p>
+              <a href="/#doors">Red Rose Studio<span>Websites and marketing</span></a>
+              <a href="/managed-it" aria-current="page">Red Rose Shield<span>IT, security and HIPAA</span></a>
+              <a href="/#doors">Red Rose Labs<span>AI and automation</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Shield</p>
+              <a href="#included">What's included<span>Help desk to backups</span></a>
+              <a href="#testing">Security testing<span>Penetration tests and reviews</span></a>
+              <a href="#plans">Plans<span>Priced after your checkup</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="/#start">How we start</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#results">Results</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#ron">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#checkup">Book a free IT checkup</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Red Rose Shield, the IT and security team</p>
+        <h1 id="hero-h">Managed IT and security for medical and dental practices</h1>
+        <p class="hero__lead">Help desk, 24/7 monitoring, backups and the HIPAA paperwork, from one local team. We sign your BAA, and there is no contract to sign.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#checkup">Book a free IT checkup<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#included">See what's included</a>
+        </div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="/assets/img/photo-f199976232.jpg" srcset="/assets/img/photo-f199976232-500.jpg 500w, /assets/img/photo-f199976232-960.jpg 960w, /assets/img/photo-f199976232.jpg 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="853" alt="A doctor types at her desk between appointments" style="--ly-pos: 52% 40%" fetchpriority="high" data-source="stand-in" data-subject="a doctor working at her office computer">
+        <div class="ly-float">
+          <div class="ly-float__row"><span class="ly-live">Watched</span><span>24/7</span></div>
+          <div class="ly-float__title">Network, backups and devices</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="included" data-rose-say="Everything here comes in one flat-rate plan. No surprise invoices." aria-labelledby="included-h">
+    <div class="wrap grid">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="included-h">What Shield looks after</h2>
+          <p>Everything your practice needs to stay online, compliant and secure, under one roof.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Help desk and on-site support</span><p>Real people who pick up the phone, and local techs who come to the office.</p></li>
+          <li><span class="rows__name">24/7 network monitoring</span><p>We watch your systems around the clock and fix what looks off, often before you notice.</p></li>
+          <li><span class="rows__name">Ransomware and threat protection</span><p>Endpoint detection, DNS filtering and AI-driven threat analysis.</p></li>
+          <li><span class="rows__name">Backup and disaster recovery</span><p>Encrypted backups with recovery plans we test.</p></li>
+          <li><span class="rows__name">Cloud moves</span><p>Off the old server and onto Microsoft 365, Azure, AWS or Google Workspace.</p></li>
+          <li><span class="rows__name">HIPAA built in</span><p>Compliance is part of the plan from day one, never an upsell.</p></li>
+        </ul>
+      </div>
+      <div class="frame frame--photo span-5 start-8">
+        <img class="frame__img" src="/assets/img/photo-f62228283.jpg" srcset="/assets/img/photo-f62228283-500.jpg 500w, /assets/img/photo-f62228283-960.jpg 960w, /assets/img/photo-f62228283.jpg 1280w" sizes="(max-width: 1023px) 100vw, 42vw" width="1280" height="719" alt="A laptop, phone, notepad and stethoscope on a clinic desk" loading="lazy" decoding="async" data-source="stand-in" data-subject="a clinic desk with a laptop">
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="promise" data-rose-say="Security first, then everything else." data-moment="word-highlight" aria-label="How Shield works">
+    <div class="wrap">
+      <p class="t-label">How Shield works</p>
+      <p class="mo-wh__text">Most IT companies sell security as an add-on. We start with <strong>security and compliance</strong>, then build the help desk, the network and the backups on top of it.</p>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="testing" data-rose-say="Every test starts with a signed scope. Nothing runs without it." aria-labelledby="testing-h">
+    <div class="wrap grid">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="testing-h">Penetration tests and security reviews</h2>
+          <p>Find the gaps before an attacker does. Every test runs under a signed scope and ends with a report you can act on.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Four ways in</span><p>External network, internal network, web apps and patient portals, and Wi-Fi.</p></li>
+          <li><span class="rows__name">A recognized method</span><p>Based on NIST SP 800-115 and the OWASP Testing Guide, with care to avoid downtime during patient hours.</p></li>
+          <li><span class="rows__name">A free retest</span><p>After you fix the findings, we test them again at no charge.</p></li>
+          <li><span class="rows__name">Patient data stays out of AI</span><p>AI-assisted reviews scan code, settings and websites only, and a person checks every finding.</p></li>
+        </ul>
+        <p class="t-small muted">Verified in Anthropic's Cyber Verification Program (Defense Access)</p>
+      </div>
+      <div class="frame frame--photo span-5 start-8">
+        <img class="frame__img" src="/assets/img/photo-f16886979.jpg" srcset="/assets/img/photo-f16886979-500.jpg 500w, /assets/img/photo-f16886979-960.jpg 960w, /assets/img/photo-f16886979.jpg 1280w" sizes="(max-width: 1023px) 100vw, 42vw" width="1280" height="749" alt="Rows of server cabinets with green and blue status lights" loading="lazy" decoding="async" data-source="stand-in" data-subject="a server room">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="plans" data-rose-say="Three plans. Ron prices yours after the free checkup." aria-labelledby="plans-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="plans-h">Three plans, priced after your checkup</h2>
+        <p>Every plan includes compliance, monitoring and support. Five users minimum, no contracts, cancel anytime.</p>
+      </div>
+      <div class="grid plans">
+        <div class="card card--plan span-4">
+          <h3>Essentials</h3>
+          <p class="t-small muted">Priced after a free IT checkup</p>
+          <ul class="checks">
+            <li>24/7 network monitoring</li>
+            <li>Help desk in business hours</li>
+            <li>Antivirus and endpoint protection</li>
+            <li>Patch management</li>
+            <li>Monthly health reports</li>
+          </ul>
+          <a class="btn btn--secondary" href="#checkup">Book a free IT checkup</a>
+        </div>
+        <div class="card card--plan span-4">
+          <h3>Professional</h3>
+          <p class="t-small muted">Priced after a free IT checkup</p>
+          <ul class="checks">
+            <li>Everything in Essentials</li>
+            <li>HIPAA and compliance documents</li>
+            <li>Cloud backup and disaster recovery</li>
+            <li>Advanced threat detection</li>
+            <li>On-site support when needed</li>
+            <li>Quarterly business reviews</li>
+          </ul>
+          <a class="btn btn--primary" href="#checkup">Book a free IT checkup</a>
+        </div>
+        <div class="card card--plan span-4">
+          <h3>Enterprise</h3>
+          <p class="t-small muted">Priced after a free IT checkup</p>
+          <ul class="checks">
+            <li>Everything in Professional</li>
+            <li>A dedicated account manager</li>
+            <li>Custom integrations and automation</li>
+            <li>Virtual CTO advice</li>
+            <li>Priority 24/7 emergency line</li>
+            <li>More than one location</li>
+          </ul>
+          <a class="btn btn--secondary" href="#checkup">Book a free IT checkup</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fit" data-rose-say="We already know the software your practice runs." aria-labelledby="fit-h">
+    <div class="wrap grid">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="fit-h">Built around the software you run</h2>
+          <p>Dentrix, Eaglesoft, Open Dental, Clio, MyCase, QuickBooks and Microsoft 365. We learn your practice, not just your network.</p>
+        </div>
+        <figure class="quote">
+          <blockquote>We've worked with Ron since 2011. He built out our enterprise network for over 115 staff members, and it's still running strong today.</blockquote>
+          <div class="person"><span><span class="person__name">Jonathan Hill</span><span class="person__role">MIS Director, Hollywood Nonprofit</span></span></div>
+        </figure>
+      </div>
+      <div class="span-6 start-7">
+        <ul class="rows">
+          <li><span class="rows__name">Dental practices</span><p>Imaging servers, backups and network security around your practice software.</p></li>
+          <li><span class="rows__name">Medical practices</span><p>EHR support, secure patient records and telehealth that works.</p></li>
+          <li><span class="rows__name">Law firms</span><p>Client confidentiality, document management and secure file sharing.</p></li>
+          <li><span class="rows__name">Financial offices</span><p>Written Information Security Plans, FTC Safeguards Rule controls and Regulation S-P incident response.</p></li>
+          <li><span class="rows__name">Nonprofits</span><p>Microsoft 365 Nonprofit licensing and donor data security on a real budget.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" data-rose-say="Questions practices ask before they switch." aria-labelledby="faq-h">
+    <div class="wrap grid">
+      <div class="span-4">
+        <div class="section-head"><h2 id="faq-h">Questions before you switch</h2></div>
+        <p class="t-small muted">"Our last IT company took three days to return calls. Ron picks up the phone." James Torres, Esq., Torres Law Group</p>
+      </div>
+      <div class="faq span-7 start-6">
+        <div class="faq__item"><h3>Do I have to sign a contract?</h3><p>No. Plans need at least five users, and you can cancel anytime.</p></div>
+        <div class="faq__item"><h3>Will you sign a BAA?</h3><p>Yes. The Shield team signs a business associate agreement with your practice.</p></div>
+        <div class="faq__item"><h3>What does 24/7 monitoring mean?</h3><p>Our team watches your systems around the clock, and when something looks off we act on it before it stops your day.</p></div>
+        <div class="faq__item"><h3>Will a penetration test disrupt the practice?</h3><p>We agree the dates and what is off-limits in a signed scope first, and take care to avoid downtime during patient hours.</p></div>
+        <div class="faq__item"><h3>Is a vulnerability scan the same as a penetration test?</h3><p>No. A scan lists possible weaknesses; a penetration test safely tries them to show which ones are real.</p></div>
+        <div class="faq__item"><h3>Does patient data go to AI?</h3><p>No. AI-assisted reviews look at code, settings and websites only, and a person checks every finding before you see it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="checkup" data-rose-say="Tell us about your practice and Ron calls you back." aria-labelledby="checkup-h">
+    <div class="wrap grid">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="checkup-h">Start with a free IT checkup</h2>
+          <p>Ron calls you back to set a time, at your office or on a video call. We look at what you run and tell you where the gaps are. No pitch, nothing to sign.</p>
+        </div>
+        <p class="t-small muted">Rather call? Monday to Friday, 8am to 6pm Eastern: <a class="link" href="tel:+19412064709">(941) 206-4709</a></p>
+      </div>
+      <div class="span-6 start-7">
+                <form class="form" action="/api/contact" method="post" data-checkup-form data-recaptcha-key="__RECAPTCHA_SITE_KEY__" data-sent="Your checkup request is in." novalidate>
+          <div class="field"><label for="f-first">First name</label>
+            <input id="f-first" name="firstName" type="text" autocomplete="given-name" required aria-describedby="f-first-err">
+            <p class="field__error" id="f-first-err" hidden>Write your first name.</p></div>
+          <div class="field"><label for="f-last">Last name</label>
+            <input id="f-last" name="lastName" type="text" autocomplete="family-name" required aria-describedby="f-last-err">
+            <p class="field__error" id="f-last-err" hidden>Write your last name.</p></div>
+          <div class="field"><label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+          <div class="field"><label for="f-phone">Phone (optional)</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-err">
+            <p class="field__error" id="f-phone-err" hidden>Write a phone number, like (941) 555-0100.</p></div>
+          <div class="field"><label for="f-practice">Practice name</label>
+            <input id="f-practice" name="practice" type="text" autocomplete="organization" required aria-describedby="f-practice-err">
+            <p class="field__error" id="f-practice-err" hidden>Write the name of your practice.</p></div>
+          <div class="field"><label for="f-worry">What worries you most about your IT</label>
+            <input id="f-worry" name="message" type="text" autocomplete="off" aria-describedby="f-worry-err">
+            <p class="field__error" id="f-worry-err" hidden>Write a few words.</p></div>
+          <p class="sr-only" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></p>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Book a free IT checkup</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Book a free IT checkup</h2><p class="t-lead">For medical, dental and law practices around Lakewood Ranch.</p></div>
+        <a class="btn btn--primary" href="#checkup">Book a free IT checkup<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media"><img src="/assets/img/photo-f196345392.jpg" srcset="/assets/img/photo-f196345392-500.jpg 500w, /assets/img/photo-f196345392-960.jpg 960w, /assets/img/photo-f196345392.jpg 1280w" sizes="100vw" alt="Hands typing on a laptop beside a phone and notebooks" loading="lazy" decoding="async" data-source="library" data-subject="office work at a laptop"></div>
+    </div>
+    <div class="closing__links">
+            <div class="grid">
+        <div class="span-6 stack-4">
+          <address class="footer__address">8433 Enterprise Circle<br>Suite 100<br>Lakewood Ranch, FL 34202</address>
+          <p><a class="link" href="tel:+19412064709">(941) 206-4709</a></p>
+          <p><a class="link" href="mailto:info@redrosetechnologies.com">info@redrosetechnologies.com</a></p>
+          <p class="t-small muted">Monday to Friday, 8am to 6pm Eastern. <a class="link" href="https://www.openstreetmap.org/search?query=8433%20Enterprise%20Circle%20Lakewood%20Ranch%20FL">Get directions</a></p>
+        </div>
+        <div class="span-3 start-7 footer__col">
+          <h3>Services</h3>
+          <ul><li><a href="/managed-it">Managed IT and security</a></li><li><a href="/dental">Dental IT</a></li><li><a href="/security-reviews">Security reviews</a></li><li><a href="/free-security-check">Free security check</a></li><li><a href="/ai-clinics">AI and automation</a></li></ul>
+        </div>
+        <div class="span-3 start-10 footer__col">
+          <h3>Red Rose Technologies</h3>
+          <ul><li><a href="/#ron">About Ron</a></li><li><a href="/#results">Results</a></li><li><a href="/resources">Resources</a></li><li><a href="#contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Red Rose Technologies LLC. Rose is an AI-generated host.</span>
+        <a class="credits" href="/credits">Photographs via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<aside class="rose-dock" aria-label="Rose, AI-generated host" data-rose-dock>
+  <div class="rose-dock__say" data-dock-say hidden>
+    <span class="rose-dock__tag">Rose, AI-generated host</span>
+    <p data-dock-line></p>
+    <div class="rose__actions" data-dock-actions hidden>
+      <a class="btn btn--primary" href="#checkup">Book a free IT checkup</a>
+      <a class="btn btn--secondary" href="/#top">Hear my tour</a>
+    </div>
+  </div>
+  <button class="rose-dock__me" type="button" data-dock-me aria-expanded="false" aria-label="Talk to Rose"><picture><source type="image/avif" srcset="/img/rose-bust-216.avif"><img src="/img/rose-bust.png" width="240" height="268" alt="" fetchpriority="low" decoding="async"></picture></button>
+  <button class="rose-dock__close" type="button" data-dock-close aria-label="Hide Rose">&times;</button>
+</aside>
+
+<script>
+  // Rose on a door page: she waits in the corner from the start, says one line per section, and offers the checkup when tapped.
+  {
+    const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dock = document.querySelector('[data-rose-dock]'), say = dock.querySelector('[data-dock-say]'), dl = dock.querySelector('[data-dock-line]'),
+          da = dock.querySelector('[data-dock-actions]'), me = dock.querySelector('[data-dock-me]');
+    let hidden = false, timer;
+    const show = (text, withActions, ms = 5000) => { if (hidden) return; dl.textContent = text; da.hidden = !withActions; say.hidden = false; me.setAttribute('aria-expanded', 'true');
+      clearTimeout(timer); if (!withActions) timer = setTimeout(() => { say.hidden = true; me.setAttribute('aria-expanded', 'false'); }, ms); };
+    setTimeout(() => { dock.classList.add('is-on'); if (!still()) show("This is Shield, our IT and security team. Tap me any time.", false, 6000); }, 1200);
+    const said = new Set();
+    const sayObs = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting || hidden || still() || said.has(e.target.id)) return;
+      said.add(e.target.id); show(e.target.dataset.roseSay, false);
+    }), { threshold: 0.5 });
+    document.querySelectorAll('[data-rose-say]').forEach(s => sayObs.observe(s));
+    me.addEventListener('click', () => say.hidden || da.hidden ? show('Want a free IT checkup, or my 28-second tour first?', true) : (say.hidden = true, me.setAttribute('aria-expanded', 'false')));
+    dock.querySelector('[data-dock-close]').addEventListener('click', () => { hidden = true; dock.classList.remove('is-on'); });
+  }
+</script>
