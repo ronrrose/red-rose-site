@@ -206,7 +206,10 @@ p { text-wrap: pretty; }
 .grid > * { min-width: 0; grid-column: 1 / -1; }
 .section { padding-block: var(--section); }
 
-/* ---------------------------------------------------------------- one section per screen
+/* ---------------------------------------------------------------- sections sized to their content
+   Since 2026-12-08 (Ron's walkthrough: screen-tall sections left big empty gaps) every section but the
+   hero is as tall as its content plus the same padding (--padt above, --padb under); the hero stays one
+   screen. The rest of this note is the earlier one-section-per-screen rule, kept for the .g2 vocabulary.
    The page is a stack of screens. Framed at scrollY = k x the screen height, a shot shows exactly one
    section: the hero alone on the first screen, every other section (and footer.closing, the close and
    the footer in one) exactly one or two screens tall, its h2 first, --padt under its top. Heights
@@ -234,7 +237,7 @@ main > :is(section, .section) > .wrap > .fill { flex: 1 1 0; min-height: auto; }
 /* two screens as two groups: row 1 the h2 and the first group, row 2 the rest (no second h2), starting
    --padt under the second screen's top, so the second shot looks like any other section */
 main > :is(section, .section).g2, footer.closing.g2 { --h: 2; }
-main > :is(section, .section).g2 > :is(.wrap, .container), footer.closing.g2 > .wrap { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+main > :is(section, .section).g2 > :is(.wrap, .container), footer.closing.g2 > .wrap { display: grid; grid-template-rows: auto auto; row-gap: var(--padt); }
 main > :is(section, .section).g2 > :is(.wrap, .container) > *, footer.closing.g2 > .wrap > * { min-height: 0; align-self: start; }
 main > :is(section, .section).g2 > :is(.wrap, .container) > :is(.group, .fill) { align-self: stretch; }
 /* a group: one screen's part of a .g2 section (its h2 and first rows, or the rest) */
@@ -248,7 +251,7 @@ main > :is(section, .section).g2 > :is(.wrap, .container) > :is(.group, .fill) {
 .group > .fill { flex: 1 1 0; min-height: auto; }
 @media (min-width: 640px) {
   main > :is(section, .section):not(.hero, .section--hero), footer.closing {
-    height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
+    height: auto; min-height: 0;   /* as tall as its content: no screen floor, so no empty gap under the last row */
   }
   /* the section is a column and its .wrap takes all of it, so a .fill (a photograph, a frame) still
      grows to the section's foot (a min-height percentage would not resolve, leaving it at its least) */
@@ -263,7 +266,7 @@ main > :is(section, .section).g2 > :is(.wrap, .container) > :is(.group, .fill) {
      check then asks for --hm: 2 or less content); a fixed height would lay its last rows over the next
      section, the fault the phone shots showed most (a list under the closing heading and its button) */
   main > :is(section, .section):not(.hero, .section--hero), footer.closing {
-    height: auto; min-height: calc(var(--hm, var(--h, 1)) * 100vh); min-height: calc(var(--hm, var(--h, 1)) * 100lvh);
+    height: auto; min-height: 0;   /* as tall as its content, as on the desktop */
   }
   /* one grid row at least the screens tall that grows with the .wrap's content: the .wrap is stretched to
      it, so its .fill and its two groups still share a definite height */
@@ -273,7 +276,7 @@ main > :is(section, .section).g2 > :is(.wrap, .container) > :is(.group, .fill) {
   }
   main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { height: auto; }
   main > :is(section, .section).g2m, footer.closing.g2m { --hm: 2; }
-  main > :is(section, .section).g2m > :is(.wrap, .container), footer.closing.g2m > .wrap { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+  main > :is(section, .section).g2m > :is(.wrap, .container), footer.closing.g2m > .wrap { display: grid; grid-template-rows: auto auto; row-gap: var(--padt); }
   /* stacked in one, the two groups keep the open cards' 32px, so the first group's last panel never meets
      the next card's title */
   main > :is(section, .section).g2:not(.g2m) > :is(.wrap, .container) { display: flex; row-gap: var(--s-6); }
@@ -984,7 +987,7 @@ html[data-tone="dark"] .footer--dark {
   .visit__rows > li > :last-child { text-align: left; }
 }
 /* photo credits: one short line that opens the full list (copy.md), at the end of the legal row:
-   <details class="credits"><summary>Photographs via Unsplash and Wikimedia Commons</summary>
+   <details class="credits"><summary>Photographs via Unsplash</summary>
    <p>one line a photograph, as photos.mjs credits prints them</p></details> */
 .credits { flex-basis: 100%; font-size: var(--t-label); color: var(--muted); }
 .credits > summary { display: inline; cursor: pointer; list-style: none; }
@@ -1011,7 +1014,7 @@ footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
 .closing__cta { min-height: 0; display: flex; flex-direction: column; gap: var(--s-6); }
 .closing__cta > .section-head--split, .closing__cta > .section-head { margin-bottom: 0; }
 .closing__cta h2 { max-width: 20ch; }
-.closing__cta > .close__media { flex: 1 1 0; min-height: clamp(120px, 18svh, 160px); position: relative; overflow: clip; border-radius: var(--r-lg); background: var(--surface); }
+.closing__cta > .close__media { flex: none; height: clamp(200px, 24vw, 340px); position: relative; overflow: clip; border-radius: var(--r-lg); background: var(--surface); }
 .close__media > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--pos, 50% 50%); }
 .closing__cta.close--type > .btn--xl { align-self: stretch; }
 /* the 640px button (product, service, place) stays within half the .wrap, so it never stands over half of it off its
@@ -1027,7 +1030,7 @@ footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
    leave) and the links the next; a close in type stays one screen with its links */
 @media (max-width: 639px) {
   footer.closing:has(> .wrap > .closing__cta > .close__media) { --hm: 2; }
-  footer.closing:has(> .wrap > .closing__cta > .close__media) > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+  footer.closing:has(> .wrap > .closing__cta > .close__media) > .wrap { grid-template-rows: auto auto; row-gap: var(--s-8); }
   footer.closing:has(> .wrap > .closing__cta > .close__media) .closing__links { align-self: start; }
 }
 @media (max-width: 639px) {
@@ -1035,7 +1038,6 @@ footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
   .closing__links { gap: var(--s-5); }
   .closing__links > .grid { row-gap: var(--s-5); }
   .closing__links .footer__col { grid-column: auto / span 6; }
-  .closing__cta > .close__media { min-height: 140px; }
   .close__word { font-size: clamp(56px, 19vw, 96px); }
 }
 /* a phone: every link and control outside a line of running text is a 44px target (the bar's name, the

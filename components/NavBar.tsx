@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Menu, X } from "lucide-react";
@@ -46,13 +45,17 @@ export default function NavBar() {
             mostly transparent padding, so the rose rendered about 30px tall
             and the grey "RED ROSE" lettering was unreadable on white. */}
         <Link href="/" className="flex shrink-0 items-center gap-3">
-          <Image
-            src="/logo-mark.png"
+          {/* Pre-sized mark, the same files as the redesigned header: 52px
+              tall with exact 2x and 3x versions, so the browser never shrinks
+              a 384px image by seven times and "RED ROSE" stays sharp. */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- exact-size srcset; the optimizer would resample it */}
+          <img
+            src="/img/logo-mark-h52.png"
+            srcSet="/img/logo-mark-h52.png 1x, /img/logo-mark-h104.png 2x, /img/logo-mark-h156.png 3x"
             alt=""
-            width={334}
-            height={384}
-            className="h-14 w-auto"
-            priority
+            width={46}
+            height={52}
+            className="h-[52px] w-auto"
           />
           {/* Screen-reader only between lg and xl (the menu needs the room), so
               the link keeps "Red Rose Technologies" as its name at every width. */}

@@ -14,6 +14,35 @@ const home = read(PAGES.home);
 const shield = read(PAGES.shield);
 const credits = read(PAGES.credits);
 
+/** The coded items of an AVIF (a grid of tiles lists "grid" and several "av01"; Chrome failed to decode those). */
+function avifItems(b: Buffer): { items: string[]; ispe: boolean; av1C: boolean } {
+  const boxes = (start: number, end: number) => {
+    const out: { type: string; body: number; end: number }[] = [];
+    for (let o = start; o + 8 <= end; ) {
+      let size = b.readUInt32BE(o), hdr = 8;
+      if (size === 1) { size = Number(b.readBigUInt64BE(o + 8)); hdr = 16; } else if (size === 0) size = end - o;
+      out.push({ type: b.toString("latin1", o + 4, o + 8), body: o + hdr, end: o + size });
+      o += size;
+    }
+    return out;
+  };
+  const items: string[] = []; let ispe = false, av1C = false;
+  const meta = boxes(0, b.length).find((x) => x.type === "meta");
+  if (!meta) return { items, ispe, av1C };
+  for (const box of boxes(meta.body + 4, meta.end)) {
+    if (box.type === "iinf") {
+      const v = b[box.body];
+      for (const e of boxes(box.body + (v === 0 ? 6 : 8), box.end)) {
+        const ver = b[e.body], at = e.body + 4 + (ver < 3 ? 2 : 4) + 2;
+        items.push(b.toString("latin1", at, at + 4));
+      }
+    }
+    if (box.type === "iprp") for (const ipco of boxes(box.body, box.end).filter((x) => x.type === "ipco"))
+      for (const prop of boxes(ipco.body, ipco.end)) { if (prop.type === "ispe") ispe = true; if (prop.type === "av1C") av1C = true; }
+  }
+  return { items, ispe, av1C };
+}
+
 const PORT_FILES = [
   ...Object.values(PAGES),
   "lib/rose-page.ts",
@@ -74,18 +103,36 @@ describe("redesigned pages: wiring", () => {
   it("serves every local asset the markup names", () => {
     for (const f of Object.values(PAGES)) {
       for (const [, path] of Array.from(read(f).matchAll(/["'(,]\s*(\/(?:assets|img|rose)\/[^"'\s?,)]+)/g))) {
-        // "/rose/walk/w" is the prefix Rose's scroll stage builds frame names from (checked below)
         if (!/\.\w+$/.test(path)) continue;
         expect({ f, path, exists: existsSync(`public${path}`) }).toEqual({ f, path, exists: true });
       }
     }
   });
 
-  it("has every walk frame the scroll stage indexes", () => {
-    const frames = (JSON.parse(read("public/rose/walk/w.json")) as { f: unknown[] }).f.length;
-    const files = readdirSync("public/rose/walk").filter((n) => /^w\d{3}\.avif$/.test(n));
-    expect(files).toHaveLength(frames);
-    expect(home).toMatch(/'\/rose\/walk\/w' \+/);
+  it("keeps Rose's tour in the hero, with no second tour section (Ron, 2026-12-08)", () => {
+    expect(home).not.toMatch(/id="meet"|rose-stage|\/rose\/walk\//);
+    const hero = home.slice(home.indexOf('<section class="hero'), home.indexOf("</section>", home.indexOf('<section class="hero')));
+    expect(hero).toMatch(/<button[^>]*data-rose-play[^>]*>Play the 28-second tour<\/button>/);
+    expect(hero).toMatch(/rose\/rose-house\.vtt/);
+  });
+
+  it("names no Wikimedia photographs: every photo is free to use without a credit line", () => {
+    for (const f of Object.values(PAGES)) expect({ f, wikimedia: /wikimedia|commons\.wiki/i.test(read(f)) }).toEqual({ f, wikimedia: false });
+    expect(credits).toMatch(/Unsplash License/);
+  });
+
+  it("serves every photograph as a single-image AVIF with a JPEG beside it", () => {
+    const photos = new Set<string>();
+    for (const f of Object.values(PAGES)) for (const [, p] of Array.from(read(f).matchAll(/\/assets\/img\/(photo-[\w-]+)\.avif/g))) photos.add(p);
+    expect(photos.size).toBeGreaterThan(0);
+    for (const p of Array.from(photos)) {
+      expect({ p, jpeg: existsSync(`public/assets/img/${p}.jpg`) }).toEqual({ p, jpeg: true });
+      expect({ p, ...avifItems(readFileSync(`public/assets/img/${p}.avif`)) }).toEqual({ p, items: ["av01"], ispe: true, av1C: true });
+    }
+  });
+
+  it("shows no Ava chat bubble on the classic pages (Rose is the only host)", () => {
+    expect(read("app/[locale]/(classic)/layout.tsx")).not.toMatch(/ChatWidget/);
   });
 
   it("posts the checkup form fields the contact API reads", () => {
