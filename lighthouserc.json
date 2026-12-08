@@ -7,7 +7,8 @@
         "http://localhost:3000/managed-it",
         "http://localhost:3000/free-security-check",
         "http://localhost:3000/dental",
-        "http://localhost:3000/security-reviews"
+        "http://localhost:3000/security-reviews",
+        "http://localhost:3000/work"
       ],
       "numberOfRuns": 3
     },
