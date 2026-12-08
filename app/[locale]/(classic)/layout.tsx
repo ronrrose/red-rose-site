@@ -11,7 +11,6 @@ import { I18nProvider } from "@/lib/i18n-context";
 import JsonLd from "@/components/JsonLd";
 import AccessibilityWidget from "@/components/AccessibilityWidget";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import ChatWidget from "@/components/ChatWidget";
 import HardNavToRedesign from "@/components/rose/HardNavToRedesign";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -53,7 +52,6 @@ export default async function LocaleLayout({
               <main id="main-content">{children}</main>
               <Footer />
               <AccessibilityWidget />
-              <ChatWidget />
               <JsonLd />
               <HardNavToRedesign />
             </I18nProvider>

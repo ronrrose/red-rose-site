@@ -187,7 +187,7 @@ test("homepage Rose: disclosed as AI before play, plays her captioned tour in pl
   await expect(hero.getByText("Rose, AI-generated host", { exact: true })).toBeVisible();
   await expect(hero.getByRole("img", { name: /AI-generated host/ })).toBeVisible();
 
-  await hero.getByRole("button", { name: "Play the tour" }).click();
+  await hero.getByRole("button", { name: "Play the 28-second tour" }).click();
   const film = hero.locator("video");
   await expect.poll(() => film.evaluate((v) => (v as HTMLVideoElement).currentTime), { timeout: 15_000 }).toBeGreaterThan(0.5);
   await expect(film.locator("track[kind=captions]")).toHaveCount(1);

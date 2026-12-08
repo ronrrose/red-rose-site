@@ -1,5 +1,6 @@
 <style>
-  .nav__logo img { width: 36px; height: 36px; }
+  .nav__logo img { width: auto; height: 52px; }   /* the trimmed mark: its RED ROSE wordmark stays readable */
+  @media (max-width: 639px) { .nav__logo img { height: 44px; } }
   .door-tag { display: inline-flex; align-items: center; gap: 8px; }
   .door-tag b { font-weight: 600; color: var(--p-accent); }
   #watch .frame img { object-position: 50% 45%; }
@@ -56,7 +57,7 @@
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="/"><img src="/img/logo-72.png" srcset="/img/logo-72.png 2x, /img/logo-108.png 3x" alt="" width="36" height="36"><span class="nav__name">Red Rose Technologies</span></a>
+    <a class="nav__logo" href="/"><img src="/img/logo-mark-h52.png" srcset="/img/logo-mark-h52.png 1x, /img/logo-mark-h104.png 2x, /img/logo-mark-h156.png 3x" alt="" width="46" height="52"><span class="nav__name">Red Rose Technologies</span></a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item">
         <a class="nav__link" href="/#doors" aria-current="page">Services <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -103,7 +104,7 @@
         </div>
       </div>
       <div class="hero__media span-6 start-7">
-        <picture><source type="image/avif" srcset="/assets/img/photo-f199976232-500.avif 500w, /assets/img/photo-f199976232-960.avif 960w, /assets/img/photo-f199976232.avif 1280w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="/assets/img/photo-f199976232.jpg" srcset="/assets/img/photo-f199976232-500.jpg 500w, /assets/img/photo-f199976232-960.jpg 960w, /assets/img/photo-f199976232.jpg 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="853" alt="A doctor types at her desk between appointments" style="--ly-pos: 52% 40%" fetchpriority="high" data-source="stand-in" data-subject="a doctor working at her office computer"></picture>
+        <picture><source type="image/avif" srcset="/assets/img/photo-u445-480.avif 480w, /assets/img/photo-u445-960.avif 960w, /assets/img/photo-u445.avif 1280w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="/assets/img/photo-u445.jpg" srcset="/assets/img/photo-u445-480.jpg 480w, /assets/img/photo-u445-960.jpg 960w, /assets/img/photo-u445.jpg 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="848" alt="A tidy desk by a window with a laptop, a phone and a mouse" style="--ly-pos: 46% 55%" fetchpriority="high" data-source="unsplash" data-subject="a desk by a window"></picture>
         <div class="ly-float">
           <div class="ly-float__row"><span class="ly-live">Watched</span><span>24/7</span></div>
           <div class="ly-float__title">Network, backups and devices</div>
@@ -129,7 +130,7 @@
         </ul>
       </div>
       <div class="frame frame--photo span-5 start-8">
-        <picture><source type="image/avif" srcset="/assets/img/photo-f62228283-500.avif 500w, /assets/img/photo-f62228283-960.avif 960w, /assets/img/photo-f62228283.avif 1280w" sizes="(max-width: 1023px) 100vw, 1280px"><img class="frame__img" src="/assets/img/photo-f62228283.jpg" srcset="/assets/img/photo-f62228283-500.jpg 500w, /assets/img/photo-f62228283-960.jpg 960w, /assets/img/photo-f62228283.jpg 1280w" sizes="(max-width: 1023px) 100vw, 1280px" width="1280" height="719" alt="A laptop, phone, notepad and stethoscope on a clinic desk" loading="lazy" decoding="async" data-source="stand-in" data-subject="a clinic desk with a laptop"></picture>
+        <picture><source type="image/avif" srcset="/assets/img/photo-u201-480.avif 480w, /assets/img/photo-u201-960.avif 960w, /assets/img/photo-u201.avif 1280w" sizes="(max-width: 1023px) 100vw, 1280px"><img class="frame__img" src="/assets/img/photo-u201.jpg" srcset="/assets/img/photo-u201-480.jpg 480w, /assets/img/photo-u201-960.jpg 960w, /assets/img/photo-u201.jpg 1280w" sizes="(max-width: 1023px) 100vw, 1280px" width="1280" height="848" alt="A closed laptop with reading glasses and a mouse on a wooden desk" loading="lazy" decoding="async" data-source="unsplash" data-subject="a laptop on a desk"></picture>
       </div>
     </div>
   </section>
@@ -157,7 +158,7 @@
         <p class="t-small muted">Verified in Anthropic's Cyber Verification Program (Defense Access)</p>
       </div>
       <div class="frame frame--photo span-5 start-8">
-        <picture><source type="image/avif" srcset="/assets/img/photo-f16886979-500.avif 500w, /assets/img/photo-f16886979-960.avif 960w, /assets/img/photo-f16886979.avif 1280w" sizes="(max-width: 1023px) 100vw, 1280px"><img class="frame__img" src="/assets/img/photo-f16886979.jpg" srcset="/assets/img/photo-f16886979-500.jpg 500w, /assets/img/photo-f16886979-960.jpg 960w, /assets/img/photo-f16886979.jpg 1280w" sizes="(max-width: 1023px) 100vw, 1280px" width="1280" height="749" alt="Rows of server cabinets with green and blue status lights" loading="lazy" decoding="async" data-source="stand-in" data-subject="a server room"></picture>
+        <picture><source type="image/avif" srcset="/assets/img/photo-u60-480.avif 480w, /assets/img/photo-u60-960.avif 960w, /assets/img/photo-u60.avif 1280w" sizes="(max-width: 1023px) 100vw, 1280px"><img class="frame__img" src="/assets/img/photo-u60.jpg" srcset="/assets/img/photo-u60-480.jpg 480w, /assets/img/photo-u60-960.jpg 960w, /assets/img/photo-u60.jpg 1280w" sizes="(max-width: 1023px) 100vw, 1280px" width="1280" height="800" alt="A dark desk seen from above with a monitor, tablet, keyboard and notebook" loading="lazy" decoding="async" data-source="unsplash" data-subject="a desk from above"></picture>
       </div>
     </div>
   </section>
@@ -297,7 +298,7 @@
         <div><h2 id="close-h">Book a free IT checkup</h2><p class="t-lead">For medical, dental and law practices around Lakewood Ranch.</p></div>
         <a class="btn btn--primary" href="#checkup">Book a free IT checkup<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <div class="close__media"><picture><source type="image/avif" srcset="/assets/img/photo-f196345392-500.avif 500w, /assets/img/photo-f196345392-960.avif 960w, /assets/img/photo-f196345392.avif 1280w" sizes="100vw"><img src="/assets/img/photo-f196345392.jpg" srcset="/assets/img/photo-f196345392-500.jpg 500w, /assets/img/photo-f196345392-960.jpg 960w, /assets/img/photo-f196345392.jpg 1280w" sizes="100vw" alt="Hands typing on a laptop beside a phone and notebooks" loading="lazy" decoding="async" data-source="library" data-subject="office work at a laptop"></picture></div>
+      <div class="close__media" style="--pos: 50% 62%"><picture><source type="image/avif" srcset="/assets/img/photo-u1-480.avif 480w, /assets/img/photo-u1-960.avif 960w, /assets/img/photo-u1.avif 1280w" sizes="100vw"><img src="/assets/img/photo-u1.jpg" srcset="/assets/img/photo-u1-480.jpg 480w, /assets/img/photo-u1-960.jpg 960w, /assets/img/photo-u1.jpg 1280w" sizes="100vw" width="1280" height="848" alt="Hands typing on a laptop at a wooden table beside a phone and a notebook" loading="lazy" decoding="async" data-source="unsplash" data-subject="office work at a laptop"></picture></div>
     </div>
     <div class="closing__links">
             <div class="grid">
@@ -318,7 +319,6 @@
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Red Rose Technologies LLC. Rose is an AI-generated host.</span>
-        <a class="credits" href="/credits">Photographs via Wikimedia Commons</a>
       </div>
     </div>
   </div>
