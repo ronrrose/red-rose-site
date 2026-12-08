@@ -145,11 +145,22 @@
       -webkit-mask: radial-gradient(circle 38px at 50% calc(100% - 38px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat;
               mask: radial-gradient(circle 38px at 50% calc(100% - 38px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat; }
   }
+
+  /* Photos are AVIF in a <picture> with the JPEG as fallback. The picture takes the frame's absolute fill
+     (so the entrance scale and hover zoom still have a box) and the img fills the picture. */
+  .hero__media > picture, :is(.frame, .panel) > picture:has(> .frame__img), .close__media > picture { position: absolute; inset: 0; z-index: 0; display: block; }
+  :is(.frame, .panel) > picture > .frame__img, .close__media > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  .close__media > picture > img { object-position: var(--pos, 50% 50%); }
+  @media (max-width: 1023px) { .hero__media > picture > img { object-position: var(--ly-pos-phone, var(--ly-pos, 50% 50%)); } }
+
+  /* Below 1024px the grid stacks and a photo frame has no row height to stretch to (it measured 0px, so the
+     photo vanished on tablets and phones). Stacked, each photo frame takes a ratio of its own. */
+  @media (max-width: 1023px) { .frame--photo:has(> .frame__img, > picture) { --ratio: 66%; } #ron .frame--photo { --ratio: 100%; } }
 </style>
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><img src="/img/logo-160.png" alt="" width="36" height="36"><span class="nav__name">Red Rose Technologies</span></a>
+    <a class="nav__logo" href="#top"><img src="/img/logo-72.png" srcset="/img/logo-72.png 2x, /img/logo-108.png 3x" alt="" width="36" height="36"><span class="nav__name">Red Rose Technologies</span></a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item">
         <a class="nav__link" href="#doors">Services <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -227,7 +238,7 @@
         </ul>
         <p class="t-small muted">Hacked right now? Got Hacked? We Fix is our emergency team: <a class="link" href="tel:+19412064709">(941) 206-4709</a></p>      </div>
       <div class="frame frame--photo span-6 start-7">
-        <img class="frame__img" src="/assets/img/photo-f186269466.jpg" srcset="/assets/img/photo-f186269466-500.jpg 500w, /assets/img/photo-f186269466-960.jpg 960w, /assets/img/photo-f186269466.jpg 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt="A practice owner checks a notebook beside her laptop at the office" loading="lazy" decoding="async" data-source="library" data-subject="a practice owner at her desk">
+        <picture><source type="image/avif" srcset="/assets/img/photo-f186269466-500.avif 500w, /assets/img/photo-f186269466-960.avif 960w, /assets/img/photo-f186269466.avif 1280w" sizes="(max-width: 1023px) 100vw, 50vw"><img class="frame__img" src="/assets/img/photo-f186269466.jpg" srcset="/assets/img/photo-f186269466-500.jpg 500w, /assets/img/photo-f186269466-960.jpg 960w, /assets/img/photo-f186269466.jpg 1280w" sizes="(max-width: 1023px) 100vw, 50vw" alt="A practice owner checks a notebook beside her laptop at the office" loading="lazy" decoding="async" data-source="library" data-subject="a practice owner at her desk"></picture>
       </div>
     </div>
   </section>
@@ -305,7 +316,7 @@
         <div class="btn-row"><a class="btn btn--secondary" href="tel:+19412064709">Call Ron at (941) 206-4709</a></div>
       </div>
       <div class="frame frame--photo span-6 start-7">
-        <img class="frame__img" src="/img/ron-rose-1018.jpg" srcset="/img/ron-rose-640.jpg 640w, /img/ron-rose-1018.jpg 1018w" sizes="(max-width: 767px) 100vw, 42vw" width="1018" height="1064" alt="Ron Rose, founder of Red Rose Technologies" loading="lazy" decoding="async" data-source="client" data-subject="Ron Rose">
+        <picture><source type="image/avif" srcset="/img/ron-rose-640.avif 640w, /img/ron-rose-768.avif 768w, /img/ron-rose-1018.avif 1018w" sizes="(max-width: 767px) 100vw, 42vw"><img class="frame__img" src="/img/ron-rose-1018.jpg" srcset="/img/ron-rose-640.jpg 640w, /img/ron-rose-1018.jpg 1018w" sizes="(max-width: 767px) 100vw, 42vw" width="1018" height="1064" alt="Ron Rose, founder of Red Rose Technologies" loading="lazy" decoding="async" data-source="client" data-subject="Ron Rose"></picture>
       </div>
     </div>
   </section>
@@ -370,7 +381,7 @@
         <div><h2 id="close-h">Book a free IT checkup</h2><p class="t-lead">For medical, dental and law practices around Lakewood Ranch.</p></div>
         <a class="btn btn--primary" href="#checkup">Book a free IT checkup<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <div class="close__media"><img src="/assets/img/photo-f196345392.jpg" srcset="/assets/img/photo-f196345392-500.jpg 500w, /assets/img/photo-f196345392-960.jpg 960w, /assets/img/photo-f196345392.jpg 1280w" sizes="100vw" alt="Hands typing on a laptop beside a phone and notebooks" loading="lazy" decoding="async" data-source="library" data-subject="office work at a laptop"></div>
+      <div class="close__media"><picture><source type="image/avif" srcset="/assets/img/photo-f196345392-500.avif 500w, /assets/img/photo-f196345392-960.avif 960w, /assets/img/photo-f196345392.avif 1280w" sizes="100vw"><img src="/assets/img/photo-f196345392.jpg" srcset="/assets/img/photo-f196345392-500.jpg 500w, /assets/img/photo-f196345392-960.jpg 960w, /assets/img/photo-f196345392.jpg 1280w" sizes="100vw" alt="Hands typing on a laptop beside a phone and notebooks" loading="lazy" decoding="async" data-source="library" data-subject="office work at a laptop"></picture></div>
     </div>
     <div class="closing__links">
             <div class="grid">

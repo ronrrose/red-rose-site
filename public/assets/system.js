@@ -577,6 +577,15 @@ function guards() {
    holds a [data-moment]; data-ready waits for them. mount is idempotent, so nothing mounts twice. */
 async function moments() {
   if (!document.querySelector('[data-moment]')) return;
+  // a moment sits below the hero: its modules wait for the page's load and then for the reader (a scroll, tap
+  // or key) or three seconds, whichever comes first, so they never compete with the first paint
+  if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
+  await new Promise(r => {
+    const kinds = ['scroll', 'pointerdown', 'keydown'];
+    const go = () => { clearTimeout(timer); kinds.forEach(k => removeEventListener(k, go)); r(); };
+    const timer = setTimeout(go, 3000);
+    kinds.forEach(k => addEventListener(k, go, { passive: true }));
+  });
   const m = await import(new URL('moments/moments.js', HERE).href);
   await m.ready;
 }
