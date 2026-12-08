@@ -56,8 +56,16 @@ describe("studio page: copy rules", () => {
   it("shows six sample renders, each clearly a placeholder", () => {
     const samples = Array.from(studio.matchAll(/\{\{sample render (\d)\}\}/g), (m) => Number(m[1]));
     expect(samples).toEqual([1, 2, 3, 4, 5, 6]);
-    expect(studio).toContain("Real renders from Rose Studio go in these six frames once they exist.");
+    expect(studio).toContain("Sample videos made with Rose Studio will show here as soon as they are ready.");
     expect(studio).not.toMatch(/<video/);
+  });
+
+  it("talks to visitors, not to the team: no approval notes outside the {{placeholders}}", () => {
+    const visible = (text(studio) + " " + Array.from(studio.matchAll(/data-rose-say="([^"]*)"/g), (m) => m[1]).join(" "))
+      .replace(/\{\{[^}]*\}\}/g, "");
+    expect(visible).not.toMatch(/approves? them|once approved|once (Ron|Red Rose) approves|not published|go up here|awaiting|renders?\b/i);
+    expect(studio).toContain('data-rose-say="Want help picking a plan? Book a call with Red Rose."');
+    expect(studio).toContain("Start with the 3-day trial. Book a call and we will walk you through the plans and pricing.");
   });
 
   it("marks every {{placeholder}} for the kit's guard, which outlines it in red and counts it", () => {
