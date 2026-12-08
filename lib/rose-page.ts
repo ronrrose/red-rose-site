@@ -1,10 +1,12 @@
+import { SITE_URL } from "@/lib/site-config";
+
 /**
  * Helpers for the redesigned pages (app/[locale]/(rose)), whose markup lives in
  * content/rose/*.html: the approved mockup, served as-is.
  */
 
 /** The pages served by the (rose) group. Links to them from the old chrome load as full pages. */
-export const REDESIGN_PATHS = ["/", "/managed-it", "/credits"];
+export const REDESIGN_PATHS = ["/", "/managed-it", "/credits", "/studio", "/accessibility"];
 
 export type Faq = { question: string; answer: string };
 
@@ -47,4 +49,44 @@ export function faqSchema(faqs: Faq[]) {
  */
 export function withSiteKeys(html: string, recaptchaSiteKey: string): string {
   return html.replaceAll("__RECAPTCHA_SITE_KEY__", recaptchaSiteKey.replace(/[^A-Za-z0-9_-]/g, ""));
+}
+
+/**
+ * The site's booking link (BOOKING_URL in lib/site-config.ts, Ron's Roam
+ * lobby), made safe to place inside an href="" in the markup. Anything that is
+ * not a plain https URL falls back to the contact page.
+ */
+export function bookingHref(bookingUrl: string): string {
+  try {
+    const url = new URL(bookingUrl);
+    if (url.protocol !== "https:") return "/contact";
+    return url.href.replace(/&/g, "&amp;").replace(/"/g, "%22").replace(/</g, "%3C").replace(/>/g, "%3E");
+  } catch {
+    return "/contact";
+  }
+}
+
+/** Fills the booking link into markup that names it as __BOOKING_URL__. */
+export function withBookingUrl(html: string, bookingUrl: string): string {
+  return html.replaceAll("__BOOKING_URL__", bookingHref(bookingUrl));
+}
+
+/**
+ * SoftwareApplication schema for /studio. No offers block: Rose Studio's prices
+ * are not published until Red Rose approves them, and a schema price would be
+ * a published price.
+ */
+export function studioSchema(description: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": `${SITE_URL}/studio#software`,
+    name: "Rose Studio",
+    description,
+    url: `${SITE_URL}/studio`,
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: "Web browser",
+    audience: { "@type": "BusinessAudience", audienceType: "Dental and medical practices" },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  };
 }

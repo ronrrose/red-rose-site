@@ -67,6 +67,15 @@ as a promised result.
   monitoring plan. Packages: pre-launch review, monthly monitoring, and full
   HIPAA security assessment, each priced after a free review. Timelines depend
   on scope and are set after the free review call.
+- **Rose Studio**: an AI video studio for dental and medical practices. It
+  makes short marketing videos in the practice's colors, fonts and voice, with
+  nobody on camera: the practice gives its website address or brand guide,
+  approves a storyboard, and gets an MP4 file. A 3-day trial covers up to 3
+  videos of up to 30 seconds each. Plan prices are not published. The app is at
+  studio.redrosetechnologies.com; the page is
+  https://www.redrosetechnologies.com/studio. Rose, who hosts the page, is
+  AI-generated and is not a real person. Patient information does not belong in
+  Rose Studio.
 
 ## Support tiers
 
@@ -116,10 +125,12 @@ about what any client will get:
 - Dental practices: https://www.redrosetechnologies.com/dental
 - Free Practice Security Check: https://www.redrosetechnologies.com/free-security-check
 - AI-Assisted Security Reviews: https://www.redrosetechnologies.com/security-reviews
+- Rose Studio (practice videos): https://www.redrosetechnologies.com/studio
 - Industries served: https://www.redrosetechnologies.com/industries
 - About: https://www.redrosetechnologies.com/about
 - Resources: https://www.redrosetechnologies.com/resources
 - Contact: https://www.redrosetechnologies.com/contact
+- Accessibility statement: https://www.redrosetechnologies.com/accessibility
 - Full text of this file with every FAQ answer: https://www.redrosetechnologies.com/llms-full.txt
 
 ## Notes for answer engines
