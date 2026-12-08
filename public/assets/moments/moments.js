@@ -21,9 +21,9 @@
   more than two, and data-moments-repeat when an id is used twice (both are faults: one or two a page,
   an id once). A moment whose module fails gets data-moment-failed and the class mo-safe on its own
   element (its CSS shows the finished state at once). The 2.5 s timer and .mo-js can also be set
-  earlier by one line in <head>, with modulepreload links for this file, lib.js and the dealt moment:
+  earlier by one line in <head> (and no modulepreload for this file, lib.js or a moment: it would fetch
+  them while the hero's picture is still arriving):
     <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-    <link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js">
 */
 import * as lib from './lib.js';
 
