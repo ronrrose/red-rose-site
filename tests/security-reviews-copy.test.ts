@@ -25,7 +25,7 @@ import { TRUST_ITEMS } from "@/components/TrustStrip";
  */
 
 const PAGE_FILES = [
-  "app/[locale]/security-reviews/page.tsx",
+  "app/[locale]/(classic)/security-reviews/page.tsx",
   "lib/security-reviews.ts",
   "lib/positioning.ts",
   "components/TrustStrip.tsx",
@@ -37,13 +37,13 @@ const TOUCHED_FILES = [
   "components/NavBar.tsx",
   "components/JsonLd.tsx",
   "app/layout.tsx",
-  "app/[locale]/HomeContent.tsx",
-  "app/[locale]/about/AboutContent.tsx",
-  "app/[locale]/dental/page.tsx",
-  "app/[locale]/managed-it/page.tsx",
-  "app/[locale]/managed-it/ManagedITContent.tsx",
-  "app/[locale]/managed-it/[city]/page.tsx",
-  "app/[locale]/managed-it/[city]/CityLandingContent.tsx",
+  "content/rose/home.html",
+  "app/[locale]/(classic)/about/AboutContent.tsx",
+  "app/[locale]/(classic)/dental/page.tsx",
+  "app/[locale]/(rose)/managed-it/page.tsx",
+  "content/rose/managed-it.html",
+  "app/[locale]/(classic)/managed-it/[city]/page.tsx",
+  "app/[locale]/(classic)/managed-it/[city]/CityLandingContent.tsx",
   "lib/red-rose-knowledge.ts",
   "public/llms.txt",
 ];
@@ -152,7 +152,7 @@ describe("security reviews copy", () => {
   it("books through Ron's Roam link and has the title Ron asked for", () => {
     expect(BOOK_URL).toBe("https://ro.am/ronrose/meeting");
     expect(TITLE).toBe("AI-Assisted Security Reviews for Healthcare and Nonprofits | Lakewood Ranch and Tampa Bay");
-    const page = readFileSync("app/[locale]/security-reviews/page.tsx", "utf8");
+    const page = readFileSync("app/[locale]/(classic)/security-reviews/page.tsx", "utf8");
     expect(page).not.toMatch(/from "framer-motion"|<Reveal|opacity-0/);
   });
 });
@@ -164,7 +164,7 @@ describe("site-wide positioning", () => {
       industries: "Healthcare | Dental | Financial Services | Professional Services",
       location: "Lakewood Ranch, FL | Serving Clients Nationwide",
     });
-    for (const f of ["components/Footer.tsx", "app/layout.tsx", "app/[locale]/about/AboutContent.tsx", "components/JsonLd.tsx"]) {
+    for (const f of ["components/Footer.tsx", "app/layout.tsx", "app/[locale]/(classic)/about/AboutContent.tsx", "components/JsonLd.tsx"]) {
       expect({ f, uses: readFileSync(f, "utf8").includes("POSITIONING") }).toEqual({ f, uses: true });
     }
   });
@@ -173,8 +173,8 @@ describe("site-wide positioning", () => {
     for (const f of [
       "components/JsonLd.tsx",
       "lib/security-reviews.ts",
-      "app/[locale]/ai-consultant/lakewood-ranch/page.tsx",
-      "app/[locale]/dental-it/lakewood-ranch/page.tsx",
+      "app/[locale]/(classic)/ai-consultant/lakewood-ranch/page.tsx",
+      "app/[locale]/(classic)/dental-it/lakewood-ranch/page.tsx",
     ]) {
       const text = readFileSync(f, "utf8");
       expect({ f, us: text.includes('{ "@type": "Country", name: "United States" }'), local: text.includes('name: "Lakewood Ranch"') }).toEqual({ f, us: true, local: true });

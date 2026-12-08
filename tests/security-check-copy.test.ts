@@ -12,10 +12,10 @@ import { TRUST_ITEMS } from "@/components/TrustStrip";
  */
 
 const FILES = [
-  "app/[locale]/free-security-check/page.tsx",
-  "app/[locale]/free-security-check/unsubscribe/page.tsx",
-  "app/[locale]/dental/page.tsx",
-  "app/[locale]/dental/DentalServices.tsx",
+  "app/[locale]/(classic)/free-security-check/page.tsx",
+  "app/[locale]/(classic)/free-security-check/unsubscribe/page.tsx",
+  "app/[locale]/(classic)/dental/page.tsx",
+  "app/[locale]/(classic)/dental/DentalServices.tsx",
   "components/TrustStrip.tsx",
   "components/FaqList.tsx",
   "components/security-check/ScanForm.tsx",
