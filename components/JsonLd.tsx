@@ -41,7 +41,7 @@ export default function JsonLd() {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
           opens: "08:00",
-          closes: "17:00",
+          closes: "18:00",
         },
         ...(PROFILE_URLS.length ? { sameAs: PROFILE_URLS } : {}),
         founder: {
