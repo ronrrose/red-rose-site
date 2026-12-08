@@ -41,7 +41,7 @@ export default function JsonLd() {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
           opens: "08:00",
-          closes: "17:00",
+          closes: "18:00",
         },
         ...(PROFILE_URLS.length ? { sameAs: PROFILE_URLS } : {}),
         founder: {
@@ -55,7 +55,7 @@ export default function JsonLd() {
             author: { "@type": "Person", name: "Dr. Yudancy Gangi, DMD" },
             reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
             reviewBody:
-              "Ron looked at what we were spending and found $75,000 a year in savings. He moved us from Eaglesoft servers to Curve Dental in the cloud, switched our phones and got us off ADP onto Gusto for payroll.",
+              "Ron looked at what we were spending and found $75,000 a year in savings. He moved us from Eaglesoft servers to Curve Dental in the cloud, switched our phones from Adit to Mango Voice, and got us off ADP onto Gusto for payroll.",
           },
           {
             "@type": "Review",
