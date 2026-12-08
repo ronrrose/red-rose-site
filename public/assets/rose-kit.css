@@ -158,7 +158,7 @@ main > :is(section, .section), footer.closing {
 main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap { position: relative; z-index: 1; height: 100%; }
 main > :is(section, .section) > :is(.wrap, .container):not(.grid) { display: flex; flex-direction: column; }
 main > :is(section, .section) > :is(.wrap, .container).grid { align-content: start; }
-main > :is(section, .section) > .wrap > .fill { flex: 1 1 0; min-height: 0; }
+main > :is(section, .section) > .wrap > .fill { flex: 1 1 0; min-height: auto; }
 main > :is(section, .section).g2, footer.closing.g2 { --h: 2; }
 main > :is(section, .section).g2 > :is(.wrap, .container), footer.closing.g2 > .wrap { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
 main > :is(section, .section).g2 > :is(.wrap, .container) > *, footer.closing.g2 > .wrap > * { min-height: 0; align-self: start; }
@@ -168,8 +168,8 @@ main > :is(section, .section).g2 > :is(.wrap, .container) > :is(.group, .fill) {
   main > :is(section, .section).g2 > .wrap > .grid:last-child,
   main > :is(section, .section).g2 > .wrap > .group > .grid:last-child { align-self: stretch; flex: 1 1 auto; min-height: 0; }
 }
-.group > .fill { flex: 1 1 0; min-height: 0; }
-@media (min-width: 640px) and (max-width: 1279px) {
+.group > .fill { flex: 1 1 0; min-height: auto; }
+@media (min-width: 640px) {
   main > :is(section, .section):not(.hero, .section--hero), footer.closing {
     height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
   }
