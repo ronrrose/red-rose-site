@@ -10,7 +10,7 @@ import { test, expect, type Page } from "@playwright/test";
  * only 650 to 790px for the page once the browser's own bars are drawn).
  */
 
-const PAGES = ["/", "/managed-it", "/credits"];
+const PAGES = ["/", "/managed-it", "/credits", "/studio", "/accessibility"];
 const SIZES: [number, number][] = [[320, 568], [390, 844], [744, 1133], [1024, 768], [1280, 650], [1366, 657], [1440, 790], [1440, 900]];
 
 async function overflowing(page: Page) {
