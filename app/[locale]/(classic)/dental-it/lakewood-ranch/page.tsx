@@ -205,8 +205,8 @@ export default function DentalItLakewoodRanchPage() {
             <blockquote className="text-lg md:text-xl text-ink leading-relaxed mb-6">
               &ldquo;Ron looked at what we were spending and found $75,000 a year
               in savings. He moved us from Eaglesoft servers to Curve Dental in
-              the cloud, switched our phones and got us off ADP onto
-              Gusto for payroll.&rdquo;
+              the cloud, switched our phones from Adit to Mango Voice, and got
+              us off ADP onto Gusto for payroll.&rdquo;
             </blockquote>
             <figcaption className="text-secondary text-sm font-semibold">
               Dr. Yudancy Gangi, DMD
