@@ -8,10 +8,11 @@ import { REDESIGN_PATHS, faqSchema, faqsFromHtml, withSiteKeys } from "@/lib/ros
  * port depends on.
  */
 
-const PAGES = { home: "content/rose/home.html", shield: "content/rose/managed-it.html", credits: "content/rose/credits.html" };
+const PAGES = { home: "content/rose/home.html", shield: "content/rose/managed-it.html", studio: "content/rose/studio.html", credits: "content/rose/credits.html" };
 const read = (f: string) => readFileSync(f, "utf8");
 const home = read(PAGES.home);
 const shield = read(PAGES.shield);
+const studio = read(PAGES.studio);
 const credits = read(PAGES.credits);
 
 /** The coded items of an AVIF (a grid of tiles lists "grid" and several "av01"; Chrome failed to decode those). */
@@ -52,6 +53,7 @@ const PORT_FILES = [
   "app/[locale]/(rose)/layout.tsx",
   "app/[locale]/(rose)/page.tsx",
   "app/[locale]/(rose)/managed-it/page.tsx",
+  "app/[locale]/(rose)/studio/page.tsx",
   "app/[locale]/(rose)/credits/page.tsx",
   "public/assets/site/checkup-form.js",
 ];
@@ -63,6 +65,7 @@ describe("redesigned pages: copy rules", () => {
 
   it("publishes no prices (the only dollar figure is the client's own savings quote on the home page)", () => {
     expect(shield.match(/\$\s?\d/g)).toBeNull();
+    expect(studio.match(/\$\s?\d/g)).toBeNull();
     expect(credits.match(/\$\s?\d/g)).toBeNull();
     expect(Array.from(new Set(home.match(/\$[\d,]+/g)))).toEqual(["$75,000"]);
     expect(shield).toContain("Priced after a free IT checkup");
@@ -71,6 +74,7 @@ describe("redesigned pages: copy rules", () => {
   it("labels Rose as AI-generated wherever she appears", () => {
     expect(home).toMatch(/AI-generated/);
     expect(shield).toMatch(/AI-generated/);
+    expect(studio).toMatch(/AI-generated/);
   });
 
   it("never calls Red Rose certified, accredited or a partner of Anthropic", () => {
@@ -102,7 +106,7 @@ describe("redesigned pages: wiring", () => {
 
   it("serves every local asset the markup names", () => {
     for (const f of Object.values(PAGES)) {
-      for (const [, path] of Array.from(read(f).matchAll(/["'(,]\s*(\/(?:assets|img|rose)\/[^"'\s?,)]+)/g))) {
+      for (const [, path] of Array.from(read(f).matchAll(/["'(,]\s*(\/(?:assets|img|rose|work)\/[^"'\s?,)]+)/g))) {
         if (!/\.\w+$/.test(path)) continue;
         expect({ f, path, exists: existsSync(`public${path}`) }).toEqual({ f, path, exists: true });
       }
@@ -136,7 +140,7 @@ describe("redesigned pages: wiring", () => {
   });
 
   it("posts the checkup form fields the contact API reads", () => {
-    for (const html of [home, shield]) {
+    for (const html of [home, shield, studio]) {
       const form = html.match(/<form[^>]*data-checkup-form[\s\S]*?<\/form>/)?.[0] ?? "";
       expect(form).toContain('action="/api/contact"');
       expect(form).toContain('data-recaptcha-key="__RECAPTCHA_SITE_KEY__"');
@@ -186,5 +190,46 @@ describe("redesigned pages: the kit stylesheet bundle", () => {
   it("public/assets/rose-kit.css is current (rerun node scripts/build-rose-css.mjs after a kit CSS change)", async () => {
     const { bundle } = await import("../scripts/build-rose-css.mjs");
     expect(read("public/assets/rose-kit.css")).toBe(bundle((f: string) => read(`public/assets/${f}`)));
+  });
+});
+
+describe("the Studio door page", () => {
+  it("is linked from the homepage door row, the Services menu and every footer", () => {
+    expect(home).toMatch(/<a class="rows__name link" href="\/studio">Red Rose Studio<\/a>/);
+    for (const html of [home, shield, studio, credits]) {
+      expect(html).toContain('<a href="/studio"');
+      expect(html).toContain('<li><a href="/studio">Websites and marketing</a></li>');
+    }
+  });
+
+  it("shows only Ron's own brands as proof (client sites wait for each client's yes)", () => {
+    const work = studio.slice(studio.indexOf('id="work"'), studio.indexOf("</section>", studio.indexOf('id="work"')));
+    const names = Array.from(work.matchAll(/<h3>([^<]+)<\/h3>/g), (m) => m[1]);
+    expect(names).toEqual(["Red Rose Technologies", "Rise Grow Own", "CIY Capital"]);
+    for (const client of ["GS Fitness", "Occupational Medical", "Enovi", "Accredited Tax"]) expect(studio).not.toContain(client);
+  });
+
+  it("labels Rose in the film and the AI-generated footage on the CIY Capital site", () => {
+    expect(studio).toContain("Rose, the host, is AI-generated.");
+    expect(studio).toContain("The background video on this site is AI-generated.");
+  });
+
+  it("keeps the film silent, unloaded until asked for, and served from this site", () => {
+    const video = studio.match(/<video[^>]*>/)?.[0] ?? "";
+    expect(video).toMatch(/\bmuted\b/);
+    expect(video).toContain('preload="none"');
+    expect(video).toContain('poster="/work/');
+    expect(studio).toMatch(/<source src="\/work\/[^"]+\.mp4" type="video\/mp4">/);
+  });
+
+  it("reads its FAQ for the schema", () => {
+    expect(faqsFromHtml(studio).map((f) => f.question)).toEqual([
+      "How much does a website cost?",
+      "Can you fix our Google listing?",
+      "Will my website be accessible?",
+      "Do you host the website?",
+      "Does your BAA cover the website?",
+      "Do you only build for healthcare?",
+    ]);
   });
 });

@@ -1,4 +1,4 @@
-"""Turn the three mockup pages into site partials (page CSS + body markup + page scripts).
+"""Turn the four mockup pages into site partials (page CSS + body markup + page scripts).
 
 Usage: python3 -I scripts/port_rose_mockup.py <mockup_dir> content/rose
 
@@ -11,7 +11,7 @@ import pathlib
 
 src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
-PAGES = {"index.html": "home.html", "shield.html": "managed-it.html", "credits.html": "credits.html"}
+PAGES = {"index.html": "home.html", "shield.html": "managed-it.html", "credits.html": "credits.html", "studio.html": "studio.html"}
 
 
 def port(html: str) -> str:
@@ -29,13 +29,14 @@ def port(html: str) -> str:
     body = body.replace('href="index.html"', 'href="/"')
     body = re.sub(r'href="shield\.html(#[^"]*)?"', lambda m: 'href="/managed-it' + (m.group(1) or "") + '"', body)
     body = re.sub(r'href="credits\.html(#[^"]*)?"', lambda m: 'href="/credits' + (m.group(1) or "") + '"', body)
+    body = re.sub(r'href="studio\.html(#[^"]*)?"', lambda m: 'href="/studio' + (m.group(1) or "") + '"', body)
     body = re.sub(
         r'href="https://(?:www\.)?redrosetechnologies\.com(/[^"]*)?"',
         lambda m: 'href="' + (m.group(1) or "/") + '"',
         body,
     )
     # assets resolve from the site root on every page
-    body = re.sub(r'(["\'(,]\s*)(assets|img|rose)/', r"\1/\2/", body)
+    body = re.sub(r'(["\'(,]\s*)(assets|img|rose|work)/', r"\1/\2/", body)
     page_css = re.sub(r'(["\'(]\s*)(assets|img|rose)/', r"\1/\2/", page_css)
     # the checkup form posts JSON to the site's contact API (public/assets/site/checkup-form.js)
     body = body.replace(
