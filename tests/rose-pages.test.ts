@@ -233,3 +233,28 @@ describe("the Studio door page", () => {
     ]);
   });
 });
+
+describe("Rose's film on every browser", () => {
+  // The page's own choice, run against real browser identities: WebKit (every iPhone and iPad browser, Safari on the
+  // Mac) must get the HEVC film, whose alpha WebKit draws; it drew the VP9 film's dark backdrop as a box (2026-12-09).
+  const expr = home.match(/const webkit = ([^;]+);/)?.[1] ?? "";
+  const pick = (nav: { vendor: string; userAgent: string; maxTouchPoints: number }) => new Function("navigator", `return ${expr};`)(nav) as boolean;
+  const iphone = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148";
+  const cases: [string, { vendor: string; userAgent: string; maxTouchPoints: number }, boolean][] = [
+    ["Mail or Gmail in-app browser on iPhone (no Safari token)", { vendor: "Apple Computer, Inc.", userAgent: iphone, maxTouchPoints: 5 }, true],
+    ["Safari on iPhone", { vendor: "Apple Computer, Inc.", userAgent: `${iphone} Version/18.1 Safari/604.1`, maxTouchPoints: 5 }, true],
+    ["Chrome on iPhone", { vendor: "Apple Computer, Inc.", userAgent: `${iphone.replace("Mobile/", "CriOS/131.0 Mobile/")} Safari/604.1`, maxTouchPoints: 5 }, true],
+    ["iPad in desktop mode", { vendor: "Apple Computer, Inc.", userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15", maxTouchPoints: 5 }, true],
+    ["Safari on the Mac", { vendor: "Apple Computer, Inc.", userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15", maxTouchPoints: 0 }, true],
+    ["Chrome on the Mac", { vendor: "Google Inc.", userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", maxTouchPoints: 0 }, false],
+    ["Firefox on Windows", { vendor: "", userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0", maxTouchPoints: 0 }, false],
+    ["Chrome on Android", { vendor: "Google Inc.", userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36", maxTouchPoints: 5 }, false],
+  ];
+  for (const [name, nav, hevc] of cases) {
+    it(`${name}: ${hevc ? "HEVC" : "VP9"} film`, () => expect(pick(nav)).toBe(hevc));
+  }
+
+  it("serves both films from this site, with the HEVC one for WebKit", () => {
+    expect(home).toMatch(/const SRC = webkit \? '\/rose\/rose-cutout-hevc\.mp4\?v=\d+' : '\/rose\/rose-cutout\.webm\?v=\d+';/);
+  });
+});

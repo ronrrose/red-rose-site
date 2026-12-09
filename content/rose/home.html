@@ -75,8 +75,12 @@
     .nav__bar > .nav__logo .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .rose { --shift: 64px; }
     .rose__figure { height: 480px; margin-left: calc(var(--shift) * 2); }
-    .rose__bubble { left: 0; top: auto; bottom: 96px; width: 180px; padding: 12px 14px; }
-    .rose__line { font-size: 16px; }
+    /* the card stands beside her legs: across the whole tour her body keeps to the right 62% of her frame below
+       60% of her height (her gestures reach the far left above it), and the card's 190px ends left of that */
+    .rose__bubble { left: 0; top: auto; bottom: 16px; width: 190px; padding: 12px; gap: 8px; }
+    .rose__tag { font-size: 12px; white-space: nowrap; }
+    .rose__line { font-size: 15px; }
+    .rose__actions .btn { height: 36px; padding-inline: 12px; font-size: 14px; }
     .rose-dock { right: 16px; bottom: 16px; }
     .rose-dock__say { max-width: 200px; }
     .rose-dock__me { width: 76px; height: 112px; } .rose-dock__me::before { width: 76px; height: 76px; }
@@ -84,6 +88,8 @@
       -webkit-mask: radial-gradient(circle 38px at 50% calc(100% - 38px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat;
               mask: radial-gradient(circle 38px at 50% calc(100% - 38px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat; }
   }
+
+  @media (max-width: 359px) { .rose__figure { height: 420px; } .rose__bubble { width: 160px; } .rose__tag { white-space: normal; } }   /* the smallest phones: a shorter Rose and a narrower card keep them apart */
 
   /* Photos are AVIF in a <picture> with the JPEG as fallback. The picture takes the frame's absolute fill
      (so the entrance scale and hover zoom still have a box) and the img fills the picture. */
@@ -333,8 +339,10 @@
   {
     const rose = document.querySelector('[data-rose]');
     const v = rose.querySelector('video'), line = rose.querySelector('[data-rose-line]'), acts = rose.querySelector('[data-rose-actions]');
-    const safari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
-    const SRC = safari ? '/rose/rose-cutout-hevc.mp4?v=10' : '/rose/rose-cutout.webm?v=10';
+    // Pick her film by engine, not by the word "Safari": every iPhone and iPad browser (mail apps, Chrome, Aside)
+    // and Safari on the Mac are WebKit, which draws the HEVC film's alpha but not the VP9 one's (that showed a dark box).
+    const webkit = /Apple/.test(navigator.vendor) || /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    const SRC = webkit ? '/rose/rose-cutout-hevc.mp4?v=10' : '/rose/rose-cutout.webm?v=10';
     const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     const setActs = html => { acts.innerHTML = html; acts.querySelectorAll('[data-rose-play]').forEach(b => b.addEventListener('click', toggle)); };
     let started = false;
