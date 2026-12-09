@@ -313,6 +313,25 @@ describe("the accessibility button and Rose on every page", () => {
   it("labels Rose as AI-generated on the classic pages", () => expect(dock).toContain("Rose, AI-generated host"));
 });
 
+describe("Rose's corner bubble is smaller on phones (Ron, 2026-12-09)", () => {
+  // the redesigned pages and the classic pages' script each carry a copy of her phone rules; both must match.
+  // 56px still clears the 44px tap target.
+  const squash = (s: string) => s.replace(/\s+/g, "").replace(/;}/g, "}");
+  const files = { ...PAGES, classic: "public/assets/site/rose-dock.js" };
+  it("draws her disc 56px wide under 640px, with the close button on its edge, on every page", () => {
+    for (const [name, f] of Object.entries(files)) {
+      const css = squash(read(f));
+      expect({
+        name,
+        me: css.includes(".rose-dock__me{width:56px;height:82px}"),
+        disc: css.includes(".rose-dock__me::before{width:56px;height:56px}"),
+        masks: (css.match(/circle28pxat50%calc\(100%-28px\)/g) ?? []).length,
+        close: css.includes(".rose-dock__close{top:auto;bottom:36px;right:-8px}"),
+      }).toEqual({ name, me: true, disc: true, masks: 2, close: true });
+    }
+  });
+});
+
 describe("Red Rose Labs (/ai-clinics), Ron's notes of 2026-12-09", () => {
   it("demos Claude first, beside ChatGPT, Gemini and Copilot", () => {
     const demos = labs.slice(labs.indexOf('id="demos"'), labs.indexOf("</section>", labs.indexOf('id="demos"')));
