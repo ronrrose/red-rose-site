@@ -284,6 +284,11 @@
      104 above and 56 under on a desktop (the kit's 120 / 72), 80 and 40 on a phone (96 / 48). */
   main > :is(section, .section):not(.hero, .section--hero), footer.closing { --padt: 104px; --padb: 56px; }
   @media (max-width: 639px) { main > :is(section, .section):not(.hero, .section--hero), footer.closing { --padt: 80px; --padb: 40px; } }
+  /* 90-day targets: four goals, each under a hairline, labelled as goals (2026-12-09) */
+  .targets__list { margin-top: var(--s-6); }
+  .targets__list > div { border-top: 1px solid var(--line-strong); padding-top: var(--s-4); }
+  .targets__list dt { color: var(--muted); max-width: 26ch; }
+  .targets__note { margin-top: var(--s-6); }
 </style>
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -527,7 +532,22 @@
     </div>
   </section>
 
-  
+    <section class="section targets" id="targets" data-rose-say="These are the goals we set with every practice." aria-labelledby="targets-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="targets-h">What we build toward in your first 90 days</h2>
+        <p>The targets we set with every practice, and measure with you at 30, 60 and 90 days.</p>
+      </div>
+      <dl class="stats targets__list">
+        <div><dt>back each week, for each person on the front desk</dt><dd class="t-stat">10+ hours</dd></div>
+        <div><dt>after-hours call answered and logged</dt><dd class="t-stat">Every</dd></div>
+        <div><dt>retyping: intake forms filed straight to the chart</dt><dd class="t-stat">Zero</dd></div>
+        <div><dt>to draft a reply to a referral</dt><dd class="t-stat">Under 2 min</dd></div>
+      </dl>
+      <p class="t-small muted targets__note">Goals, not past results. What you get depends on your practice, your systems and your team.</p>
+    </div>
+  </section>
+
   <section class="section" id="rollout" data-rose-say="Fourteen days is possible, if you are ready to move." aria-labelledby="rollout-h">
     <div class="wrap">
       <div class="section-head">

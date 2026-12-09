@@ -323,3 +323,12 @@ describe("the three door pages share one rhythm (Ron, 2026-12-09: same flow and 
   });
   it("lays Credits out in the page grid", () => expect(credits).toMatch(/<section class="section credits-list"[^>]*>\s*<div class="wrap">/));
 });
+
+describe("Labs 90-day targets (Ron, 2026-12-09, option A)", () => {
+  it("shows the four goals, labelled as goals and not as past results", () => {
+    expect(labs).toContain('id="targets"');
+    for (const t of ["10+ hours", "Every", "Zero", "Under 2 min"]) expect(labs).toContain(`<dd class="t-stat">${t}</dd>`);
+    expect(labs).toContain("Goals, not past results.");
+    expect(labs).not.toMatch(/\b(guarantee|proven|our clients saw)\b/i);
+  });
+});
