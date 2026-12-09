@@ -25,6 +25,12 @@
   .rose__figure > video { opacity: 0; }
   .rose.is-playing .rose__figure > video { opacity: 1; }
   .rose.is-playing .rose__figure img { opacity: 0; transition-delay: .1s; }
+  /* the card shows each caption line, so the browser's own caption bar stays hidden (iOS drew it under the card) */
+  .rose__figure > video::-webkit-media-text-track-container { display: none !important; }
+  .rose__figure > video::cue { color: transparent; background: transparent; text-shadow: none; }
+  /* iPhone: while she plays, the light cone fades out so nothing behind her video can show as a box */
+  .rose.is-ios .rose__beam { transition: opacity .4s cubic-bezier(.22,1,.36,1); }
+  .rose.is-ios.is-playing .rose__beam { opacity: 0; }
   .rose__figure > button { position: absolute; inset: 0; border: 0; background: none; cursor: pointer; border-radius: 40% 40% 8px 8px; }
   .rose__figure > button:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 4px; }
   .rose__bubble { position: absolute; left: -56px; top: 6%; width: 270px; padding: 16px 18px; border-radius: 18px 18px 18px 4px; background: #fff; color: var(--p-ink);
@@ -155,7 +161,7 @@
         <div class="rose__base" aria-hidden="true"></div>
         <div class="rose__figure">
           <picture><source type="image/avif" srcset="/img/rose-still-420.avif 420w, /img/rose-still-626.avif 626w" sizes="(max-width: 639px) 235px, (max-width: 1023px) 274px, 372px"><img src="/img/rose-still.png?v=10" width="626" height="1280" alt="Rose, the AI-generated host of Red Rose Technologies, in a red suit" fetchpriority="high"></picture>
-          <video playsinline preload="none" aria-hidden="true" tabindex="-1"><track kind="captions" src="/rose/rose-house.vtt" srclang="en" label="English" default></video>
+          <video playsinline preload="none" aria-hidden="true" tabindex="-1"><track kind="captions" src="/rose/rose-house.vtt" srclang="en" label="English"></video>
           <button type="button" data-rose-play aria-label="Play Rose's 28-second tour, with captions"></button>
         </div>
         <div class="rose__bubble">
@@ -342,7 +348,11 @@
     // Pick her film by engine, not by the word "Safari": every iPhone and iPad browser (mail apps, Chrome, Aside)
     // and Safari on the Mac are WebKit, which draws the HEVC film's alpha but not the VP9 one's (that showed a dark box).
     const webkit = /Apple/.test(navigator.vendor) || /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-    const SRC = webkit ? '/rose/rose-cutout-hevc.mp4?v=10' : '/rose/rose-cutout.webm?v=10';
+    // iPhone and iPad draw the HEVC alpha as premultiplied, so their film is premultiplied (black where she is not);
+    // the straight-alpha film washed the stage light out to a white box on iOS. Safari on the Mac draws straight alpha.
+    const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    const SRC = ios ? '/rose/rose-cutout-hevc-ios.mp4?v=11' : webkit ? '/rose/rose-cutout-hevc.mp4?v=10' : '/rose/rose-cutout.webm?v=10';
+    if (ios) rose.classList.add('is-ios');
     const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     const setActs = html => { acts.innerHTML = html; acts.querySelectorAll('[data-rose-play]').forEach(b => b.addEventListener('click', toggle)); };
     let started = false;
@@ -356,7 +366,8 @@
     }
     function toggle() { if (!v.paused && !v.ended) { v.pause(); setActs('<button class="btn btn--primary" type="button" data-rose-play>Keep going</button>'); } else play(); }
     rose.querySelectorAll('[data-rose-play]').forEach(b => b.addEventListener('click', toggle));
-    const track = v.textTracks[0]; track.mode = 'hidden';
+    const track = v.textTracks[0]; const quiet = () => { if (track.mode !== 'hidden') track.mode = 'hidden'; }; quiet();
+    v.textTracks.addEventListener('change', quiet); v.addEventListener('loadedmetadata', quiet); v.addEventListener('playing', quiet);
     track.addEventListener('cuechange', () => { const c = track.activeCues && track.activeCues[0]; if (c) line.textContent = c.text.replace(/\n/g, ' '); });
     v.addEventListener('ended', () => {
       rose.classList.remove('is-playing');
