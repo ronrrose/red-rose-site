@@ -16,7 +16,7 @@ import { test, expect, type Page } from "@playwright/test";
  * padding (72px on a laptop, 48px on a phone), so 160px is a generous limit.
  */
 
-const PAGES = ["/", "/managed-it", "/studio", "/credits"];
+const PAGES = ["/", "/managed-it", "/studio", "/ai-clinics", "/credits"];
 const SIZES: [number, number][] = [[320, 568], [390, 844], [744, 1133], [1024, 768], [1280, 650], [1366, 657], [1440, 790], [1440, 900]];
 
 async function overflowing(page: Page) {

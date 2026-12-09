@@ -1,0 +1,739 @@
+<style>
+  .nav__logo img { width: auto; height: 52px; }   /* the trimmed mark: its RED ROSE wordmark stays readable */
+  @media (max-width: 639px) { .nav__logo img { height: 44px; } }
+  /* the docked Rose (same as the home page): her head and shoulders rise out of a red disc, bottom right */
+  .rose-dock { position: fixed; z-index: 40; right: 24px; bottom: 24px; display: flex; align-items: flex-end; gap: 12px; pointer-events: none;
+    opacity: 0; transform: translateY(16px); transition: opacity .4s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1); }
+  .rose-dock.is-on { opacity: 1; transform: none; }
+  .rose-dock.is-on > * { pointer-events: auto; }
+  .rose-dock__say { max-width: 260px; padding: 12px 14px; border-radius: 16px 16px 4px 16px; background: #fff; color: var(--p-ink); font-size: 15px; line-height: 1.4;
+    border: 1px solid rgb(26 3 6 / .08); box-shadow: 0 14px 32px -16px rgb(26 3 6 / .4); display: grid; gap: 10px; margin-bottom: 18px; }
+  .rose-dock__say[hidden] { display: none; }
+  .rose-dock__say p { margin: 0; }
+  .rose-dock__tag { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--p-muted); }
+  .rose-dock__tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--p-accent); }
+  .rose-dock .rose__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rose-dock .rose__actions .btn { height: 36px; font-size: 14px; padding-inline: 12px; }
+  .rose-dock__me { position: relative; width: 96px; height: 140px; border: 0; padding: 0; background: none; cursor: pointer; flex: none; }
+  .rose-dock__me::before { content: ""; position: absolute; left: 0; bottom: 0; width: 96px; height: 96px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 30%, #b12a2a, #5a0f12 70%, #1a0306); box-shadow: 0 12px 28px -10px rgb(26 3 6 / .55), inset 0 0 0 1px rgb(255 255 255 / .12); }
+  .rose-dock__me img { position: absolute; left: -6px; bottom: 0; width: 108px; height: 140px; object-fit: cover; object-position: 50% 0;
+    -webkit-mask: radial-gradient(circle 48px at 50% calc(100% - 48px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat;
+            mask: radial-gradient(circle 48px at 50% calc(100% - 48px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat; }
+  .rose-dock__me:hover img, .rose-dock__me:focus-visible img { transform: translateY(-2px); transition: transform .3s cubic-bezier(.22,1,.36,1); }
+  .rose-dock__me:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 4px; border-radius: 50%; }
+  .rose-dock__close { position: absolute; right: -6px; top: 34px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: #fff; color: var(--p-ink);
+    box-shadow: 0 2px 8px rgb(26 3 6 / .25); font-size: 14px; line-height: 24px; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .rose-dock { transition: opacity .2s; transform: none; } }
+  @media (max-width: 639px) {
+    .nav__bar > .nav__logo .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .rose-dock { right: 16px; bottom: 16px; }
+    .rose-dock__say { max-width: 200px; }
+    .rose-dock__me { width: 76px; height: 112px; } .rose-dock__me::before { width: 76px; height: 76px; }
+    .rose-dock__me img { left: -4px; width: 84px; height: 112px;
+      -webkit-mask: radial-gradient(circle 38px at 50% calc(100% - 38px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat;
+              mask: radial-gradient(circle 38px at 50% calc(100% - 38px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat; }
+  }
+
+  /* Photos are AVIF in a <picture> with the JPEG as fallback (the closing band) */
+  .close__media > picture { position: absolute; inset: 0; z-index: 0; display: block; }
+  .close__media > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--pos, 50% 50%); }
+
+  /* ------------------------------------------------------------ Labs
+     Every picture on this page is built in HTML and CSS (no stock photo but the closing band). Shared ease: */
+  .labs-stage, .demo, .brain, .console, .ba, .calc { --e: cubic-bezier(.22,1,.36,1); }
+
+  /* hero: one task, four assistants, in a window on the oxblood stage (the Studio stage's ground) */
+  .labs-hero { background: none; container-type: inline-size; }
+  .labs-stage { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: var(--s-5); padding: var(--s-6) 6%;
+    background: radial-gradient(120% 90% at 78% 12%, #4a1218 0%, #280f12 42%, #1a0306 78%); }
+  .demo { position: relative; flex: none; border-radius: 12px; overflow: hidden; background: #fff; color: var(--p-ink);
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / .65), 0 0 0 1px rgb(255 255 255 / .08); }
+  .demo__bar { display: flex; gap: 6px; align-items: center; height: 28px; padding: 0 12px; background: var(--p-surface); }
+  .demo__bar i { width: 9px; height: 9px; border-radius: 50%; background: #d8cfd0; }
+  .demo__bar span { margin-left: 10px; padding: 4px 10px; border-radius: 6px; background: #fff; color: var(--p-muted);
+    font: 500 11px/1.2 var(--font-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .demo__ask { display: grid; gap: 6px; padding: 16px 18px; border-bottom: 1px solid rgb(26 3 6 / .08); }
+  .demo__ask small { font: 500 11px/1.2 var(--font-text); color: var(--p-muted); letter-spacing: .02em; }
+  .demo__ask p { font: 400 15px/1.45 var(--font-text); }
+  .demo__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .demo__col { display: grid; align-content: start; gap: 4px; padding: 14px 14px 18px; border-left: 1px solid rgb(26 3 6 / .08); min-width: 0; }
+  .demo__col:first-child { border-left: 0; }
+  .demo__col b { font: 500 14px/1.2 var(--font-text); }
+  .demo__col small { font: 400 11px/1.3 var(--font-text); color: var(--p-muted); }
+  .demo__col.is-lead { background: #fbf7f7; box-shadow: inset 0 2px 0 var(--p-accent); }
+  .demo__tag { justify-self: start; margin-top: 4px; padding: 3px 7px; border-radius: 999px; background: var(--p-accent); color: #fff; font: 500 10px/1.2 var(--font-text); white-space: nowrap; }
+  .demo__lines { display: grid; gap: 7px; margin-top: 10px; }
+  .demo__lines i { display: block; height: 6px; border-radius: 3px; background: #ece7e7; transform-origin: 0 50%; }
+  .demo__col.is-lead .demo__lines i { background: #ead8d8; }
+  .demo__lines i:nth-child(2) { width: 88%; } .demo__lines i:nth-child(3) { width: 94%; } .demo__lines i:nth-child(4) { width: 72%; } .demo__lines i:nth-child(5) { width: 90%; } .demo__lines i:nth-child(6) { width: 80%; } .demo__lines i:nth-child(7) { width: 46%; }
+  .demo__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 12px 18px; border-top: 1px solid rgb(26 3 6 / .08); background: #fcfbfb; }
+  .demo__foot small { margin-right: 4px; font: 500 11px/1.2 var(--font-text); color: var(--p-muted); }
+  .demo__foot span { padding: 4px 9px; border-radius: 999px; border: 1px solid rgb(26 3 6 / .12); font: 500 11px/1.2 var(--font-text); color: var(--p-ink); background: #fff; }
+  /* the answers write themselves in once, with the page's entrance (nothing moves after) */
+  @media (prefers-reduced-motion: no-preference) {
+    html.m-enter .demo__lines i { transform: scaleX(0); }
+    html.m-enter-done .demo__lines i { transform: none; transition: transform .9s var(--e) calc(var(--c, 0) * 160ms + var(--l, 0) * 90ms + 150ms); }
+  }
+  .demo__lines i:nth-child(2) { --l: 1; } .demo__lines i:nth-child(3) { --l: 2; } .demo__lines i:nth-child(4) { --l: 3; } .demo__lines i:nth-child(5) { --l: 4; } .demo__lines i:nth-child(6) { --l: 5; } .demo__lines i:nth-child(7) { --l: 6; }
+  @container (max-width: 520px) {
+    .demo__ask p { font-size: 14px; }
+    .demo__col { padding: 12px 10px 14px; }
+    .demo__col b { font-size: 13px; }
+    .demo__tag { font-size: 9px; padding: 3px 6px; }
+  }
+  /* a narrow stage (a 1024 laptop): a shorter window, so the two cards under it keep clear of it and of each other */
+  @container (min-width: 401px) and (max-width: 520px) {
+    .demo__foot, .demo__lines i:nth-child(n+6) { display: none; }
+    .node { width: 38%; padding-inline: 8px; }
+    .node b { font-size: 20px; }
+  }
+  @container (max-width: 400px) {
+    .demo__foot small { display: none; }
+    .demo__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .demo__col:nth-child(3) { border-left: 0; }
+    .demo__col:nth-child(n+3) { border-top: 1px solid rgb(26 3 6 / .08); }
+    .demo__lines { margin-top: 8px; gap: 6px; }
+    .demo__lines i:nth-child(n+4) { display: none; }
+  }
+  /* under the window, one row: the kit's float card (in flow here, not pinned to a corner) and the private AI */
+  .stage-row { display: flex; align-items: stretch; gap: var(--s-4); flex: none; }
+  .labs-stage .ly-float { position: relative; left: auto; bottom: auto; width: auto; flex: 1 1 0; min-width: 0; align-content: center; }
+  /* side by side, the stage has a set height: on a short laptop screen (1280x720) the row gives the window the room */
+  @media (min-width: 1024px) { .labs-hero { container-type: size; } }
+  @container (max-height: 569px) { .labs-hero .stage-row { display: none; } }
+  .node { position: relative; flex: none; width: 40%; display: grid; justify-items: center; align-content: center; gap: 8px;
+    padding: 18px 14px 16px; border-radius: 14px; color: #fff; text-align: center;
+    background: linear-gradient(180deg, #4d141c, #2a0b10); border: 1px solid rgb(255 255 255 / .2);
+    box-shadow: 0 30px 60px -24px rgb(0 0 0 / .85), inset 0 1px 0 rgb(255 255 255 / .12); }
+  .node b { font: 400 22px/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+  .node .brain__state { font-size: 12px; }
+  .node__chip { padding: 3px 9px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .2); font: 500 11px/1.3 var(--font-text); color: #fff; }
+  @media (max-width: 1023px) {
+    /* stacked: the window sits in the stage's flow, so the stage is as tall as the window and nothing is cut */
+    /* stacked: the stage grows to fill the rest of the first screen, but never shrinks below the window, so nothing is cut */
+    .hero--split .hero__media.labs-hero { flex: 1 0 auto; height: auto; min-height: 0; display: flex; flex-direction: column; }
+    .labs-stage { position: relative; inset: auto; flex: 1 0 auto; justify-content: center; padding: 24px 5% 24px; }
+    .labs-hero .stage-row { display: none; }
+  }
+  .hero__where { margin-top: var(--s-5); font-size: var(--t-small); line-height: 1.5; color: var(--muted); max-width: 46ch; }
+
+  /* four assistants, Claude first */
+  .ai-list { list-style: none; padding: 0; margin: 0; }
+  .ai-list > .card { display: grid; align-content: start; gap: var(--s-2); padding: var(--s-5); }
+  .ai-list h3 { font: 500 var(--t-h3)/1.2 var(--font-display); letter-spacing: var(--display-tracking); margin-top: var(--s-4); }
+  .ai-list .ai-by { font-size: var(--t-small); color: var(--muted); margin-bottom: var(--s-3); }
+  .ai-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 32px; }
+  .ai-tag { padding: 4px 10px; border-radius: 999px; background: var(--p-accent); color: #fff; font: 500 var(--t-label)/1.3 var(--font-text); white-space: nowrap; }
+  .ai-list > .card.is-lead { border-color: var(--p-accent); box-shadow: inset 0 0 0 1px var(--p-accent); background: #fff; }
+  .ai-list > .card.is-lead .step-num { background: var(--p-accent); color: #fff; border-color: var(--p-accent); }
+  .ai-note { margin-top: var(--s-5); }
+  @media (max-width: 1023px) { .ai-list > .card { grid-column: span 6; } }
+  @media (max-width: 639px) { .ai-list > .card { grid-column: 1 / -1; } }
+
+  /* the private AI: a plan of the building, the AI inside it, the internet outside and not needed */
+  .brain { display: grid; justify-items: center; padding: var(--s-5); border-radius: var(--r-lg); background: var(--p-inv-surface);
+    border: 1px solid rgb(255 255 255 / .08); color: #fff; container-type: inline-size; }
+  .brain__cloud { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 1px dashed rgb(255 255 255 / .32);
+    font-size: 13px; line-height: 1.2; color: var(--p-inv-muted); }
+  .brain__cloud svg { width: 18px; height: 18px; flex: none; }
+  .brain__wire { position: relative; width: 1px; height: 64px; background: repeating-linear-gradient(to bottom, rgb(255 255 255 / .32) 0 4px, transparent 4px 8px); }
+  .brain__cut { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 4px 10px; border-radius: 999px; background: var(--p-inv-surface);
+    border: 1px solid rgb(255 255 255 / .2); font: 500 12px/1.2 var(--font-text); white-space: nowrap; }
+  .brain__house { position: relative; display: grid; justify-items: center; width: 100%; padding: 48px var(--s-5) var(--s-5);
+    border: 1px solid rgb(255 255 255 / .22); border-radius: 16px; background: rgb(255 255 255 / .02); }
+  .brain__label { position: absolute; left: 16px; top: 14px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.2; color: var(--p-inv-muted); }
+  .brain__label svg { width: 16px; height: 16px; }
+  .brain__desks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; list-style: none; padding: 0; margin: 0; }
+  .brain__desks li { position: relative; display: grid; place-items: center; min-height: 48px; padding: 8px 6px; border-radius: 10px; background: rgb(255 255 255 / .07);
+    font-size: 13px; line-height: 1.25; text-align: center; }
+  .brain__desks li::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 24px; background: rgb(255 255 255 / .28); }
+  .brain__bus { width: 75%; height: 1px; margin-top: 24px; background: rgb(255 255 255 / .28); }
+  .brain__stem { width: 1px; height: 24px; background: rgb(255 255 255 / .28); }
+  .brain__core { display: grid; justify-items: center; gap: 8px; width: min(100%, 320px); padding: 20px 20px 18px; border-radius: 14px;
+    background: linear-gradient(180deg, #43121a, #2a0b10); border: 1px solid rgb(255 255 255 / .18);
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / .8), inset 0 1px 0 rgb(255 255 255 / .1); text-align: center; }
+  .brain__vents { display: flex; gap: 5px; }
+  .brain__vents i { width: 3px; height: 14px; border-radius: 2px; background: rgb(255 255 255 / .16); }
+  .brain__core b { font: 400 26px/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+  .brain__state { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.2; color: var(--p-inv-muted); }
+  .brain__state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #6fd39a; box-shadow: 0 0 0 3px rgb(111 211 154 / .18); }
+  .brain__foot { display: inline-flex; align-items: center; gap: 8px; margin-top: var(--s-5); font-size: 13px; line-height: 1.3; color: var(--p-inv-muted); text-align: center; }
+  .brain__foot svg { width: 16px; height: 16px; flex: none; }
+  @container (max-width: 380px) { .brain__desks li { font-size: 12px; padding: 6px 4px; } .brain__house { padding-inline: var(--s-3); } }
+  #local .rows { margin-top: 0; }
+  @media (max-width: 1023px) { .brain-col { margin-top: var(--s-6); } }
+
+  /* cloud AI: the settings that make it safe, switched on one by one as the panel comes into view */
+  .console { border-radius: var(--r-lg); border: 1px solid var(--line); background: #fff; overflow: hidden; box-shadow: 0 30px 60px -44px rgb(26 3 6 / .45); }
+  .console__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; padding: 14px 20px; background: var(--p-surface); font-size: var(--t-small); line-height: 1.3; }
+  .console__bar b { font-weight: 500; }
+  .console__state { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+  .console__state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--p-accent); }
+  .console__list { list-style: none; margin: 0; padding: 0; }
+  .console__list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-5); row-gap: 2px; padding: 14px 20px; border-top: 1px solid var(--line); }
+  .console__list li:first-child { border-top: 0; }
+  .console__list b { font: 500 var(--t-body)/1.35 var(--font-text); }
+  .console__list p { grid-column: 1; font-size: var(--t-small); line-height: 1.45; color: var(--muted); }
+  .sw { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: inline-flex; align-items: center; gap: 8px; font: 500 13px/1 var(--font-text); color: var(--p-accent); }
+  .sw i { position: relative; width: 36px; height: 20px; border-radius: 999px; background: var(--p-accent); transition: background-color .3s ease var(--d, 0ms); }
+  .sw i::after { content: ""; position: absolute; top: 2px; left: 18px; width: 16px; height: 16px; border-radius: 50%; background: #fff;
+    box-shadow: 0 1px 3px rgb(26 3 6 / .3); transition: transform .45s var(--e) var(--d, 0ms); }
+  .sw::after { content: "On"; width: 2.2em; }
+  .console.is-pre .sw { color: var(--muted); }
+  .console.is-pre .sw i { background: #d9d0d1; }
+  .console.is-pre .sw i::after { transform: translateX(-16px); }
+  .console.is-pre .sw::after { content: "Off"; }
+  .console__list li:nth-child(2) { --d: 140ms; } .console__list li:nth-child(3) { --d: 280ms; } .console__list li:nth-child(4) { --d: 420ms; }
+  .console__list li:nth-child(5) { --d: 560ms; } .console__list li:nth-child(6) { --d: 700ms; } .console__list li:nth-child(7) { --d: 840ms; } .console__list li:nth-child(8) { --d: 980ms; }
+  @media (prefers-reduced-motion: reduce) { .sw i, .sw i::after { transition: none; } }
+  .cloud-note { margin-top: var(--s-5); }
+  @media (min-width: 1024px) { .cloud-text { position: sticky; top: calc(var(--nav, 72px) + var(--s-7)); align-self: start; } }
+  @media (max-width: 1023px) { .console-col { margin-top: var(--s-6); } }
+  @media (max-width: 639px) { .console__list li, .console__bar { padding-inline: 16px; } .console__list li { column-gap: var(--s-4); } }
+
+  /* before and after: AI chaos, then a smooth operation */
+  .ba-grid { align-items: stretch; }
+  .ba { display: grid; grid-template-rows: auto auto 1fr; gap: var(--s-5); padding: var(--s-5); border-radius: var(--r-lg); min-width: 0; }
+  .ba--before { background: var(--p-surface); }
+  .ba__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
+  .ba__head h3 { font-size: var(--t-h3); }
+  .ba__when { padding: 4px 10px; border-radius: 999px; font: 500 var(--t-label)/1.3 var(--font-text); background: #fff; color: var(--p-muted); }
+  .ba--after .ba__when { background: rgb(255 255 255 / .1); color: #fff; }
+  .ba__stage { position: relative; height: 248px; border-radius: 12px; overflow: hidden; }
+  .ba--before .ba__stage { background: #fff; background-image: radial-gradient(rgb(26 3 6 / .07) 1px, transparent 1px); background-size: 14px 14px; }
+  .ba__tangle { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ba__tangle path { fill: none; stroke: #cbb9ba; stroke-width: 1.2; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
+  .mess { position: absolute; left: var(--x); top: var(--y); max-width: 44%; transform: rotate(var(--r)); display: flex; align-items: center; gap: 7px;
+    padding: 8px 11px; border-radius: 8px; background: #fff; border: 1px solid rgb(26 3 6 / .12); box-shadow: 0 10px 20px -12px rgb(26 3 6 / .4);
+    font: 500 13px/1.25 var(--font-text); color: var(--p-ink); }
+  .mess::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #c9bcbd; flex: none; }
+  .mess--warn { border-color: rgb(139 26 26 / .45); color: var(--p-accent); background: #fdf6f6; }
+  .mess--warn::before { background: var(--p-accent); }
+  .mess--ask { width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 50%; font: 500 16px/1 var(--font-display); color: var(--p-muted); }
+  .mess--ask::before { content: none; }
+  .ba--after .ba__stage { display: grid; align-content: start; gap: 10px; height: auto; min-height: 248px; padding: 16px; background: var(--p-inv-surface); border: 1px solid rgb(255 255 255 / .08); }
+  .ba--before .ba__stage { container-type: inline-size; }
+  .mess { white-space: nowrap; }
+  /* a phone-width card: the chips keep one line each and take their own spots, so none covers another */
+  @container (max-width: 380px) {
+    .mess { max-width: none; }
+    .mess--c1 { --x: 4% !important; --y: 5% !important; }
+    .mess--c2 { --x: 49% !important; --y: 4% !important; }
+    .mess--c3 { --x: 5% !important; --y: 30% !important; }
+    .mess--c4 { --x: 49% !important; --y: 47% !important; }
+    .mess--warn { --x: 3% !important; --y: 64% !important; }
+    .mess--c6 { --x: 52% !important; --y: 80% !important; }
+    .mess--ask { --x: 86% !important; --y: 23% !important; }
+  }
+  .flow__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: 10px 12px; border-radius: 10px; background: rgb(255 255 255 / .08); font: 500 14px/1.3 var(--font-text); }
+  .flow__head span { display: inline-flex; align-items: center; gap: 8px; }
+  .flow__head span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #6fd39a; }
+  .flow__pill { padding: 3px 9px; border-radius: 999px; background: #fff; color: var(--p-ink); font: 500 12px/1.3 var(--font-text); white-space: nowrap; }
+  .flow__log { list-style: none; margin: 0; padding: 0; display: grid; }
+  .flow__log li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: 11px 12px; border-top: 1px solid rgb(255 255 255 / .08); font-size: 14px; line-height: 1.3; }
+  .flow__log li:first-child { border-top: 0; }
+  .flow__log em { font-style: normal; font-size: 12px; color: var(--p-inv-muted); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .flow__log em::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: rgb(255 255 255 / .14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.2' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+  .ba__list { display: grid; gap: var(--s-3); align-content: start; }
+  .ba__list li { display: grid; grid-template-columns: 20px 1fr; gap: var(--s-3); align-items: start; }
+  .ba__list--no li::before { content: ""; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; border: 1.5px solid #b9a9aa;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.2 7.2l5.6 5.6M12.8 7.2l-5.6 5.6' stroke='%237a6768' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 17px no-repeat; }
+  @media (max-width: 1023px) { .ba-grid > .ba { grid-column: 1 / -1; } }
+  @media (max-width: 639px) { .ba--before .ba__stage { height: 236px; } .mess { font-size: 12px; padding: 7px 9px; } }
+
+  /* the estimate */
+  .calc { display: grid; gap: var(--s-5); padding: var(--s-5); border-radius: var(--r-lg); background: var(--p-surface); }
+  .calc__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+  .calc__fields { align-items: end; }
+  .calc .field { align-content: end; }
+  .calc .field label small { display: block; margin-top: 2px; }
+  .calc .field input { background: #fff; }
+  .calc .field small { font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+  .calc__share-row { display: flex; align-items: center; gap: var(--s-4); }
+  .calc input[type="range"] { flex: 1 1 auto; height: 44px; padding: 0; border: 0; background: none; accent-color: var(--p-accent); cursor: pointer; }
+  .calc input[type="range"]:focus-visible { box-shadow: none; outline: 2px solid var(--p-accent); outline-offset: 2px; border-radius: 999px; }
+  .calc__pct { min-width: 4.5ch; text-align: right; font: 500 var(--t-lead)/1 var(--font-text); font-variant-numeric: tabular-nums; }
+  .calc__out { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); padding: var(--s-5); border-radius: 14px; background: var(--p-inv-bg); color: #fff; }
+  .calc__out > div { display: grid; gap: var(--s-2); min-width: 0; }
+  .calc__k { font-size: var(--t-small); line-height: 1.4; color: var(--p-inv-muted); }
+  .calc__num { font: 400 clamp(30px, 1.3vw + 20px, 40px)/1.05 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .calc__foot { font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
+  @media (max-width: 639px) { .calc__fields, .calc__out { grid-template-columns: minmax(0, 1fr); } .calc { padding: var(--s-4); } }
+  @media (max-width: 1023px) { .calc-col { margin-top: var(--s-6); } }
+
+  /* rollout: two tracks */
+  .tracks { align-items: stretch; }
+  .tracks > .card { display: grid; align-content: start; gap: var(--s-4); padding: var(--s-6); }
+  .tracks .t-stat { font-size: clamp(36px, 1.6vw + 24px, 48px); }
+  .tracks .track-name { font: 500 var(--t-small)/1.3 var(--font-text); color: var(--muted); }
+  .tracks > .card.is-rapid { background: var(--p-inv-bg); border-color: var(--p-inv-bg); }
+  @media (max-width: 1023px) { .tracks > .card { grid-column: 1 / -1; } }
+  @media (max-width: 639px) { .tracks > .card { padding: var(--s-5); } }
+
+  /* clinics: three sessions */
+  .sessions { list-style: none; padding: 0; margin: 0; }
+  .sessions > .card { display: grid; align-content: start; gap: var(--s-3); padding: var(--s-5); }
+  .sessions h3 { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; }
+  .sessions .t-label { color: var(--muted); }
+  @media (max-width: 1023px) { .sessions > .card { grid-column: 1 / -1; } }
+  .clinic-foot { margin-top: var(--s-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+  /* Tighter rhythm, same as Shield (Ron, 2026-12-09): every section after the hero, and the close, is padded
+     104 above and 56 under on a desktop (the kit's 120 / 72), 80 and 40 on a phone (96 / 48). */
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing { --padt: 104px; --padb: 56px; }
+  @media (max-width: 639px) { main > :is(section, .section):not(.hero, .section--hero), footer.closing { --padt: 80px; --padb: 40px; } }
+</style>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="/"><img src="/img/logo-mark-h52.png" srcset="/img/logo-mark-h52.png 1x, /img/logo-mark-h104.png 2x, /img/logo-mark-h156.png 3x" alt="" width="46" height="52"><span class="nav__name">Red Rose Technologies</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="/#doors" aria-current="page">Services <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Three teams</p>
+              <a href="/studio">Red Rose Studio<span>Websites and marketing</span></a>
+              <a href="/managed-it">Red Rose Shield<span>IT, security and HIPAA</span></a>
+              <a href="/ai-clinics" aria-current="page">Red Rose Labs<span>AI and automation</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Labs</p>
+              <a href="#demos">Live demos<span>Claude first, then three more</span></a>
+              <a href="#local">Private AI<span>Runs in your building</span></a>
+              <a href="#savings">Time savings<span>Estimate your hours</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="/#start">How we start</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#results">Results</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#ron">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#demo">Book a live AI demo</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Red Rose Labs, the AI and automation team</p>
+        <h1 id="hero-h">AI and automation for practices</h1>
+        <p class="hero__lead">See Claude, ChatGPT, Gemini and Copilot side by side on your own tasks. Then we set up the one that fits: a private AI that runs in your building, or cloud AI set up for HIPAA.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#demo">Book a live AI demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#local">See the private AI</a>
+        </div>
+        <p class="hero__where">Based in Lakewood Ranch, Florida, with clients across the U.S., including California, New York, Texas and Florida.</p>
+      </div>
+      <div class="hero__media labs-hero span-6 start-7">
+        <div class="labs-stage">
+          <div class="demo" aria-hidden="true">
+            <div class="demo__bar"><i></i><i></i><i></i><span>Live demo: one task, four assistants</span></div>
+            <div class="demo__ask"><small>Your task</small><p>Summarize this referral letter and draft a reply to the referring office.</p></div>
+            <div class="demo__cols">
+              <div class="demo__col is-lead" style="--c: 0"><b>Claude</b><small>Anthropic</small><span class="demo__tag">Our main one</span><span class="demo__lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="demo__col" style="--c: 1"><b>ChatGPT</b><small>OpenAI</small><span class="demo__lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="demo__col" style="--c: 2"><b>Gemini</b><small>Google</small><span class="demo__lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+              <div class="demo__col" style="--c: 3"><b>Copilot</b><small>Microsoft</small><span class="demo__lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            </div>
+            <div class="demo__foot"><small>We compare</small><span>Accuracy</span><span>Tone</span><span>Privacy</span><span>Speed</span></div>
+          </div>
+          <div class="stage-row">
+            <div class="ly-float">
+              <div class="ly-float__row"><span class="ly-live">Live demo</span><span>Your tasks</span></div>
+              <div class="ly-float__title">Claude first, then ChatGPT, Gemini and Copilot</div>
+            </div>
+            <div class="node" aria-hidden="true"><span class="brain__vents"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Private AI</b><span class="brain__state">In your building</span><span class="node__chip">Works offline</span></div>
+          </div>
+          <p class="sr-only">A live demo window: one practice task sent to Claude, ChatGPT, Gemini and Copilot at once, with Claude first. Beside it, a private AI that runs in the practice and works offline.</p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="demos" data-rose-say="Claude goes first. It's our main one." aria-labelledby="demos-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="demos-h">Four assistants, side by side, live</h2>
+        <p>We run your real tasks through all four while you watch, so you see what each one does well before you choose.</p>
+      </div>
+      <ol class="grid ai-list">
+        <li class="card span-3 is-lead"><div class="ai-top"><span class="step-num">1</span><span class="ai-tag">Where we start</span></div><h3>Claude</h3><p class="ai-by">by Anthropic</p><p>Our main one, and the one we use most. Every demo starts here.</p></li>
+        <li class="card span-3"><div class="ai-top"><span class="step-num">2</span></div><h3>ChatGPT</h3><p class="ai-by">by OpenAI</p><p>The name most people know. We show where it fits a practice, and where it does not.</p></li>
+        <li class="card span-3"><div class="ai-top"><span class="step-num">3</span></div><h3>Gemini</h3><p class="ai-by">by Google</p><p>Google's assistant, a natural fit for practices that run on Google Workspace.</p></li>
+        <li class="card span-3"><div class="ai-top"><span class="step-num">4</span></div><h3>Copilot</h3><p class="ai-by">by Microsoft</p><p>Built into Microsoft 365. Useful once it is set up for your practice, not before.</p></li>
+      </ol>
+      <p class="t-small muted ai-note">Claude, ChatGPT, Gemini and Copilot are trademarks of their owners.</p>
+    </div>
+  </section>
+
+  <section class="section statement" id="promise" data-rose-say="Patient data first, then the tools." data-moment="word-highlight" aria-label="How Labs works">
+    <div class="wrap">
+      <p class="t-label">How Labs works</p>
+      <p class="mo-wh__text">Many offices start with AI the wrong way round: tools first, rules later. We start with <strong>where your patient data goes</strong>, then choose the AI and build the automations around it.</p>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="local" data-rose-say="This one keeps working with the internet down." aria-labelledby="local-h">
+    <div class="wrap grid">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="local-h">A private AI that runs in your building</h2>
+          <p>The option we lead with: an AI brain on hardware in your practice. It works offline, it needs no cloud subscription, and patient data never leaves the building.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">In your building</span><p>The AI runs on a computer in your practice, set up and looked after by our team.</p></li>
+          <li><span class="rows__name">Works offline</span><p>When the internet goes down, your team keeps working with it.</p></li>
+          <li><span class="rows__name">No cloud subscription</span><p>There is no cloud AI plan to pay for it every month.</p></li>
+          <li><span class="rows__name">Patient data stays put</span><p>Questions, documents and answers stay on your own network and never leave the building.</p></li>
+        </ul>
+      </div>
+      <div class="span-5 start-8 brain-col">
+        <div class="brain" aria-hidden="true">
+          <span class="brain__cloud"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Cloud and internet</span>
+          <span class="brain__wire"><span class="brain__cut">Not needed</span></span>
+          <div class="brain__house">
+            <span class="brain__label"><svg viewBox="0 0 16 16"><path d="M2.5 7.2 8 2.8l5.5 4.4V13.5h-11z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Your practice</span>
+            <ul class="brain__desks"><li>Front desk</li><li>Billing</li><li>Doctors</li><li>Office manager</li></ul>
+            <span class="brain__bus"></span>
+            <span class="brain__stem"></span>
+            <div class="brain__core">
+              <span class="brain__vents"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <b>Private AI</b>
+              <span class="brain__state">Running on your hardware</span>
+            </div>
+            <span class="brain__foot"><svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Patient data stays in the building</span>
+          </div>
+        </div>
+        <p class="sr-only">Diagram: the front desk, billing, doctors and the office manager all connect to a private AI inside the practice. The line to the cloud and the internet is marked not needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cloud" data-rose-say="Copilot is basic until the right policies are on." aria-labelledby="cloud-h">
+    <div class="wrap grid">
+      <div class="span-5 cloud-text">
+        <div class="section-head">
+          <h2 id="cloud-h">Cloud AI and Copilot, set up for HIPAA</h2>
+          <p>If you would rather use cloud AI or Microsoft Copilot, we set it up for HIPAA. Out of the box these tools are basic. They only work safely, and well, once the right policies are turned on for your practice.</p>
+        </div>
+        <p class="t-small muted cloud-note">We set cloud AI up under a BAA where the vendor offers one. No AI tool is ready for patient data out of the box: it depends on how it is set up and used.</p>
+      </div>
+      <div class="span-6 start-7 console-col">
+        <div class="console" data-console>
+          <div class="console__bar"><b>Cloud AI and Copilot: your practice</b><span class="console__state">After our setup</span></div>
+          <ul class="console__list">
+            <li><b>Business associate agreement</b><p>Signed with the vendor, where the vendor offers one.</p><span class="sw" aria-hidden="true"><i></i></span></li>
+            <li><b>Who can see what</b><p>Access and sharing policies, so the AI only reaches what each person may see.</p><span class="sw" aria-hidden="true"><i></i></span></li>
+            <li><b>Data-loss prevention</b><p>Rules that stop patient data leaving through AI, email or shared files.</p><span class="sw" aria-hidden="true"><i></i></span></li>
+            <li><b>Sensitivity labels</b><p>Patient files marked private, so the AI and your staff treat them that way.</p><span class="sw" aria-hidden="true"><i></i></span></li>
+            <li><b>Audit logging</b><p>A record of who asked what, and what the AI opened.</p><span class="sw" aria-hidden="true"><i></i></span></li>
+            <li><b>Retention</b><p>How long questions and answers are kept, set to your policy.</p><span class="sw" aria-hidden="true"><i></i></span></li>
+            <li><b>Guardrails</b><p>What staff may paste, upload or connect, and which AI sites are blocked.</p><span class="sw" aria-hidden="true"><i></i></span></li>
+            <li><b>Training</b><p>Your team learns what is safe to type into AI, and what is not.</p><span class="sw" aria-hidden="true"><i></i></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="before-after" data-rose-say="From five tools and no rules, to one setup with a log." aria-labelledby="ba-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ba-h">From AI chaos to a smooth operation</h2>
+        <p>What AI often looks like in a busy office today, and what it looks like once we have set it up.</p>
+      </div>
+      <div class="grid ba-grid">
+        <article class="ba ba--before span-6" aria-labelledby="ba-before-h">
+          <div class="ba__head"><h3 id="ba-before-h">AI chaos</h3><span class="ba__when">Before</span></div>
+          <div class="ba__stage" aria-hidden="true">
+            <svg class="ba__tangle" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M18 14 C 40 40, 70 0, 72 12"/><path d="M40 40 C 10 60, 80 70, 74 50"/><path d="M14 68 C 30 40, 60 90, 66 80"/><path d="M72 14 C 95 40, 60 60, 74 50"/><path d="M20 16 C 0 40, 30 50, 16 66"/><path d="M90 24 C 80 60, 90 80, 68 80"/></svg>
+            <span class="mess mess--c1" style="--x: 5%; --y: 8%; --r: -5deg">Chatbot tab</span>
+            <span class="mess mess--c2" style="--x: 53%; --y: 6%; --r: 4deg">Free AI website</span>
+            <span class="mess mess--c3" style="--x: 26%; --y: 33%; --r: -2deg">Personal account</span>
+            <span class="mess mess--c4" style="--x: 58%; --y: 42%; --r: 6deg">Browser add-on</span>
+            <span class="mess mess--warn" style="--x: 4%; --y: 63%; --r: 3deg">Patient note pasted</span>
+            <span class="mess mess--c6" style="--x: 52%; --y: 73%; --r: -4deg">Another chatbot</span>
+            <span class="mess mess--ask" style="--x: 86%; --y: 22%; --r: 0deg">?</span>
+          </div>
+          <ul class="ba__list ba__list--no">
+            <li>Staff pasting into random chatbots</li>
+            <li>No AI policy</li>
+            <li>Five tools doing one job</li>
+            <li>Nobody knows what data went where</li>
+          </ul>
+        </article>
+        <article class="ba ba--after ground-inverse span-6" aria-labelledby="ba-after-h">
+          <div class="ba__head"><h3 id="ba-after-h">A smooth operation</h3><span class="ba__when">After</span></div>
+          <div class="ba__stage" aria-hidden="true">
+            <div class="flow__head"><span>One approved AI</span><em class="flow__pill">Policies on</em></div>
+            <ol class="flow__log">
+              <li><span>Intake form filed to the chart</span><em>Logged</em></li>
+              <li><span>Appointment reminders sent</span><em>Logged</em></li>
+              <li><span>Referral reply drafted for review</span><em>Logged</em></li>
+              <li><span>Staff question answered</span><em>Logged</em></li>
+            </ol>
+          </div>
+          <ul class="checks">
+            <li>One approved setup</li>
+            <li>Policies on</li>
+            <li>Automations running</li>
+            <li>A clear log of what happened</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="savings" data-rose-say="Move the numbers to match your practice." aria-labelledby="savings-h">
+    <div class="wrap grid">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="savings-h">Estimate the hours you could get back</h2>
+          <p>Phones, forms and paperwork take hours every week. Put in your own numbers and see what automating part of that work is worth in a year.</p>
+        </div>
+        <p class="t-small muted">An estimate, not a quote or a promise. It assumes 48 working weeks a year, and the share automated is an assumption you set.</p>
+      </div>
+      <div class="span-6 start-7 calc-col">
+        <form class="calc" data-calc aria-label="Time savings estimate" onsubmit="return false">
+          <div class="calc__fields">
+            <div class="field"><label for="c-staff">Staff who do this work <small>Everyone on phones and paperwork</small></label>
+              <input id="c-staff" name="staff" type="number" inputmode="numeric" min="1" max="200" step="1" value="8"></div>
+            <div class="field"><label for="c-hours">Hours each, per week <small>On phones, forms and paperwork</small></label>
+              <input id="c-hours" name="hours" type="number" inputmode="decimal" min="0" max="40" step="0.5" value="10"></div>
+            <div class="field"><label for="c-cost">Loaded hourly cost, in dollars <small>Pay plus taxes and benefits</small></label>
+              <input id="c-cost" name="cost" type="number" inputmode="decimal" min="0" max="250" step="1" value="35"></div>
+            <div class="field calc__share"><label for="c-share">Share of that work automated <small>An assumption you set</small></label>
+              <div class="calc__share-row"><input id="c-share" name="share" type="range" min="5" max="80" step="5" value="30" aria-valuetext="30 percent"><output class="calc__pct" for="c-share" data-calc-pct>30%</output></div></div>
+          </div>
+          <div class="calc__out">
+            <div><span class="calc__k">Hours back each year</span><span class="calc__num" data-calc-hours>1,152</span></div>
+            <div><span class="calc__k">What that time is worth each year</span><span class="calc__num" data-calc-dollars>$40,320</span></div>
+          </div>
+          <p class="sr-only" aria-live="polite" aria-atomic="true" data-calc-live></p>
+          <p class="calc__foot">Estimate only: staff times hours times the share automated times 48 weeks.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="section" id="rollout" data-rose-say="Fourteen days is possible, if you are ready to move." aria-labelledby="rollout-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="rollout-h">Two ways to roll out</h2>
+        <p>Pick the pace that fits your practice. The rapid track depends on you as much as on us.</p>
+      </div>
+      <div class="grid tracks">
+        <article class="card span-6">
+          <p class="track-name">Standard</p>
+          <p class="t-stat">About 90 days</p>
+          <p>A demo, a plan, the setup, the policies and the training, then automations added one at a time while your practice keeps running.</p>
+          <ul class="checks">
+            <li>A live demo on your own tasks</li>
+            <li>Your AI set up, local or cloud</li>
+            <li>Policies, logging and training in place</li>
+            <li>Automations added one at a time</li>
+          </ul>
+        </article>
+        <article class="card span-6 is-rapid ground-inverse">
+          <p class="track-name">Rapid</p>
+          <p class="t-stat">Live in 14 days</p>
+          <p>Possible only when you give us everything up front and name a dedicated person on your side who can move at our pace.</p>
+          <ul class="checks">
+            <li>Everything up front: access, documents and decisions</li>
+            <li>A dedicated person on your side, with the time to work with us</li>
+            <li>If either is missing, the standard track is the right one</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="clinics" data-rose-say="Three sessions, and your team builds real automations." aria-labelledby="clinics-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="clinics-h">Hands-on AI clinics for your team</h2>
+        <p>Three sessions of 90 minutes each, for your team or for a local business group. People leave with automations working, not just notes.</p>
+      </div>
+      <ol class="grid sessions">
+        <li class="card span-4"><span class="step-num">1</span><h3>AI basics that matter</h3><p>Live demos on real practice tasks, Claude first. Everyone picks the three tasks that waste the most of their week.</p></li>
+        <li class="card span-4"><span class="step-num">2</span><h3>Build your first automations</h3><p>Email replies, scheduling, follow-ups and document templates, built in the room. No coding.</p></li>
+        <li class="card span-4"><span class="step-num">3</span><h3>Do it right, then scale it</h3><p>Privacy, wrong answers and HIPAA risks, an AI policy your team can follow, and a 90-day plan.</p></li>
+      </ol>
+      <div class="clinic-foot">
+        <a class="btn btn--primary" href="#demo">Ask about a clinic</a>
+        <p class="t-small muted">For practices, chambers and local business groups.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" data-rose-say="Questions practices ask before they bring in AI." aria-labelledby="faq-h">
+    <div class="wrap grid">
+      <div class="span-4">
+        <div class="section-head"><h2 id="faq-h">Questions before you bring in AI</h2></div>
+        <p class="t-small muted">Bring a real task to the demo. We run it through all four assistants while you watch.</p>
+      </div>
+      <div class="faq span-7 start-6">
+        <div class="faq__item"><h3>Which AI do you recommend?</h3><p>It depends on your practice. Claude by Anthropic is our main one, and we show ChatGPT, Gemini and Copilot next to it so you can compare them on your own work.</p></div>
+        <div class="faq__item"><h3>Can we use ChatGPT or Copilot with patient data?</h3><p>Not out of the box. A cloud AI tool is only ready for patient data once it is set up for HIPAA: a BAA where the vendor offers one, access and sharing policies, data-loss prevention, audit logs, retention and training. We set that up, and if a tool cannot be set up that way, we tell you.</p></div>
+        <div class="faq__item"><h3>What is a private, local AI?</h3><p>An AI that runs on hardware in your practice. It works offline, there is no cloud subscription for it, and patient data never leaves the building.</p></div>
+        <div class="faq__item"><h3>Is a local AI as capable as the cloud assistants?</h3><p>The largest cloud models are stronger on the hardest tasks. For everyday practice work, like drafting letters, summarizing documents and answering staff questions, a local AI is often enough. The demo shows you both side by side, so you can judge.</p></div>
+        <div class="faq__item"><h3>How much does it cost?</h3><p>It depends on your practice, the hardware and what we automate. We scope it with you and give you a price before any work starts.</p></div>
+        <div class="faq__item"><h3>How fast can we be up and running?</h3><p>About 90 days on the standard track. Live in 14 days on the rapid track, which is possible only when you give us everything up front and name a dedicated person on your side who can move at our pace.</p></div>
+        <div class="faq__item"><h3>Will you sign a BAA?</h3><p>Yes. Red Rose Shield, our IT and security team, signs a business associate agreement with your practice. For cloud AI, we also set it up under the vendor's BAA where the vendor offers one.</p></div>
+        <div class="faq__item"><h3>Do you work outside Florida?</h3><p>Yes. We are based in Lakewood Ranch, Florida, with clients across the U.S., including California, New York, Texas and Florida.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="demo" data-rose-say="Tell us a task and Ron calls you back." aria-labelledby="demo-h">
+    <div class="wrap grid">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="demo-h">Book a live AI demo</h2>
+          <p>Ron calls you back to set a time, at your office or on a video call. Bring a real task and we run it through all four assistants while you watch. Nothing to sign.</p>
+        </div>
+        <p class="t-small muted">Rather call? Monday to Friday, 8am to 6pm Eastern: <a class="link" href="tel:+19412064709">(941) 206-4709</a></p>
+      </div>
+      <div class="span-6 start-7">
+                <form class="form" action="/api/contact" method="post" data-checkup-form data-recaptcha-key="__RECAPTCHA_SITE_KEY__" data-sent="Your demo request is in. Ron will call you back." novalidate>
+          <div class="field"><label for="f-first">First name</label>
+            <input id="f-first" name="firstName" type="text" autocomplete="given-name" required aria-describedby="f-first-err">
+            <p class="field__error" id="f-first-err" hidden>Write your first name.</p></div>
+          <div class="field"><label for="f-last">Last name</label>
+            <input id="f-last" name="lastName" type="text" autocomplete="family-name" required aria-describedby="f-last-err">
+            <p class="field__error" id="f-last-err" hidden>Write your last name.</p></div>
+          <div class="field"><label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+          <div class="field"><label for="f-phone">Phone (optional)</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-err">
+            <p class="field__error" id="f-phone-err" hidden>Write a phone number, like (941) 555-0100.</p></div>
+          <div class="field"><label for="f-practice">Practice or business name</label>
+            <input id="f-practice" name="practice" type="text" autocomplete="organization" required aria-describedby="f-practice-err">
+            <p class="field__error" id="f-practice-err" hidden>Write the name of your practice or business.</p></div>
+          <div class="field"><label for="f-worry">What takes your team the most time? (optional)</label>
+            <input id="f-worry" name="message" type="text" autocomplete="off" aria-describedby="f-worry-err">
+            <p class="field__error" id="f-worry-err" hidden>Write a few words.</p></div>
+          <p class="sr-only" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></p>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Book a live AI demo</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Talk to Red Rose Labs</h2><p class="t-lead">Private AI and automation for practices. Based in Lakewood Ranch, with clients across the U.S.</p></div>
+        <a class="btn btn--primary" href="#demo">Book a live AI demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+            <div class="close__media" style="--pos: 62% 50%"><picture><source type="image/avif" srcset="/assets/img/photo-labs-band-640.avif 640w, /assets/img/photo-labs-band-960.avif 960w, /assets/img/photo-labs-band-1280.avif 1280w, /assets/img/photo-labs-band-1920.avif 1920w" sizes="(max-width: 1023px) 100vw, 1280px"><img src="/assets/img/photo-labs-band-1280.jpg" srcset="/assets/img/photo-labs-band-640.jpg 640w, /assets/img/photo-labs-band-960.jpg 960w, /assets/img/photo-labs-band-1280.jpg 1280w, /assets/img/photo-labs-band-1920.jpg 1920w" sizes="(max-width: 1023px) 100vw, 1280px" width="1280" height="534" alt="A modern home office of stone, glass and warm oak, with a desk and bookshelves beside tall windows onto trees" loading="lazy" decoding="async" data-source="unsplash" data-subject="a home office"></picture></div>
+    </div>
+    <div class="closing__links">
+            <div class="grid">
+        <div class="span-6 stack-4">
+          <address class="footer__address">8433 Enterprise Circle<br>Suite 100<br>Lakewood Ranch, FL 34202</address>
+          <p><a class="link" href="tel:+19412064709">(941) 206-4709</a></p>
+          <p><a class="link" href="mailto:info@redrosetechnologies.com">info@redrosetechnologies.com</a></p>
+          <p class="t-small muted">Monday to Friday, 8am to 6pm Eastern. <a class="link" href="https://www.openstreetmap.org/search?query=8433%20Enterprise%20Circle%20Lakewood%20Ranch%20FL">Get directions</a></p>
+        </div>
+        <div class="span-3 start-7 footer__col">
+          <h3>Services</h3>
+          <ul><li><a href="/managed-it">Managed IT and security</a></li><li><a href="/studio">Websites and marketing</a></li><li><a href="/dental">Dental IT</a></li><li><a href="/security-reviews">Security reviews</a></li><li><a href="/free-security-check">Free security check</a></li><li><a href="/ai-clinics" aria-current="page">AI and automation</a></li></ul>
+        </div>
+        <div class="span-3 start-10 footer__col">
+          <h3>Red Rose Technologies</h3>
+          <ul><li><a href="/#ron">About Ron</a></li><li><a href="/#results">Results</a></li><li><a href="/resources">Resources</a></li><li><a href="#contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Red Rose Technologies LLC. Rose is an AI-generated host.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<aside class="rose-dock" aria-label="Rose, AI-generated host" data-rose-dock>
+  <div class="rose-dock__say" data-dock-say hidden>
+    <span class="rose-dock__tag">Rose, AI-generated host</span>
+    <p data-dock-line></p>
+    <div class="rose__actions" data-dock-actions hidden>
+      <a class="btn btn--primary" href="#demo">Book a live AI demo</a>
+      <a class="btn btn--secondary" href="/#top">Hear my tour</a>
+    </div>
+  </div>
+  <button class="rose-dock__me" type="button" data-dock-me aria-expanded="false" aria-label="Talk to Rose"><picture><source type="image/avif" srcset="/img/rose-bust-216.avif"><img src="/img/rose-bust.png" width="240" height="268" alt="" fetchpriority="low" decoding="async"></picture></button>
+  <button class="rose-dock__close" type="button" data-dock-close aria-label="Hide Rose">&times;</button>
+</aside>
+
+<script>
+  // Rose on a door page: she waits in the corner from the start, says one line per section, and offers the demo when tapped.
+  {
+    const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dock = document.querySelector('[data-rose-dock]'), say = dock.querySelector('[data-dock-say]'), dl = dock.querySelector('[data-dock-line]'),
+          da = dock.querySelector('[data-dock-actions]'), me = dock.querySelector('[data-dock-me]');
+    let hidden = false, timer;
+    const show = (text, withActions, ms = 5000) => { if (hidden) return; dl.textContent = text; da.hidden = !withActions; say.hidden = false; me.setAttribute('aria-expanded', 'true');
+      clearTimeout(timer); if (!withActions) timer = setTimeout(() => { say.hidden = true; me.setAttribute('aria-expanded', 'false'); }, ms); };
+    setTimeout(() => { dock.classList.add('is-on'); if (!still()) show("This is Labs, our AI and automation team. Tap me any time.", false, 6000); }, 1200);
+    const said = new Set();
+    const sayObs = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting || hidden || still() || said.has(e.target.id)) return;
+      said.add(e.target.id); show(e.target.dataset.roseSay, false);
+    }), { threshold: 0.5 });
+    document.querySelectorAll('[data-rose-say]').forEach(s => sayObs.observe(s));
+    me.addEventListener('click', () => say.hidden || da.hidden ? show('Want a live AI demo, or my 28-second tour first?', true) : (say.hidden = true, me.setAttribute('aria-expanded', 'false')));
+    dock.querySelector('[data-dock-close]').addEventListener('click', () => { hidden = true; dock.classList.remove('is-on'); });
+  }
+</script>
+<script>
+  // The cloud settings switch on once, one by one, as the panel comes into view. Without script, or with reduced motion, they are simply on.
+  (function () {
+    var c = document.querySelector('[data-console]');
+    if (!c || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    c.classList.add('is-pre');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { c.classList.remove('is-pre'); io.disconnect(); } });
+    }, { threshold: 0.35 });
+    io.observe(c);
+  })();
+</script>
+<script>
+  // The time estimate: staff x hours a week x share automated x 48 weeks, and that time at the loaded hourly cost.
+  (function () {
+    var f = document.querySelector('[data-calc]');
+    if (!f) return;
+    var WEEKS = 48;
+    var staff = f.querySelector('#c-staff'), hours = f.querySelector('#c-hours'), cost = f.querySelector('#c-cost'), share = f.querySelector('#c-share');
+    var outH = f.querySelector('[data-calc-hours]'), outD = f.querySelector('[data-calc-dollars]'), pct = f.querySelector('[data-calc-pct]'), live = f.querySelector('[data-calc-live]');
+    var num = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+    var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+    var val = function (el) { var v = parseFloat(el.value); if (!isFinite(v)) v = 0; return Math.min(Math.max(v, parseFloat(el.min) || 0), parseFloat(el.max) || v); };
+    var t;
+    function run(quiet) {
+      var s = val(share), h = val(staff) * val(hours) * (s / 100) * WEEKS, d = h * val(cost);
+      outH.textContent = num.format(h); outD.textContent = usd.format(d);
+      pct.textContent = s + '%'; share.setAttribute('aria-valuetext', s + ' percent');
+      clearTimeout(t);
+      if (quiet === true) return;
+      t = setTimeout(function () { live.textContent = 'Estimate: about ' + num.format(h) + ' hours a year, worth about ' + usd.format(d) + '.'; }, 700);
+    }
+    f.addEventListener('input', function () { run(); });
+    // on leaving a box, a number outside its range is set back to the nearest one we count
+    f.addEventListener('change', function (e) { if (e.target.type === 'number' && e.target.value !== '') { e.target.value = val(e.target); run(); } });
+    run(true);
+  })();
+</script>

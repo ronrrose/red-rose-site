@@ -8,12 +8,13 @@ import { REDESIGN_PATHS, faqSchema, faqsFromHtml, withSiteKeys } from "@/lib/ros
  * port depends on.
  */
 
-const PAGES = { home: "content/rose/home.html", shield: "content/rose/managed-it.html", studio: "content/rose/studio.html", credits: "content/rose/credits.html" };
+const PAGES = { home: "content/rose/home.html", shield: "content/rose/managed-it.html", studio: "content/rose/studio.html", labs: "content/rose/labs.html", credits: "content/rose/credits.html" };
 const read = (f: string) => readFileSync(f, "utf8");
 const home = read(PAGES.home);
 const shield = read(PAGES.shield);
 const studio = read(PAGES.studio);
 const credits = read(PAGES.credits);
+const labs = read(PAGES.labs);
 
 /** The coded items of an AVIF (a grid of tiles lists "grid" and several "av01"; Chrome failed to decode those). */
 function avifItems(b: Buffer): { items: string[]; ispe: boolean; av1C: boolean } {
@@ -54,6 +55,7 @@ const PORT_FILES = [
   "app/[locale]/(rose)/page.tsx",
   "app/[locale]/(rose)/managed-it/page.tsx",
   "app/[locale]/(rose)/studio/page.tsx",
+  "app/[locale]/(rose)/ai-clinics/page.tsx",
   "app/[locale]/(rose)/credits/page.tsx",
   "public/assets/site/checkup-form.js",
 ];
@@ -69,6 +71,8 @@ describe("redesigned pages: copy rules", () => {
     expect(shield).toContain("Custom quote");
     expect(studio.match(/\$\s?\d/g)).toBeNull();
     expect(credits.match(/\$\s?\d/g)).toBeNull();
+    // The savings estimator's own output is the only dollar figure on Labs, and it is worked out from the visitor's inputs.
+    expect(labs.replace(/<span class="calc__num" data-calc-dollars>[^<]*<\/span>/, "").match(/\$\s?\d/g)).toBeNull();
     expect(Array.from(new Set(home.match(/\$[\d,]+/g)))).toEqual(["$75,000"]);
     expect(shield).toContain("Priced after a free IT checkup"); // Professional: no number approved
   });
@@ -77,6 +81,7 @@ describe("redesigned pages: copy rules", () => {
     expect(home).toMatch(/AI-generated/);
     expect(shield).toMatch(/AI-generated/);
     expect(studio).toMatch(/AI-generated/);
+    expect(labs).toMatch(/AI-generated/);
   });
 
   it("never calls Red Rose certified, accredited or a partner of Anthropic", () => {
@@ -287,4 +292,25 @@ describe("the accessibility button and Rose on every page", () => {
     expect(a11y).toContain("const KEY = 'a11y-settings';");
   });
   it("labels Rose as AI-generated on the classic pages", () => expect(dock).toContain("Rose, AI-generated host"));
+});
+
+describe("Red Rose Labs (/ai-clinics), Ron's notes of 2026-12-09", () => {
+  it("demos Claude first, beside ChatGPT, Gemini and Copilot", () => {
+    const demos = labs.slice(labs.indexOf('id="demos"'), labs.indexOf("</section>", labs.indexOf('id="demos"')));
+    const at = (n: string) => demos.indexOf(n);
+    for (const n of ["Claude", "ChatGPT", "Gemini", "Copilot"]) expect({ n, found: at(n) >= 0 }).toEqual({ n, found: true });
+    expect(at("Claude")).toBeLessThan(at("ChatGPT"));
+  });
+  it("covers the private AI, HIPAA setup for cloud AI, before and after, savings, both rollout tracks and where we work", () => {
+    for (const id of ["local", "cloud", "before-after", "savings", "rollout", "faq"]) expect(labs).toContain(`id="${id}"`);
+    expect(labs).toMatch(/works offline/i);
+    expect(labs).toContain("Live in 14 days");
+    expect(labs).toContain("About 90 days");
+    for (const st of ["California", "New York", "Texas", "Florida", "Lakewood Ranch"]) expect(labs).toContain(st);
+  });
+  it("claims no results until Ron gives real ones, and never calls an AI tool HIPAA compliant", () => {
+    expect(labs).not.toMatch(/HIPAA[- ]compliant/i);
+    expect(labs).not.toMatch(/\d+\s?% (faster|less|more|of)/i);
+  });
+  it("keeps Rose in the corner", () => expect(labs).toContain("data-rose-dock"));
 });
