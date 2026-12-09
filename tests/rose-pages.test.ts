@@ -279,17 +279,24 @@ describe("Rose's film on every browser", () => {
 
 describe("a deploy reaches phones on their next visit", () => {
   // 2026-12-09: Ron's iPhone still showed the white box and caption bar hours after the fix went live. vercel.json let
-  // browsers keep a page for an hour and then show it stale for a day. Vercel's CDN copy is replaced on every deploy, so
-  // only s-maxage (which Vercel keeps and turns into max-age=0, must-revalidate for the browser) may cache pages.
+  // browsers keep a page for an hour and then show it stale for a day. #69 moved that to s-maxage, but the live site then
+  // sent `public, s-maxage=3600, stale-while-revalidate=86400` straight to browsers (seen 14:24 ET), and a browser may
+  // show the old copy once while it fetches the new one. So browsers get max-age=0, must-revalidate (a quick "not
+  // changed" when nothing has), and only Vercel's CDN, whose copy is replaced on every deploy, keeps pages for an hour.
   const v = JSON.parse(read("vercel.json")) as { headers: Array<{ source: string; headers: Array<{ key: string; value: string }> }> };
-  const caching = v.headers.flatMap((h) => h.headers.filter((x) => x.key.toLowerCase() === "cache-control").map((x) => ({ source: h.source, value: x.value })));
-  it("never lets a browser keep a page or site file without checking for a new one", () => {
-    expect(caching.length).toBeGreaterThan(0);
-    for (const c of caching) expect({ source: c.source, browserMaxAge: /(^|[\s,])max-age=[1-9]/.test(c.value) }).toEqual({ source: c.source, browserMaxAge: false });
+  const pick = (key: string) => v.headers.flatMap((h) => h.headers.filter((x) => x.key.toLowerCase() === key).map((x) => ({ source: h.source, value: x.value })));
+  const covers = (source: string, path: string) => new RegExp(`^${source}$`).test(path);
+  const browser = pick("cache-control");
+  it("makes a browser check for a new page or site file on every visit", () => {
+    expect(browser.length).toBeGreaterThan(0);
+    for (const c of browser) {
+      const keepsOld = /(^|[\s,])max-age=[1-9]|stale-while-revalidate|s-maxage|immutable/.test(c.value);
+      expect({ source: c.source, keepsOld }).toEqual({ source: c.source, keepsOld: false });
+    }
+    expect(browser.find((c) => covers(c.source, "/"))?.value).toBe("public, max-age=0, must-revalidate");
   });
-  it("still lets Vercel's CDN cache the homepage", () => {
-    const home = caching.find((c) => new RegExp(`^${c.source}$`).test("/"));
-    expect(home?.value).toMatch(/\bs-maxage=\d+/);
+  it("still lets Vercel's CDN, and only Vercel's, cache the homepage", () => {
+    expect(pick("vercel-cdn-cache-control").find((c) => covers(c.source, "/"))?.value).toMatch(/(^|[\s,])max-age=[1-9]\d*/);
   });
 });
 
