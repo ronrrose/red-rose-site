@@ -47,6 +47,10 @@
   .rose-dock { position: fixed; z-index: 40; right: 24px; bottom: 24px; display: flex; align-items: flex-end; gap: 12px; pointer-events: none;
     opacity: 0; transform: translateY(16px); transition: opacity .4s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1); }
   .rose-dock.is-on { opacity: 1; transform: none; }
+  .rose-dock:not(.is-on) { visibility: hidden; } /* out of the Tab order while she is not showing */
+  .rose-dock__say { order: -1; } /* after her in the DOM, so Tab goes from her to her card; drawn to her left */
+  .rose-dock__tag { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--p-muted); }
+  .rose-dock__tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--p-accent); }
   .rose-dock.is-on > * { pointer-events: auto; }
   .rose-dock__say { max-width: 260px; padding: 12px 14px; border-radius: 16px 16px 4px 16px; background: #fff; color: var(--p-ink); font-size: 15px; line-height: 1.4;
     border: 1px solid rgb(26 3 6 / .08); box-shadow: 0 14px 32px -16px rgb(26 3 6 / .4); display: grid; gap: 10px; margin-bottom: 18px; }
@@ -279,7 +283,7 @@
             <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
           <div class="field"><label for="f-phone">Phone (optional)</label>
             <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-err">
-            <p class="field__error" id="f-phone-err" hidden>Write a phone number, like (941) 555-0100.</p></div>
+            <p class="field__error" id="f-phone-err" hidden>Write a phone number with its area code.</p></div>
           <div class="field"><label for="f-practice">Practice name</label>
             <input id="f-practice" name="practice" type="text" autocomplete="organization" required aria-describedby="f-practice-err">
             <p class="field__error" id="f-practice-err" hidden>Write the name of your practice.</p></div>
@@ -329,14 +333,15 @@
 </footer>
 
 <aside class="rose-dock" aria-label="Rose, AI-generated host" data-rose-dock>
+  <button class="rose-dock__me" type="button" data-dock-me aria-expanded="false" aria-label="Talk to Rose"><picture><source type="image/avif" srcset="/img/rose-bust-216.avif"><img src="/img/rose-bust.png?v=8" width="324" height="420" alt="" fetchpriority="low" decoding="async"></picture></button>
   <div class="rose-dock__say" data-dock-say hidden>
+    <span class="rose-dock__tag">Rose, AI-generated host</span>
     <p data-dock-line></p>
     <div class="rose__actions" data-dock-actions hidden>
       <a class="btn btn--primary" href="#checkup">Book a free IT checkup</a>
       <button class="btn btn--secondary" type="button" data-dock-replay>Replay my tour</button>
     </div>
   </div>
-  <button class="rose-dock__me" type="button" data-dock-me aria-expanded="false" aria-label="Talk to Rose"><picture><source type="image/avif" srcset="/img/rose-bust-216.avif"><img src="/img/rose-bust.png?v=8" width="324" height="420" alt="" fetchpriority="low" decoding="async"></picture></button>
   <button class="rose-dock__close" type="button" data-dock-close aria-label="Hide Rose">&times;</button>
 </aside>
 
@@ -354,7 +359,8 @@
     const SRC = ios ? '/rose/rose-cutout-hevc-ios.mp4?v=11' : webkit ? '/rose/rose-cutout-hevc.mp4?v=10' : '/rose/rose-cutout.webm?v=10';
     if (ios) rose.classList.add('is-ios');
     const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const setActs = html => { acts.innerHTML = html; acts.querySelectorAll('[data-rose-play]').forEach(b => b.addEventListener('click', toggle)); };
+    // keep focus on the controls when they are swapped (Play, Pause, Keep going), so keyboard users are not dropped to the page top
+    const setActs = html => { const had = acts.contains(document.activeElement); acts.innerHTML = html; acts.querySelectorAll('[data-rose-play]').forEach(b => b.addEventListener('click', toggle)); if (had) acts.querySelector('button, a')?.focus(); };
     let started = false;
     function play() {
       if (!started) { v.src = SRC; started = true; }
@@ -411,5 +417,7 @@
     me.addEventListener('click', () => say.hidden || da.hidden ? show('Want to start with the free IT checkup, or hear my tour again?', true) : (say.hidden = true, me.setAttribute('aria-expanded', 'false')));
     dock.querySelector('[data-dock-replay]').addEventListener('click', () => { say.hidden = true; window.roseReplay(); });
     dock.querySelector('[data-dock-close]').addEventListener('click', () => { hidden = true; dock.classList.remove('is-on'); });
+    // Escape closes her card and puts focus back on her (WCAG 2.1.1, QA 2026-12-09)
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !say.hidden) { say.hidden = true; me.setAttribute('aria-expanded', 'false'); if (dock.contains(document.activeElement)) me.focus(); } });
   }
 </script>

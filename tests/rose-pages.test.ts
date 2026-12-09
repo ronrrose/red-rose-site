@@ -314,3 +314,12 @@ describe("Red Rose Labs (/ai-clinics), Ron's notes of 2026-12-09", () => {
   });
   it("keeps Rose in the corner", () => expect(labs).toContain("data-rose-dock"));
 });
+
+describe("the three door pages share one rhythm (Ron, 2026-12-09: same flow and cadence)", () => {
+  it("pads every section after the hero 104/56 on a desktop and 80/40 on a phone", () => {
+    for (const [name, html] of Object.entries({ shield, studio, labs })) {
+      expect({ name, desk: html.includes("--padt: 104px; --padb: 56px;"), phone: html.includes("--padt: 80px; --padb: 40px;") }).toEqual({ name, desk: true, phone: true });
+    }
+  });
+  it("lays Credits out in the page grid", () => expect(credits).toMatch(/<section class="section credits-list"[^>]*>\s*<div class="wrap">/));
+});

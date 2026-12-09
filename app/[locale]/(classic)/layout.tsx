@@ -57,6 +57,8 @@ export default async function LocaleLayout({
               <HardNavToRedesign />
               {/* Rose in the corner, as on the redesigned pages (public/assets/site/rose-dock.js). */}
               <Script src="/assets/site/rose-dock.js" strategy="afterInteractive" />
+              {/* Keeps keyboard focus clear of the fixed header, Rose and the accessibility button. */}
+              <Script src="/assets/site/focus-guard.js" strategy="afterInteractive" />
             </I18nProvider>
           </NextIntlClientProvider>
         </ThemeProvider>

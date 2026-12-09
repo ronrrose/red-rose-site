@@ -30,6 +30,10 @@ const CSS = `
   transition: background-color .2s cubic-bezier(.22,1,.36,1), box-shadow .2s cubic-bezier(.22,1,.36,1), transform .2s cubic-bezier(.22,1,.36,1); }
 #a11y-widget .a11y-fab:hover { background: #3b5de7; box-shadow: 0 10px 15px -3px rgb(74 108 247 / .5); }
 #a11y-widget .a11y-fab:active { transform: scale(.96); }
+/* a two-tone focus ring, visible on the white page and on the dark bands alike */
+#a11y-widget .a11y-fab:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 5px #1a0306; }
+/* long addresses wrap instead of pushing the page sideways at large text sizes */
+footer a[href^="mailto:"] { overflow-wrap: anywhere; }
 /* While the phone menu is open it owns the screen, so the button steps aside (it sat on the menu's main button). */
 body:has(.nav__toggle[aria-expanded="true"]) #a11y-widget { display: none; }
 /* On phones the page ends with room to spare, so the last footer links clear this button and Rose. */

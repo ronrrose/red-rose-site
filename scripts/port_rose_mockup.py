@@ -26,6 +26,7 @@ def port(html: str) -> str:
     body = re.sub(r"<!--[\s\S]*?-->\n?", "", body)
     # pages and live links become site-relative
     body = re.sub(r'href="index\.html#', 'href="/#', body)
+    body = re.sub(r'href="index\.html\?', 'href="/?', body)  # e.g. Rose's "Hear my tour": /?rose=play
     body = body.replace('href="index.html"', 'href="/"')
     body = re.sub(r'href="shield\.html(#[^"]*)?"', lambda m: 'href="/managed-it' + (m.group(1) or "") + '"', body)
     body = re.sub(r'href="credits\.html(#[^"]*)?"', lambda m: 'href="/credits' + (m.group(1) or "") + '"', body)

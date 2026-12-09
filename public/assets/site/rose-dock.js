@@ -11,7 +11,7 @@
   var CSS = [
     '.rose-dock{position:fixed;z-index:40;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;gap:12px;pointer-events:none;',
     'opacity:0;transform:translateY(16px);transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1);font-family:inherit}',
-    '.rose-dock.is-on{opacity:1;transform:none}.rose-dock.is-on>*{pointer-events:auto}',
+    '.rose-dock.is-on{opacity:1;transform:none}.rose-dock.is-on>*{pointer-events:auto}.rose-dock:not(.is-on){visibility:hidden}.rose-dock__say{order:-1}',
     '.rose-dock__say{max-width:260px;padding:12px 14px;border-radius:16px 16px 4px 16px;background:#fff;color:#1a0306;font-size:15px;line-height:1.4;',
     'border:1px solid rgb(26 3 6/.08);box-shadow:0 14px 32px -16px rgb(26 3 6/.4);display:grid;gap:10px;margin-bottom:18px}',
     '.rose-dock__say[hidden],.rose-dock__acts[hidden]{display:none}.rose-dock__say p{margin:0}',
@@ -55,6 +55,9 @@
     dock.setAttribute('aria-label', 'Rose, AI-generated host');
     dock.setAttribute('data-rose-dock', '');
     dock.innerHTML =
+      '<button class="rose-dock__me" type="button" data-dock-me aria-expanded="false" aria-label="Talk to Rose">' +
+        '<picture><source type="image/avif" srcset="/img/rose-bust-216.avif"><img src="/img/rose-bust.png" width="240" height="268" alt="" fetchpriority="low" decoding="async"></picture>' +
+      '</button>' +
       '<div class="rose-dock__say" data-dock-say hidden>' +
         '<span class="rose-dock__tag">Rose, AI-generated host</span>' +
         '<p data-dock-line></p>' +
@@ -63,9 +66,6 @@
           '<a class="rose-dock__btn rose-dock__btn--secondary" href="/?rose=play">Hear my tour</a>' +
         '</div>' +
       '</div>' +
-      '<button class="rose-dock__me" type="button" data-dock-me aria-expanded="false" aria-label="Talk to Rose">' +
-        '<picture><source type="image/avif" srcset="/img/rose-bust-216.avif"><img src="/img/rose-bust.png" width="240" height="268" alt="" fetchpriority="low" decoding="async"></picture>' +
-      '</button>' +
       '<button class="rose-dock__close" type="button" data-dock-close aria-label="Hide Rose">&times;</button>';
     document.body.appendChild(dock);
 
@@ -90,7 +90,7 @@
     });
     dock.querySelector('[data-dock-close]').addEventListener('click', function () { hidden = true; dock.classList.remove('is-on'); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !say.hidden) { say.hidden = true; me.setAttribute('aria-expanded', 'false'); }
+      if (e.key === 'Escape' && !say.hidden) { say.hidden = true; me.setAttribute('aria-expanded', 'false'); if (dock.contains(document.activeElement)) me.focus(); }
     });
   }
 

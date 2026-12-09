@@ -13,6 +13,8 @@
   .rose-dock { position: fixed; z-index: 40; right: 24px; bottom: 24px; display: flex; align-items: flex-end; gap: 12px; pointer-events: none;
     opacity: 0; transform: translateY(16px); transition: opacity .4s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1); }
   .rose-dock.is-on { opacity: 1; transform: none; }
+  .rose-dock:not(.is-on) { visibility: hidden; } /* out of the Tab order while she is not showing */
+  .rose-dock__say { order: -1; } /* after her in the DOM, so Tab goes from her to her card; drawn to her left */
   .rose-dock.is-on > * { pointer-events: auto; }
   .rose-dock__say { max-width: 260px; padding: 12px 14px; border-radius: 16px 16px 4px 16px; background: #fff; color: var(--p-ink); font-size: 15px; line-height: 1.4;
     border: 1px solid rgb(26 3 6 / .08); box-shadow: 0 14px 32px -16px rgb(26 3 6 / .4); display: grid; gap: 10px; margin-bottom: 18px; }
@@ -170,7 +172,7 @@
     </div>
   </section>
 
-  <section class="section" id="plans" data-rose-say="Three plans, from $149 per user a month. Enterprise is a custom quote." aria-labelledby="plans-h">
+  <section class="section" id="plans" data-rose-say="Three plans, from $149 per user, per month. Enterprise is a custom quote." aria-labelledby="plans-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="plans-h">Three plans, from $149 per user, per month</h2>
@@ -282,7 +284,7 @@
             <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
           <div class="field"><label for="f-phone">Phone (optional)</label>
             <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-err">
-            <p class="field__error" id="f-phone-err" hidden>Write a phone number, like (941) 555-0100.</p></div>
+            <p class="field__error" id="f-phone-err" hidden>Write a phone number with its area code.</p></div>
           <div class="field"><label for="f-practice">Practice name</label>
             <input id="f-practice" name="practice" type="text" autocomplete="organization" required aria-describedby="f-practice-err">
             <p class="field__error" id="f-practice-err" hidden>Write the name of your practice.</p></div>
@@ -332,15 +334,15 @@
 </footer>
 
 <aside class="rose-dock" aria-label="Rose, AI-generated host" data-rose-dock>
+  <button class="rose-dock__me" type="button" data-dock-me aria-expanded="false" aria-label="Talk to Rose"><picture><source type="image/avif" srcset="/img/rose-bust-216.avif"><img src="/img/rose-bust.png" width="240" height="268" alt="" fetchpriority="low" decoding="async"></picture></button>
   <div class="rose-dock__say" data-dock-say hidden>
     <span class="rose-dock__tag">Rose, AI-generated host</span>
     <p data-dock-line></p>
     <div class="rose__actions" data-dock-actions hidden>
       <a class="btn btn--primary" href="#checkup">Book a free IT checkup</a>
-      <a class="btn btn--secondary" href="/#top">Hear my tour</a>
+      <a class="btn btn--secondary" href="/?rose=play">Hear my tour</a>
     </div>
   </div>
-  <button class="rose-dock__me" type="button" data-dock-me aria-expanded="false" aria-label="Talk to Rose"><picture><source type="image/avif" srcset="/img/rose-bust-216.avif"><img src="/img/rose-bust.png" width="240" height="268" alt="" fetchpriority="low" decoding="async"></picture></button>
   <button class="rose-dock__close" type="button" data-dock-close aria-label="Hide Rose">&times;</button>
 </aside>
 
@@ -368,5 +370,7 @@
     document.querySelectorAll('[data-rose-say]').forEach(s => sayObs.observe(s));
     me.addEventListener('click', () => say.hidden || da.hidden ? show('Want a free IT checkup, or my 28-second tour first?', true) : (say.hidden = true, me.setAttribute('aria-expanded', 'false')));
     dock.querySelector('[data-dock-close]').addEventListener('click', () => { hidden = true; dock.classList.remove('is-on'); });
+    // Escape closes her card and puts focus back on her (WCAG 2.1.1, QA 2026-12-09)
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !say.hidden) { say.hidden = true; me.setAttribute('aria-expanded', 'false'); if (dock.contains(document.activeElement)) me.focus(); } });
   }
 </script>
