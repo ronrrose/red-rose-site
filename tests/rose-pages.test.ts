@@ -63,12 +63,14 @@ describe("redesigned pages: copy rules", () => {
     for (const f of PORT_FILES) expect({ f, emDash: /—|&mdash;|\\u2014/.test(read(f)) }).toEqual({ f, emDash: false });
   });
 
-  it("publishes no prices (the only dollar figure is the client's own savings quote on the home page)", () => {
-    expect(shield.match(/\$\s?\d/g)).toBeNull();
+  it("publishes only the Shield starting price Ron approved (2026-12-09), plus the client's own savings quote on the home page", () => {
+    expect(Array.from(new Set(shield.match(/\$[\d,]+/g)))).toEqual(["$135"]);
+    expect(shield).toContain("From $135 per user, per month");
+    expect(shield).toContain("Custom quote");
     expect(studio.match(/\$\s?\d/g)).toBeNull();
     expect(credits.match(/\$\s?\d/g)).toBeNull();
     expect(Array.from(new Set(home.match(/\$[\d,]+/g)))).toEqual(["$75,000"]);
-    expect(shield).toContain("Priced after a free IT checkup");
+    expect(shield).toContain("Priced after a free IT checkup"); // Professional: no number approved
   });
 
   it("labels Rose as AI-generated wherever she appears", () => {

@@ -53,6 +53,13 @@
   /* Below 1024px the grid stacks and a photo frame has no row height to stretch to (it measured 0px, so the
      photo vanished on tablets and phones). Stacked, each photo frame takes a ratio of its own. */
   @media (max-width: 1023px) { .frame--photo:has(> .frame__img, > picture) { --ratio: 66%; } }
+
+  /* Tighter rhythm on this page (Ron, 2026-12-09): every section after the hero, and the close, is padded
+     104 above and 56 under on a desktop (the kit's 120 / 72), 80 and 40 on a phone (96 / 48), so the gap
+     between two sections drops from 192 to 160 (144 to 120 on a phone). Sections still grow with their
+     content, and an anchored heading still clears the fixed header (72, or 56 on a phone) by 32 / 24. */
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing { --padt: 104px; --padb: 56px; }
+  @media (max-width: 639px) { main > :is(section, .section):not(.hero, .section--hero), footer.closing { --padt: 80px; --padb: 40px; } }
 </style>
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -67,13 +74,13 @@
               <p class="t-label">Three teams</p>
               <a href="/studio">Red Rose Studio<span>Websites and marketing</span></a>
               <a href="/managed-it" aria-current="page">Red Rose Shield<span>IT, security and HIPAA</span></a>
-              <a href="/#doors">Red Rose Labs<span>AI and automation</span></a>
+              <a href="/ai-clinics">Red Rose Labs<span>AI and automation</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Shield</p>
               <a href="#included">What's included<span>Help desk to backups</span></a>
               <a href="#testing">Security testing<span>Penetration tests and reviews</span></a>
-              <a href="#plans">Plans<span>Priced after your checkup</span></a>
+              <a href="#plans">Plans<span>From $135 per user, per month</span></a>
             </div>
           </div>
         </div>
@@ -104,7 +111,7 @@
         </div>
       </div>
       <div class="hero__media span-6 start-7">
-        <picture><source type="image/avif" srcset="/assets/img/photo-clinic-640.avif 640w, /assets/img/photo-clinic-960.avif 960w, /assets/img/photo-clinic-1280.avif 1280w, /assets/img/photo-clinic-1600.avif 1600w, /assets/img/photo-clinic-2000.avif 2000w" sizes="(max-width: 1023px) 100vw, 820px"><img src="/assets/img/photo-clinic-1280.jpg" srcset="/assets/img/photo-clinic-640.jpg 640w, /assets/img/photo-clinic-960.jpg 960w, /assets/img/photo-clinic-1280.jpg 1280w, /assets/img/photo-clinic-1600.jpg 1600w, /assets/img/photo-clinic-2000.jpg 2000w" sizes="(max-width: 1023px) 100vw, 820px" width="1280" height="1280" alt="A bright, quiet practice lobby with white seating and a young tree growing indoors" style="--ly-pos: 42% 55%" fetchpriority="high" data-source="unsplash" data-subject="a practice lobby"></picture>
+        <picture><source type="image/avif" srcset="/assets/img/photo-shield-hero-a-640.avif 640w, /assets/img/photo-shield-hero-a-960.avif 960w, /assets/img/photo-shield-hero-a-1280.avif 1280w, /assets/img/photo-shield-hero-a-1920.avif 1920w" sizes="(max-width: 1023px) 100vw, 820px"><img src="/assets/img/photo-shield-hero-a-1280.jpg" srcset="/assets/img/photo-shield-hero-a-640.jpg 640w, /assets/img/photo-shield-hero-a-960.jpg 960w, /assets/img/photo-shield-hero-a-1280.jpg 1280w, /assets/img/photo-shield-hero-a-1920.jpg 1920w" sizes="(max-width: 1023px) 100vw, 820px" width="1280" height="1280" alt="A network switch in a dark closet, one cable lit red" style="--ly-pos: 50% 50%" fetchpriority="high" data-source="unsplash" data-subject="a network switch"></picture>
         <div class="ly-float">
           <div class="ly-float__row"><span class="ly-live">Watched</span><span>24/7</span></div>
           <div class="ly-float__title">Network, backups and devices</div>
@@ -163,16 +170,16 @@
     </div>
   </section>
 
-  <section class="section" id="plans" data-rose-say="Three plans. Ron prices yours after the free checkup." aria-labelledby="plans-h">
+  <section class="section" id="plans" data-rose-say="Three plans, from $135 per user a month. Enterprise is a custom quote." aria-labelledby="plans-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="plans-h">Three plans, priced after your checkup</h2>
+        <h2 id="plans-h">Three plans, from $135 per user, per month</h2>
         <p>Every plan includes compliance, monitoring and support. Five users minimum, no contracts, cancel anytime.</p>
       </div>
       <div class="grid plans">
         <div class="card card--plan span-4">
           <h3>Essentials</h3>
-          <p class="t-small muted">Priced after a free IT checkup</p>
+          <p class="t-small muted">From $135 per user, per month</p>
           <ul class="checks">
             <li>24/7 network monitoring</li>
             <li>Help desk in business hours</li>
@@ -197,7 +204,7 @@
         </div>
         <div class="card card--plan span-4">
           <h3>Enterprise</h3>
-          <p class="t-small muted">Priced after a free IT checkup</p>
+          <p class="t-small muted">Custom quote</p>
           <ul class="checks">
             <li>Everything in Professional</li>
             <li>A dedicated account manager</li>
