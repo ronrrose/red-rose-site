@@ -4,7 +4,7 @@
  */
 
 /** The pages served by the (rose) group. Links to them from the old chrome load as full pages. */
-export const REDESIGN_PATHS = ["/", "/managed-it", "/credits"];
+export const REDESIGN_PATHS = ["/", "/managed-it", "/studio", "/credits"];
 
 export type Faq = { question: string; answer: string };
 
