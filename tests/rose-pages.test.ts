@@ -259,6 +259,9 @@ describe("Rose's film on every browser", () => {
     ["Safari on iPhone", { vendor: "Apple Computer, Inc.", userAgent: `${iphone} Version/18.1 Safari/604.1`, maxTouchPoints: 5 }, IOS],
     ["Chrome on iPhone", { vendor: "Apple Computer, Inc.", userAgent: `${iphone.replace("Mobile/", "CriOS/131.0 Mobile/")} Safari/604.1`, maxTouchPoints: 5 }, IOS],
     ["iPad in desktop mode", { vendor: "Apple Computer, Inc.", userAgent: mac, maxTouchPoints: 5 }, IOS],
+    // some iPhone browsers send another platform's name; the engine (Apple) and the touch screen still give them away
+    ["iPhone browser that sends a Windows Chrome name", { vendor: "Apple Computer, Inc.", userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", maxTouchPoints: 5 }, IOS],
+    ["iPhone browser that sends an Android name", { vendor: "Apple Computer, Inc.", userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36", maxTouchPoints: 5 }, IOS],
     ["Safari on the Mac", { vendor: "Apple Computer, Inc.", userAgent: mac, maxTouchPoints: 0 }, MAC],
     ["Chrome on the Mac", { vendor: "Google Inc.", userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", maxTouchPoints: 0 }, VP9],
     ["Firefox on Windows", { vendor: "", userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0", maxTouchPoints: 0 }, VP9],
@@ -271,6 +274,22 @@ describe("Rose's film on every browser", () => {
   it("keeps the browser's own caption bar off, since her card shows each line", () => {
     expect(home).not.toMatch(/<track[^>]*\bdefault\b/);
     expect(home).toMatch(/::-webkit-media-text-track-container \{ display: none !important; \}/);
+  });
+});
+
+describe("a deploy reaches phones on their next visit", () => {
+  // 2026-12-09: Ron's iPhone still showed the white box and caption bar hours after the fix went live. vercel.json let
+  // browsers keep a page for an hour and then show it stale for a day. Vercel's CDN copy is replaced on every deploy, so
+  // only s-maxage (which Vercel keeps and turns into max-age=0, must-revalidate for the browser) may cache pages.
+  const v = JSON.parse(read("vercel.json")) as { headers: Array<{ source: string; headers: Array<{ key: string; value: string }> }> };
+  const caching = v.headers.flatMap((h) => h.headers.filter((x) => x.key.toLowerCase() === "cache-control").map((x) => ({ source: h.source, value: x.value })));
+  it("never lets a browser keep a page or site file without checking for a new one", () => {
+    expect(caching.length).toBeGreaterThan(0);
+    for (const c of caching) expect({ source: c.source, browserMaxAge: /(^|[\s,])max-age=[1-9]/.test(c.value) }).toEqual({ source: c.source, browserMaxAge: false });
+  });
+  it("still lets Vercel's CDN cache the homepage", () => {
+    const home = caching.find((c) => new RegExp(`^${c.source}$`).test("/"));
+    expect(home?.value).toMatch(/\bs-maxage=\d+/);
   });
 });
 

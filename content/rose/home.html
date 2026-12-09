@@ -355,7 +355,9 @@
     const webkit = /Apple/.test(navigator.vendor) || /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
     // iPhone and iPad draw the HEVC alpha as premultiplied, so their film is premultiplied (black where she is not);
     // the straight-alpha film washed the stage light out to a white box on iOS. Safari on the Mac draws straight alpha.
-    const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    // Some iPhone browsers send a desktop or Android name, so an Apple engine with a touch screen counts as iOS too
+    // (the Mac has no touch points).
+    const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || ((/Apple/.test(navigator.vendor) || /Macintosh/.test(navigator.userAgent)) && navigator.maxTouchPoints > 1);
     const SRC = ios ? '/rose/rose-cutout-hevc-ios.mp4?v=11' : webkit ? '/rose/rose-cutout-hevc.mp4?v=10' : '/rose/rose-cutout.webm?v=10';
     if (ios) rose.classList.add('is-ios');
     const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
