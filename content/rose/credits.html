@@ -59,7 +59,7 @@
     .rose__bubble { left: 0; top: auto; bottom: 96px; width: 200px; padding: 12px 14px; }
     .rose__line { font-size: 16px; }
     .rose-dock { right: 16px; bottom: 16px; }
-    .rose-dock__say { max-width: 200px; }
+    .rose-dock__say { max-width: min(200px, calc(100vw - 184px)); }
     .rose-dock__me { width: 76px; height: 112px; } .rose-dock__me::before { width: 76px; height: 76px; }
     .rose-dock__me img { left: -4px; width: 84px; height: 112px;
       -webkit-mask: radial-gradient(circle 38px at 50% calc(100% - 38px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat;
@@ -110,8 +110,9 @@
 </header>
 
 <main id="top">
-  <p><a class="link" href="/">Red Rose Technologies</a></p>
-  <section class="credits-list" id="credits" aria-labelledby="credits-h">
+  <section class="section credits-list" id="credits" aria-labelledby="credits-h">
+    <div class="wrap">
+    <p class="t-small"><a class="link" href="/">Red Rose Technologies</a></p>
     <h1 id="credits-h">Photograph credits</h1>
     <p>The photographs on this site are from Unsplash and are used under the <a class="link" href="https://unsplash.com/license">Unsplash License</a>, which does not ask for credit. We name the photographers anyway. Rose, our host, is AI-generated.</p>
     <ul>
@@ -123,6 +124,7 @@
       <li>Pool and palms at golden hour: <a href="https://unsplash.com/photos/pAefuFxKI-4">Hector Evertz</a>, Unsplash License</li>
       <li>Study with a city view: <a href="https://unsplash.com/photos/mCV_RVPHL6c">Michael Brown</a>, Unsplash License</li>
     </ul>
+    </div>
   </section>
 </main>
 

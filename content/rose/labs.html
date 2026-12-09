@@ -28,7 +28,7 @@
   @media (max-width: 639px) {
     .nav__bar > .nav__logo .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .rose-dock { right: 16px; bottom: 16px; }
-    .rose-dock__say { max-width: 200px; }
+    .rose-dock__say { max-width: min(200px, calc(100vw - 184px)); }
     .rose-dock__me { width: 76px; height: 112px; } .rose-dock__me::before { width: 76px; height: 76px; }
     .rose-dock__me img { left: -4px; width: 84px; height: 112px;
       -webkit-mask: radial-gradient(circle 38px at 50% calc(100% - 38px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat;
@@ -120,8 +120,8 @@
 
   /* four assistants, Claude first */
   .ai-list { list-style: none; padding: 0; margin: 0; }
-  .ai-list > .card { display: grid; align-content: start; gap: var(--s-2); padding: var(--s-5); }
-  .ai-list h3 { font: 500 var(--t-h3)/1.2 var(--font-display); letter-spacing: var(--display-tracking); margin-top: var(--s-4); }
+  .ai-list > .card { display: grid; align-content: start; gap: var(--s-2); }
+  .ai-list h3 { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; margin-top: var(--s-4); } /* the card title of Studio and Shield */
   .ai-list .ai-by { font-size: var(--t-small); color: var(--muted); margin-bottom: var(--s-3); }
   .ai-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 32px; }
   .ai-tag { padding: 4px 10px; border-radius: 999px; background: var(--p-accent); color: #fff; font: 500 var(--t-label)/1.3 var(--font-text); white-space: nowrap; }
@@ -273,7 +273,7 @@
 
   /* clinics: three sessions */
   .sessions { list-style: none; padding: 0; margin: 0; }
-  .sessions > .card { display: grid; align-content: start; gap: var(--s-3); padding: var(--s-5); }
+  .sessions > .card { display: grid; align-content: start; gap: var(--s-3); }
   .sessions h3 { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; }
   .sessions .t-label { color: var(--muted); }
   @media (max-width: 1023px) { .sessions > .card { grid-column: 1 / -1; } }
@@ -688,11 +688,17 @@
     let hidden = false, timer;
     const show = (text, withActions, ms = 5000) => { if (hidden) return; dl.textContent = text; da.hidden = !withActions; say.hidden = false; me.setAttribute('aria-expanded', 'true');
       clearTimeout(timer); if (!withActions) timer = setTimeout(() => { say.hidden = true; me.setAttribute('aria-expanded', 'false'); }, ms); };
-    setTimeout(() => { dock.classList.add('is-on'); if (!still()) show("This is Labs, our AI and automation team. Tap me any time.", false, 6000); }, 1200);
+    // She speaks on her own only on screens 640 wide and up, and only once the hero is behind you: on phones her card
+    // covered the hero buttons and form fields (QA, 2026-12-09), so there she speaks when tapped. Her greeting is her first line.
+    const auto = () => !still() && !matchMedia('(max-width: 639px)').matches;
+    let greeted = false;
+    setTimeout(() => dock.classList.add('is-on'), 1200);
     const said = new Set();
     const sayObs = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting || hidden || still() || said.has(e.target.id)) return;
-      said.add(e.target.id); show(e.target.dataset.roseSay, false);
+      if (!e.isIntersecting || hidden || !auto() || said.has(e.target.id)) return;
+      said.add(e.target.id);
+      if (!greeted) { greeted = true; show("This is Labs, our AI and automation team. Tap me any time.", false, 6000); return; }
+      show(e.target.dataset.roseSay, false);
     }), { threshold: 0.5 });
     document.querySelectorAll('[data-rose-say]').forEach(s => sayObs.observe(s));
     me.addEventListener('click', () => say.hidden || da.hidden ? show('Want a live AI demo, or my 28-second tour first?', true) : (say.hidden = true, me.setAttribute('aria-expanded', 'false')));

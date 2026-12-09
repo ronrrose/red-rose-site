@@ -30,6 +30,10 @@ const CSS = `
   transition: background-color .2s cubic-bezier(.22,1,.36,1), box-shadow .2s cubic-bezier(.22,1,.36,1), transform .2s cubic-bezier(.22,1,.36,1); }
 #a11y-widget .a11y-fab:hover { background: #3b5de7; box-shadow: 0 10px 15px -3px rgb(74 108 247 / .5); }
 #a11y-widget .a11y-fab:active { transform: scale(.96); }
+/* While the phone menu is open it owns the screen, so the button steps aside (it sat on the menu's main button). */
+body:has(.nav__toggle[aria-expanded="true"]) #a11y-widget { display: none; }
+/* On phones the page ends with room to spare, so the last footer links clear this button and Rose. */
+@media (max-width: 639px) { body { padding-bottom: 72px; } }
 #a11y-widget button:focus-visible, #a11y-widget input:focus-visible { outline: 2px solid #1a0306; outline-offset: 2px; }
 #a11y-widget .a11y-panel { position: fixed; left: 16px; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); z-index: 9999; width: 320px; max-width: 90vw; box-sizing: border-box;
   background: #fff; color: #1a0306; border: 1px solid #e4dede; border-radius: 16px; padding: 20px; font-size: 14px; line-height: 1.4;

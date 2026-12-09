@@ -35,7 +35,7 @@
     '.rose-dock__close{position:absolute;right:-6px;top:34px;width:24px;height:24px;border-radius:50%;border:0;background:#fff;color:#1a0306;',
     'box-shadow:0 2px 8px rgb(26 3 6/.25);font-size:14px;line-height:24px;cursor:pointer;padding:0}',
     '@media (prefers-reduced-motion:reduce){.rose-dock{transition:opacity .2s;transform:none}}',
-    '@media (max-width:639px){.rose-dock{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.rose-dock__say{max-width:200px}',
+    '@media (max-width:639px){.rose-dock{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.rose-dock__say{max-width:min(200px,calc(100vw - 184px))}',
     '.rose-dock__me{width:76px;height:112px}.rose-dock__me::before{width:76px;height:76px}',
     '.rose-dock__me img{left:-4px;width:84px;height:112px;',
     '-webkit-mask:radial-gradient(circle 38px at 50% calc(100% - 38px),#000 98%,transparent 100%),linear-gradient(#000,#000) top/100% 52% no-repeat;',
@@ -81,7 +81,8 @@
     }
     setTimeout(function () {
       dock.classList.add('is-on');
-      if (!still()) show("I'm Rose, Red Rose Technologies' AI-generated host. Tap me any time.", false, 6000);
+      // On phones her greeting covered the hero's buttons (QA, 2026-12-09): there she speaks when tapped.
+      if (!still() && !matchMedia('(max-width: 639px)').matches) show("I'm Rose, Red Rose Technologies' AI-generated host. Tap me any time.", false, 6000);
     }, 1200);
     me.addEventListener('click', function () {
       if (say.hidden || da.hidden) show('Want a free IT checkup, or my 28-second tour of the house first?', true);

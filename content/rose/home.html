@@ -88,7 +88,7 @@
     .rose__line { font-size: 15px; }
     .rose__actions .btn { height: 36px; padding-inline: 12px; font-size: 14px; }
     .rose-dock { right: 16px; bottom: 16px; }
-    .rose-dock__say { max-width: 200px; }
+    .rose-dock__say { max-width: min(200px, calc(100vw - 184px)); }
     .rose-dock__me { width: 76px; height: 112px; } .rose-dock__me::before { width: 76px; height: 76px; }
     .rose-dock__me img { left: -4px; width: 84px; height: 112px;
       -webkit-mask: radial-gradient(circle 38px at 50% calc(100% - 38px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat;
@@ -404,7 +404,7 @@
     }, { threshold: 0.15 }).observe(rose);
     const said = new Set();
     const sayObs = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting || hidden || still() || said.has(e.target.id) || !dock.classList.contains('is-on')) return;
+      if (!e.isIntersecting || hidden || still() || matchMedia('(max-width: 639px)').matches || said.has(e.target.id) || !dock.classList.contains('is-on')) return;
       said.add(e.target.id); show(e.target.dataset.roseSay, false);
     }), { threshold: 0.5 });
     document.querySelectorAll('[data-rose-say]').forEach(s => sayObs.observe(s));
