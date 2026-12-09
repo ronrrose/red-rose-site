@@ -340,6 +340,7 @@
     let started = false;
     function play() {
       if (!started) { v.src = SRC; started = true; }
+      v.muted = false;
       v.currentTime = v.ended ? 0 : v.currentTime;
       v.play().then(() => { rose.classList.add('is-playing'); setActs('<button class="btn btn--secondary" type="button" data-rose-play>Pause</button>'); }).catch(() => {
         line.textContent = 'My tour could not start here. You can still book a free IT checkup below.';
@@ -355,6 +356,21 @@
       setActs('<a class="btn btn--primary" href="#checkup">Book a free IT checkup</a><button class="btn btn--secondary" type="button" data-rose-play>Replay</button>');
     });
     window.roseReplay = () => { document.getElementById('top').scrollIntoView({ behavior: still() ? 'auto' : 'smooth' }); v.currentTime = 0; setTimeout(play, still() ? 0 : 600); };
+
+    // A link ending in ?rose=play (Ron's email signature) starts the tour on arrival.
+    // Browsers hold back sound until a tap, so if they refuse she plays muted with her captions and offers sound.
+    if (new URLSearchParams(location.search).get('rose') === 'play' && !still()) {
+      const playing = () => { rose.classList.add('is-playing'); setActs('<button class="btn btn--secondary" type="button" data-rose-play>Pause</button>'); };
+      v.src = SRC; started = true;
+      v.play().then(playing).catch(() => {
+        v.muted = true;
+        v.play().then(() => {
+          playing();
+          acts.insertAdjacentHTML('afterbegin', '<button class="btn btn--primary" type="button" data-rose-sound>Turn on sound</button>');
+          acts.querySelector('[data-rose-sound]').addEventListener('click', e => { v.muted = false; e.currentTarget.remove(); });
+        }).catch(() => {});
+      });
+    }
 
     // the dock
     const dock = document.querySelector('[data-rose-dock]'), say = dock.querySelector('[data-dock-say]'), dl = dock.querySelector('[data-dock-line]'),
