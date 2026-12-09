@@ -117,6 +117,7 @@ about what any client will get:
 - Free Practice Security Check: https://www.redrosetechnologies.com/free-security-check
 - AI-Assisted Security Reviews: https://www.redrosetechnologies.com/security-reviews
 - Industries served: https://www.redrosetechnologies.com/industries
+- Websites we built (Red Rose Studio portfolio): https://www.redrosetechnologies.com/work
 - About: https://www.redrosetechnologies.com/about
 - Resources: https://www.redrosetechnologies.com/resources
 - Contact: https://www.redrosetechnologies.com/contact

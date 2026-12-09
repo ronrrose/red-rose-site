@@ -4,7 +4,7 @@
  */
 
 /** The pages served by the (rose) group. Links to them from the old chrome load as full pages. */
-export const REDESIGN_PATHS = ["/", "/managed-it", "/credits"];
+export const REDESIGN_PATHS = ["/", "/managed-it", "/credits", "/work"];
 
 export type Faq = { question: string; answer: string };
 
@@ -47,4 +47,19 @@ export function faqSchema(faqs: Faq[]) {
  */
 export function withSiteKeys(html: string, recaptchaSiteKey: string): string {
   return html.replaceAll("__RECAPTCHA_SITE_KEY__", recaptchaSiteKey.replace(/[^A-Za-z0-9_-]/g, ""));
+}
+
+/**
+ * A page built in React inside the redesign's shared header and footer: the
+ * markup before the page's <main> and after its </main>. /work borrows them
+ * from content/rose/credits.html, so it always carries the same header, footer
+ * and Rose dock as the ported pages without copying them.
+ */
+export function chromeAroundMain(html: string): { before: string; after: string } {
+  const open = html.indexOf("<main");
+  const close = html.indexOf("</main>");
+  if (open < 0 || close < open || html.indexOf("<main", open + 1) >= 0) {
+    throw new Error("expected exactly one <main> in the page markup");
+  }
+  return { before: html.slice(0, open), after: html.slice(close + "</main>".length) };
 }
