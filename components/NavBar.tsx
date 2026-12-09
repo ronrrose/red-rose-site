@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Menu, X } from "lucide-react";
@@ -24,11 +24,13 @@ export default function NavBar() {
   const t = useTranslations("Nav");
 
   const closeMenu = useCallback(() => setOpen(false), []);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeMenu();
+      // Escape closes the menu and puts focus back on its button (WCAG 2.4.3)
+      if (e.key === "Escape") { closeMenu(); toggleRef.current?.focus(); }
     };
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
@@ -107,6 +109,7 @@ export default function NavBar() {
         <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
           <button
+            ref={toggleRef}
             onClick={() => setOpen(!open)}
             className="p-2 text-faded hover:text-ink"
             aria-label={open ? "Close menu" : "Open menu"}

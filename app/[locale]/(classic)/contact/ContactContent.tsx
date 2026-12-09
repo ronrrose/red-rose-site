@@ -105,9 +105,25 @@ export default function ContactContent() {
       utm: readUtmParams(),
     };
 
-    if (!data.firstName || !data.lastName || !data.email) {
+    // Mark each missing or malformed required field, name them in the message, and move focus to the first one
+    // (WCAG 3.3.1, 3.3.3; accessibility review, 2026-12-09).
+    const checks: [string, string, boolean][] = [
+      ["firstName", "first name", data.firstName !== ""],
+      ["lastName", "last name", data.lastName !== ""],
+      ["email", "a valid email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)],
+    ];
+    const bad: HTMLInputElement[] = [];
+    const missing: string[] = [];
+    for (const [name, label, ok] of checks) {
+      const field = form.elements.namedItem(name) as HTMLInputElement;
+      field.setAttribute("aria-invalid", String(!ok));
+      if (ok) field.removeAttribute("aria-describedby");
+      else { field.setAttribute("aria-describedby", "contact-form-error"); bad.push(field); missing.push(label); }
+    }
+    if (bad.length) {
       setStatus("error");
-      setErrorMsg("Please fill in all required fields.");
+      setErrorMsg(`Please add your ${missing.join(", ").replace(/, ([^,]*)$/, " and $1")}.`);
+      bad[0].focus();
       return;
     }
 
@@ -263,7 +279,7 @@ export default function ContactContent() {
                     </div>
 
                     {status === "error" && (
-                      <div className="flex items-center gap-2 text-red-500 text-sm" role="alert">
+                      <div id="contact-form-error" className="flex items-center gap-2 text-red-500 text-sm" role="alert">
                         <AlertCircle className="w-4 h-4 shrink-0" />
                         {errorMsg}
                       </div>

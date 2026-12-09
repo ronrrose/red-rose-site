@@ -8,12 +8,13 @@ import { REDESIGN_PATHS, faqSchema, faqsFromHtml, withSiteKeys } from "@/lib/ros
  * port depends on.
  */
 
-const PAGES = { home: "content/rose/home.html", shield: "content/rose/managed-it.html", studio: "content/rose/studio.html", credits: "content/rose/credits.html" };
+const PAGES = { home: "content/rose/home.html", shield: "content/rose/managed-it.html", studio: "content/rose/studio.html", labs: "content/rose/labs.html", credits: "content/rose/credits.html" };
 const read = (f: string) => readFileSync(f, "utf8");
 const home = read(PAGES.home);
 const shield = read(PAGES.shield);
 const studio = read(PAGES.studio);
 const credits = read(PAGES.credits);
+const labs = read(PAGES.labs);
 
 /** The coded items of an AVIF (a grid of tiles lists "grid" and several "av01"; Chrome failed to decode those). */
 function avifItems(b: Buffer): { items: string[]; ispe: boolean; av1C: boolean } {
@@ -54,6 +55,7 @@ const PORT_FILES = [
   "app/[locale]/(rose)/page.tsx",
   "app/[locale]/(rose)/managed-it/page.tsx",
   "app/[locale]/(rose)/studio/page.tsx",
+  "app/[locale]/(rose)/ai-clinics/page.tsx",
   "app/[locale]/(rose)/credits/page.tsx",
   "public/assets/site/checkup-form.js",
 ];
@@ -63,18 +65,23 @@ describe("redesigned pages: copy rules", () => {
     for (const f of PORT_FILES) expect({ f, emDash: /—|&mdash;|\\u2014/.test(read(f)) }).toEqual({ f, emDash: false });
   });
 
-  it("publishes no prices (the only dollar figure is the client's own savings quote on the home page)", () => {
-    expect(shield.match(/\$\s?\d/g)).toBeNull();
+  it("publishes only the Shield starting price Ron approved ($149, 2026-12-09), plus the client's own savings quote on the home page", () => {
+    expect(Array.from(new Set(shield.match(/\$[\d,]+/g)))).toEqual(["$149"]);
+    expect(shield).toContain("From $149 per user, per month");
+    expect(shield).toContain("Custom quote");
     expect(studio.match(/\$\s?\d/g)).toBeNull();
     expect(credits.match(/\$\s?\d/g)).toBeNull();
+    // The savings estimator's own output is the only dollar figure on Labs, and it is worked out from the visitor's inputs.
+    expect(labs.replace(/<span class="calc__num" data-calc-dollars>[^<]*<\/span>/, "").match(/\$\s?\d/g)).toBeNull();
     expect(Array.from(new Set(home.match(/\$[\d,]+/g)))).toEqual(["$75,000"]);
-    expect(shield).toContain("Priced after a free IT checkup");
+    expect(shield).toContain("Priced after a free IT checkup"); // Professional: no number approved
   });
 
   it("labels Rose as AI-generated wherever she appears", () => {
     expect(home).toMatch(/AI-generated/);
     expect(shield).toMatch(/AI-generated/);
     expect(studio).toMatch(/AI-generated/);
+    expect(labs).toMatch(/AI-generated/);
   });
 
   it("never calls Red Rose certified, accredited or a partner of Anthropic", () => {
@@ -235,26 +242,84 @@ describe("the Studio door page", () => {
 });
 
 describe("Rose's film on every browser", () => {
-  // The page's own choice, run against real browser identities: WebKit (every iPhone and iPad browser, Safari on the
-  // Mac) must get the HEVC film, whose alpha WebKit draws; it drew the VP9 film's dark backdrop as a box (2026-12-09).
-  const expr = home.match(/const webkit = ([^;]+);/)?.[1] ?? "";
-  const pick = (nav: { vendor: string; userAgent: string; maxTouchPoints: number }) => new Function("navigator", `return ${expr};`)(nav) as boolean;
+  // The page's own choice, run against real browser identities. WebKit drew the VP9 film's dark backdrop as a box
+  // (2026-12-09), so every iPhone, iPad and Mac Safari gets HEVC. iPhone and iPad then drew the straight-alpha HEVC
+  // film as premultiplied, which washed the stage light out to a white box, so they get the premultiplied film.
+  const webkitExpr = home.match(/const webkit = ([^;]+);/)?.[1] ?? "";
+  const iosExpr = home.match(/const ios = ([^;]+);/)?.[1] ?? "";
+  const srcExpr = home.match(/const SRC = ([^;]+);/)?.[1] ?? "";
+  type Nav = { vendor: string; userAgent: string; maxTouchPoints: number };
+  const pick = (navigator: Nav) =>
+    new Function("navigator", `const webkit = ${webkitExpr}; const ios = ${iosExpr}; return ${srcExpr};`)(navigator) as string;
   const iphone = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148";
-  const cases: [string, { vendor: string; userAgent: string; maxTouchPoints: number }, boolean][] = [
-    ["Mail or Gmail in-app browser on iPhone (no Safari token)", { vendor: "Apple Computer, Inc.", userAgent: iphone, maxTouchPoints: 5 }, true],
-    ["Safari on iPhone", { vendor: "Apple Computer, Inc.", userAgent: `${iphone} Version/18.1 Safari/604.1`, maxTouchPoints: 5 }, true],
-    ["Chrome on iPhone", { vendor: "Apple Computer, Inc.", userAgent: `${iphone.replace("Mobile/", "CriOS/131.0 Mobile/")} Safari/604.1`, maxTouchPoints: 5 }, true],
-    ["iPad in desktop mode", { vendor: "Apple Computer, Inc.", userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15", maxTouchPoints: 5 }, true],
-    ["Safari on the Mac", { vendor: "Apple Computer, Inc.", userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15", maxTouchPoints: 0 }, true],
-    ["Chrome on the Mac", { vendor: "Google Inc.", userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", maxTouchPoints: 0 }, false],
-    ["Firefox on Windows", { vendor: "", userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0", maxTouchPoints: 0 }, false],
-    ["Chrome on Android", { vendor: "Google Inc.", userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36", maxTouchPoints: 5 }, false],
+  const mac = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15";
+  const IOS = /\/rose\/rose-cutout-hevc-ios\.mp4\?v=\d+$/, MAC = /\/rose\/rose-cutout-hevc\.mp4\?v=\d+$/, VP9 = /\/rose\/rose-cutout\.webm\?v=\d+$/;
+  const cases: [string, Nav, RegExp][] = [
+    ["Mail or Gmail in-app browser on iPhone (no Safari token)", { vendor: "Apple Computer, Inc.", userAgent: iphone, maxTouchPoints: 5 }, IOS],
+    ["Safari on iPhone", { vendor: "Apple Computer, Inc.", userAgent: `${iphone} Version/18.1 Safari/604.1`, maxTouchPoints: 5 }, IOS],
+    ["Chrome on iPhone", { vendor: "Apple Computer, Inc.", userAgent: `${iphone.replace("Mobile/", "CriOS/131.0 Mobile/")} Safari/604.1`, maxTouchPoints: 5 }, IOS],
+    ["iPad in desktop mode", { vendor: "Apple Computer, Inc.", userAgent: mac, maxTouchPoints: 5 }, IOS],
+    ["Safari on the Mac", { vendor: "Apple Computer, Inc.", userAgent: mac, maxTouchPoints: 0 }, MAC],
+    ["Chrome on the Mac", { vendor: "Google Inc.", userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", maxTouchPoints: 0 }, VP9],
+    ["Firefox on Windows", { vendor: "", userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0", maxTouchPoints: 0 }, VP9],
+    ["Chrome on Android", { vendor: "Google Inc.", userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36", maxTouchPoints: 5 }, VP9],
   ];
-  for (const [name, nav, hevc] of cases) {
-    it(`${name}: ${hevc ? "HEVC" : "VP9"} film`, () => expect(pick(nav)).toBe(hevc));
+  for (const [name, nav, film] of cases) {
+    it(`${name}: ${film === IOS ? "iPhone HEVC" : film === MAC ? "Mac HEVC" : "VP9"} film`, () => expect(pick(nav)).toMatch(film));
   }
 
-  it("serves both films from this site, with the HEVC one for WebKit", () => {
-    expect(home).toMatch(/const SRC = webkit \? '\/rose\/rose-cutout-hevc\.mp4\?v=\d+' : '\/rose\/rose-cutout\.webm\?v=\d+';/);
+  it("keeps the browser's own caption bar off, since her card shows each line", () => {
+    expect(home).not.toMatch(/<track[^>]*\bdefault\b/);
+    expect(home).toMatch(/::-webkit-media-text-track-container \{ display: none !important; \}/);
   });
+});
+
+describe("the accessibility button and Rose on every page", () => {
+  // Ron, 2026-12-09: the accessibility button was only on the classic pages and Rose only on the redesigned ones.
+  const roseLayout = read("app/[locale]/(rose)/layout.tsx");
+  const classicLayout = read("app/[locale]/(classic)/layout.tsx");
+  const a11y = read("public/assets/site/a11y.js");
+  const dock = read("public/assets/site/rose-dock.js");
+  const widget = read("components/AccessibilityWidget.tsx");
+
+  it("loads the accessibility button on the redesigned pages", () => expect(roseLayout).toContain('"/assets/site/a11y.js"'));
+  it("keeps the classic pages' accessibility button and adds Rose there", () => {
+    expect(classicLayout).toContain("<AccessibilityWidget />");
+    expect(classicLayout).toContain('src="/assets/site/rose-dock.js"');
+  });
+  it("shares saved settings between the two buttons", () => {
+    expect(widget).toContain('localStorage.getItem("a11y-settings")');
+    expect(a11y).toContain("const KEY = 'a11y-settings';");
+  });
+  it("labels Rose as AI-generated on the classic pages", () => expect(dock).toContain("Rose, AI-generated host"));
+});
+
+describe("Red Rose Labs (/ai-clinics), Ron's notes of 2026-12-09", () => {
+  it("demos Claude first, beside ChatGPT, Gemini and Copilot", () => {
+    const demos = labs.slice(labs.indexOf('id="demos"'), labs.indexOf("</section>", labs.indexOf('id="demos"')));
+    const at = (n: string) => demos.indexOf(n);
+    for (const n of ["Claude", "ChatGPT", "Gemini", "Copilot"]) expect({ n, found: at(n) >= 0 }).toEqual({ n, found: true });
+    expect(at("Claude")).toBeLessThan(at("ChatGPT"));
+  });
+  it("covers the private AI, HIPAA setup for cloud AI, before and after, savings, both rollout tracks and where we work", () => {
+    for (const id of ["local", "cloud", "before-after", "savings", "rollout", "faq"]) expect(labs).toContain(`id="${id}"`);
+    expect(labs).toMatch(/works offline/i);
+    expect(labs).toContain("Live in 14 days");
+    expect(labs).toContain("About 90 days");
+    for (const st of ["California", "New York", "Texas", "Florida", "Lakewood Ranch"]) expect(labs).toContain(st);
+  });
+  it("claims no results until Ron gives real ones, and never calls an AI tool HIPAA compliant", () => {
+    expect(labs).not.toMatch(/HIPAA[- ]compliant/i);
+    expect(labs).not.toMatch(/\d+\s?% (faster|less|more|of)/i);
+  });
+  it("keeps Rose in the corner", () => expect(labs).toContain("data-rose-dock"));
+});
+
+describe("the three door pages share one rhythm (Ron, 2026-12-09: same flow and cadence)", () => {
+  it("pads every section after the hero 104/56 on a desktop and 80/40 on a phone", () => {
+    for (const [name, html] of Object.entries({ shield, studio, labs })) {
+      expect({ name, desk: html.includes("--padt: 104px; --padb: 56px;"), phone: html.includes("--padt: 80px; --padb: 40px;") }).toEqual({ name, desk: true, phone: true });
+    }
+  });
+  it("lays Credits out in the page grid", () => expect(credits).toMatch(/<section class="section credits-list"[^>]*>\s*<div class="wrap">/));
 });

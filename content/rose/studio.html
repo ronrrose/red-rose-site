@@ -7,6 +7,8 @@
   .rose-dock { position: fixed; z-index: 40; right: 24px; bottom: 24px; display: flex; align-items: flex-end; gap: 12px; pointer-events: none;
     opacity: 0; transform: translateY(16px); transition: opacity .4s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1); }
   .rose-dock.is-on { opacity: 1; transform: none; }
+  .rose-dock:not(.is-on) { visibility: hidden; } /* out of the Tab order while she is not showing */
+  .rose-dock__say { order: -1; } /* after her in the DOM, so Tab goes from her to her card; drawn to her left */
   .rose-dock.is-on > * { pointer-events: auto; }
   .rose-dock__say { max-width: 260px; padding: 12px 14px; border-radius: 16px 16px 4px 16px; background: #fff; color: var(--p-ink); font-size: 15px; line-height: 1.4;
     border: 1px solid rgb(26 3 6 / .08); box-shadow: 0 14px 32px -16px rgb(26 3 6 / .4); display: grid; gap: 10px; margin-bottom: 18px; }
@@ -30,7 +32,7 @@
   @media (max-width: 639px) {
     .nav__bar > .nav__logo .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .rose-dock { right: 16px; bottom: 16px; }
-    .rose-dock__say { max-width: 200px; }
+    .rose-dock__say { max-width: min(200px, calc(100vw - 184px)); }
     .rose-dock__me { width: 76px; height: 112px; } .rose-dock__me::before { width: 76px; height: 76px; }
     .rose-dock__me img { left: -4px; width: 84px; height: 112px;
       -webkit-mask: radial-gradient(circle 38px at 50% calc(100% - 38px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat;
@@ -52,7 +54,9 @@
   .studio-hero { background: none; }
   .studio-stage { position: absolute; inset: 0; border-radius: inherit; overflow: hidden;
     background: radial-gradient(120% 90% at 78% 12%, #4a1218 0%, #280f12 42%, #1a0306 78%); }
-  .studio-stage .browser { position: absolute; left: 7%; top: 9%; width: 86%; border-radius: 12px; overflow: hidden; background: #fff;
+  /* The browser sits top left and the phone lower right. The phone overlaps only the browser's right edge
+     (the empty margin right of Rose in the screenshot, past 89% of its width), so Rose and her card stay in full view. */
+  .studio-stage .browser { position: absolute; left: 4%; top: 11%; width: 76%; border-radius: 12px; overflow: hidden; background: #fff;
     box-shadow: 0 40px 80px -30px rgb(0 0 0 / .65), 0 0 0 1px rgb(255 255 255 / .08); }
   .browser__bar { display: flex; gap: 6px; align-items: center; height: 28px; padding: 0 12px; background: var(--p-surface); }
   .browser__bar i { width: 9px; height: 9px; border-radius: 50%; background: #d8cfd0; }
@@ -62,7 +66,10 @@
   .studio-stage .phone, .studio-phones .phone { position: absolute; aspect-ratio: 390 / 844; padding: 5px; border-radius: 22px; background: #0e0204;
     box-shadow: 0 30px 60px -22px rgb(0 0 0 / .7), inset 0 0 0 1px rgb(255 255 255 / .14); }
   .phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 17px; }
-  .studio-stage .phone { right: 5%; bottom: 5%; width: 26%; }
+  .studio-stage .phone { right: 4%; top: 39%; width: 24%; }
+  @media (max-width: 1023px) { .studio-stage .browser { top: 6%; } .studio-stage .phone { top: auto; bottom: 5%; } }
+  @media (max-width: 639px) { .studio-stage .browser__bar { height: 22px; gap: 4px; padding: 0 8px; } .studio-stage .browser__bar i { width: 7px; height: 7px; }
+    .studio-stage .browser__bar span { margin-left: 6px; flex-basis: 72%; padding: 2px 8px; font-size: 10px; } }
   .studio-hero .ly-float { z-index: 2; }
   @media (max-width: 1023px) { .studio-hero { min-height: 0; aspect-ratio: 5 / 4; flex: none; } }
 
@@ -99,6 +106,10 @@
   .studio-steps h3 { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; }
   @media (max-width: 1023px) { .studio-steps > .card { grid-column: span 6; } }
   @media (max-width: 639px) { .studio-steps > .card { grid-column: 1 / -1; } }
+  /* Tighter rhythm, same as Shield and Labs (2026-12-09): every section after the hero, and the close, is padded
+     104 above and 56 under on a desktop (the kit's 120 / 72), 80 and 40 on a phone (96 / 48). */
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing { --padt: 104px; --padb: 56px; }
+  @media (max-width: 639px) { main > :is(section, .section):not(.hero, .section--hero), footer.closing { --padt: 80px; --padb: 40px; } }
 </style>
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -113,7 +124,7 @@
               <p class="t-label">Three teams</p>
               <a href="/studio" aria-current="page">Red Rose Studio<span>Websites and marketing</span></a>
               <a href="/managed-it">Red Rose Shield<span>IT, security and HIPAA</span></a>
-              <a href="/#doors">Red Rose Labs<span>AI and automation</span></a>
+              <a href="/ai-clinics">Red Rose Labs<span>AI and automation</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Studio</p>
@@ -278,7 +289,7 @@
             <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
           <div class="field"><label for="f-phone">Phone (optional)</label>
             <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-err">
-            <p class="field__error" id="f-phone-err" hidden>Write a phone number, like (941) 555-0100.</p></div>
+            <p class="field__error" id="f-phone-err" hidden>Write a phone number with its area code.</p></div>
           <div class="field"><label for="f-practice">Practice or business name</label>
             <input id="f-practice" name="practice" type="text" autocomplete="organization" required aria-describedby="f-practice-err">
             <p class="field__error" id="f-practice-err" hidden>Write the name of your practice or business.</p></div>
@@ -301,7 +312,7 @@
         <div><h2 id="close-h">Talk to Red Rose Studio</h2><p class="t-lead">Websites, search listings and marketing for practices around Lakewood Ranch.</p></div>
         <a class="btn btn--primary" href="#talk">Talk about your website<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <div class="close__media" style="--pos: 50% 52%"><picture><source type="image/avif" srcset="/assets/img/photo-estate-band-640.avif 640w, /assets/img/photo-estate-band-960.avif 960w, /assets/img/photo-estate-band-1280.avif 1280w, /assets/img/photo-estate-band-1920.avif 1920w, /assets/img/photo-estate-band-2560.avif 2560w" sizes="(max-width: 1023px) 100vw, 1280px"><img src="/assets/img/photo-estate-band-1280.jpg" srcset="/assets/img/photo-estate-band-640.jpg 640w, /assets/img/photo-estate-band-960.jpg 960w, /assets/img/photo-estate-band-1280.jpg 1280w, /assets/img/photo-estate-band-1920.jpg 1920w, /assets/img/photo-estate-band-2560.jpg 2560w" sizes="(max-width: 1023px) 100vw, 1280px" width="1280" height="534" alt="A modern white house at dusk, its lit path leading to the front door" loading="lazy" decoding="async" data-source="unsplash" data-subject="a front door"></picture></div>
+      <div class="close__media" style="--pos: 50% 60%"><picture><source type="image/avif" srcset="/assets/img/photo-waterfront-band-640.avif 640w, /assets/img/photo-waterfront-band-960.avif 960w, /assets/img/photo-waterfront-band-1280.avif 1280w, /assets/img/photo-waterfront-band-1920.avif 1920w, /assets/img/photo-waterfront-band-2560.avif 2560w" sizes="(max-width: 1023px) 100vw, 1280px"><img src="/assets/img/photo-waterfront-band-1280.jpg" srcset="/assets/img/photo-waterfront-band-640.jpg 640w, /assets/img/photo-waterfront-band-960.jpg 960w, /assets/img/photo-waterfront-band-1280.jpg 1280w, /assets/img/photo-waterfront-band-1920.jpg 1920w, /assets/img/photo-waterfront-band-2560.jpg 2560w" sizes="(max-width: 1023px) 100vw, 1280px" width="1280" height="534" alt="A modern waterfront home at golden hour, its pool reflecting a grove of palms by the sea" loading="lazy" decoding="async" data-source="unsplash" data-subject="a waterfront home"></picture></div>
     </div>
     <div class="closing__links">
             <div class="grid">
@@ -328,15 +339,15 @@
 </footer>
 
 <aside class="rose-dock" aria-label="Rose, AI-generated host" data-rose-dock>
+  <button class="rose-dock__me" type="button" data-dock-me aria-expanded="false" aria-label="Talk to Rose"><picture><source type="image/avif" srcset="/img/rose-bust-216.avif"><img src="/img/rose-bust.png" width="240" height="268" alt="" fetchpriority="low" decoding="async"></picture></button>
   <div class="rose-dock__say" data-dock-say hidden>
     <span class="rose-dock__tag">Rose, AI-generated host</span>
     <p data-dock-line></p>
     <div class="rose__actions" data-dock-actions hidden>
       <a class="btn btn--primary" href="#talk">Talk about your website</a>
-      <a class="btn btn--secondary" href="/#top">Hear my tour</a>
+      <a class="btn btn--secondary" href="/?rose=play">Hear my tour</a>
     </div>
   </div>
-  <button class="rose-dock__me" type="button" data-dock-me aria-expanded="false" aria-label="Talk to Rose"><picture><source type="image/avif" srcset="/img/rose-bust-216.avif"><img src="/img/rose-bust.png" width="240" height="268" alt="" fetchpriority="low" decoding="async"></picture></button>
   <button class="rose-dock__close" type="button" data-dock-close aria-label="Hide Rose">&times;</button>
 </aside>
 
@@ -349,15 +360,23 @@
     let hidden = false, timer;
     const show = (text, withActions, ms = 5000) => { if (hidden) return; dl.textContent = text; da.hidden = !withActions; say.hidden = false; me.setAttribute('aria-expanded', 'true');
       clearTimeout(timer); if (!withActions) timer = setTimeout(() => { say.hidden = true; me.setAttribute('aria-expanded', 'false'); }, ms); };
-    setTimeout(() => { dock.classList.add('is-on'); if (!still()) show("This is Studio, our websites and marketing team. Tap me any time.", false, 6000); }, 1200);
+    // She speaks on her own only on screens 640 wide and up, and only once the hero is behind you: on phones her card
+    // covered the hero buttons and form fields (QA, 2026-12-09), so there she speaks when tapped. Her greeting is her first line.
+    const auto = () => !still() && !matchMedia('(max-width: 639px)').matches;
+    let greeted = false;
+    setTimeout(() => dock.classList.add('is-on'), 1200);
     const said = new Set();
     const sayObs = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting || hidden || still() || said.has(e.target.id)) return;
-      said.add(e.target.id); show(e.target.dataset.roseSay, false);
+      if (!e.isIntersecting || hidden || !auto() || said.has(e.target.id)) return;
+      said.add(e.target.id);
+      if (!greeted) { greeted = true; show("This is Studio, our websites and marketing team. Tap me any time.", false, 6000); return; }
+      show(e.target.dataset.roseSay, false);
     }), { threshold: 0.5 });
     document.querySelectorAll('[data-rose-say]').forEach(s => sayObs.observe(s));
     me.addEventListener('click', () => say.hidden || da.hidden ? show('Want to talk about your website, or hear my 28-second tour first?', true) : (say.hidden = true, me.setAttribute('aria-expanded', 'false')));
     dock.querySelector('[data-dock-close]').addEventListener('click', () => { hidden = true; dock.classList.remove('is-on'); });
+    // Escape closes her card and puts focus back on her (WCAG 2.1.1, QA 2026-12-09)
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !say.hidden) { say.hidden = true; me.setAttribute('aria-expanded', 'false'); if (dock.contains(document.activeElement)) me.focus(); } });
   }
 </script>
 <script>

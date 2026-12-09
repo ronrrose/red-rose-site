@@ -49,6 +49,9 @@ const MODULES = [
   "/assets/motion/motion.js",
   "/assets/layout/layout.js",
   "/assets/site/checkup-form.js",
+  // The accessibility button, the same one the classic pages show (components/AccessibilityWidget.tsx).
+  "/assets/site/a11y.js",
+  "/assets/site/focus-guard.js", // keeps keyboard focus clear of the fixed header, Rose and the a11y button
 ];
 
 export default function RoseLayout({

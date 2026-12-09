@@ -11,7 +11,7 @@ import fixture from "./fixtures/scan-result.json";
  * results, lead form and quiz states are tested without touching the network.
  */
 
-const PAGES = ["/", "/managed-it", "/studio", "/credits", "/about", "/contact", "/privacy", "/dental", "/free-security-check", "/security-reviews"];
+const PAGES = ["/", "/managed-it", "/studio", "/ai-clinics", "/credits", "/about", "/contact", "/privacy", "/dental", "/free-security-check", "/security-reviews"];
 
 /**
  * Below-the-fold sections fade in on scroll (components/Reveal.tsx) and sit

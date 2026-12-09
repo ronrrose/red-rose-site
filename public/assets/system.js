@@ -79,6 +79,9 @@ function nav() {
     nav.classList.toggle('is-open', open);
     document.body.classList.toggle('nav-locked', open);
     if (toggle) { toggle.setAttribute('aria-expanded', String(open)); toggle.innerHTML = open ? cross : bars; }
+    // while the phone sheet is open the page behind it is out of reach, and focus starts on its first link (WCAG 2.4.3)
+    document.querySelectorAll('main, footer').forEach(el => { el.inert = open; });
+    if (open) nav.querySelector('.nav__link')?.focus();
   };
   toggle?.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
   nav.querySelectorAll('.nav__item').forEach(item => {

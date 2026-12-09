@@ -25,6 +25,12 @@
   .rose__figure > video { opacity: 0; }
   .rose.is-playing .rose__figure > video { opacity: 1; }
   .rose.is-playing .rose__figure img { opacity: 0; transition-delay: .1s; }
+  /* the card shows each caption line, so the browser's own caption bar stays hidden (iOS drew it under the card) */
+  .rose__figure > video::-webkit-media-text-track-container { display: none !important; }
+  .rose__figure > video::cue { color: transparent; background: transparent; text-shadow: none; }
+  /* iPhone: while she plays, the light cone fades out so nothing behind her video can show as a box */
+  .rose.is-ios .rose__beam { transition: opacity .4s cubic-bezier(.22,1,.36,1); }
+  .rose.is-ios.is-playing .rose__beam { opacity: 0; }
   .rose__figure > button { position: absolute; inset: 0; border: 0; background: none; cursor: pointer; border-radius: 40% 40% 8px 8px; }
   .rose__figure > button:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 4px; }
   .rose__bubble { position: absolute; left: -56px; top: 6%; width: 270px; padding: 16px 18px; border-radius: 18px 18px 18px 4px; background: #fff; color: var(--p-ink);
@@ -41,6 +47,10 @@
   .rose-dock { position: fixed; z-index: 40; right: 24px; bottom: 24px; display: flex; align-items: flex-end; gap: 12px; pointer-events: none;
     opacity: 0; transform: translateY(16px); transition: opacity .4s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1); }
   .rose-dock.is-on { opacity: 1; transform: none; }
+  .rose-dock:not(.is-on) { visibility: hidden; } /* out of the Tab order while she is not showing */
+  .rose-dock__say { order: -1; } /* after her in the DOM, so Tab goes from her to her card; drawn to her left */
+  .rose-dock__tag { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--p-muted); }
+  .rose-dock__tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--p-accent); }
   .rose-dock.is-on > * { pointer-events: auto; }
   .rose-dock__say { max-width: 260px; padding: 12px 14px; border-radius: 16px 16px 4px 16px; background: #fff; color: var(--p-ink); font-size: 15px; line-height: 1.4;
     border: 1px solid rgb(26 3 6 / .08); box-shadow: 0 14px 32px -16px rgb(26 3 6 / .4); display: grid; gap: 10px; margin-bottom: 18px; }
@@ -82,7 +92,7 @@
     .rose__line { font-size: 15px; }
     .rose__actions .btn { height: 36px; padding-inline: 12px; font-size: 14px; }
     .rose-dock { right: 16px; bottom: 16px; }
-    .rose-dock__say { max-width: 200px; }
+    .rose-dock__say { max-width: min(200px, calc(100vw - 184px)); }
     .rose-dock__me { width: 76px; height: 112px; } .rose-dock__me::before { width: 76px; height: 76px; }
     .rose-dock__me img { left: -4px; width: 84px; height: 112px;
       -webkit-mask: radial-gradient(circle 38px at 50% calc(100% - 38px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat;
@@ -115,7 +125,7 @@
               <p class="t-label">Three teams</p>
               <a href="/studio">Red Rose Studio<span>Websites and marketing</span></a>
               <a href="/managed-it">Red Rose Shield<span>IT, security and HIPAA</span></a>
-              <a href="#doors">Red Rose Labs<span>AI and automation</span></a>
+              <a href="/ai-clinics">Red Rose Labs<span>AI and automation</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Start here</p>
@@ -155,7 +165,7 @@
         <div class="rose__base" aria-hidden="true"></div>
         <div class="rose__figure">
           <picture><source type="image/avif" srcset="/img/rose-still-420.avif 420w, /img/rose-still-626.avif 626w" sizes="(max-width: 639px) 235px, (max-width: 1023px) 274px, 372px"><img src="/img/rose-still.png?v=10" width="626" height="1280" alt="Rose, the AI-generated host of Red Rose Technologies, in a red suit" fetchpriority="high"></picture>
-          <video playsinline preload="none" aria-hidden="true" tabindex="-1"><track kind="captions" src="/rose/rose-house.vtt" srclang="en" label="English" default></video>
+          <video playsinline preload="none" aria-hidden="true" tabindex="-1"><track kind="captions" src="/rose/rose-house.vtt" srclang="en" label="English"></video>
           <button type="button" data-rose-play aria-label="Play Rose's 28-second tour, with captions"></button>
         </div>
         <div class="rose__bubble">
@@ -273,7 +283,7 @@
             <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
           <div class="field"><label for="f-phone">Phone (optional)</label>
             <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-err">
-            <p class="field__error" id="f-phone-err" hidden>Write a phone number, like (941) 555-0100.</p></div>
+            <p class="field__error" id="f-phone-err" hidden>Write a phone number with its area code.</p></div>
           <div class="field"><label for="f-practice">Practice name</label>
             <input id="f-practice" name="practice" type="text" autocomplete="organization" required aria-describedby="f-practice-err">
             <p class="field__error" id="f-practice-err" hidden>Write the name of your practice.</p></div>
@@ -323,14 +333,15 @@
 </footer>
 
 <aside class="rose-dock" aria-label="Rose, AI-generated host" data-rose-dock>
+  <button class="rose-dock__me" type="button" data-dock-me aria-expanded="false" aria-label="Talk to Rose"><picture><source type="image/avif" srcset="/img/rose-bust-216.avif"><img src="/img/rose-bust.png?v=8" width="324" height="420" alt="" fetchpriority="low" decoding="async"></picture></button>
   <div class="rose-dock__say" data-dock-say hidden>
+    <span class="rose-dock__tag">Rose, AI-generated host</span>
     <p data-dock-line></p>
     <div class="rose__actions" data-dock-actions hidden>
       <a class="btn btn--primary" href="#checkup">Book a free IT checkup</a>
       <button class="btn btn--secondary" type="button" data-dock-replay>Replay my tour</button>
     </div>
   </div>
-  <button class="rose-dock__me" type="button" data-dock-me aria-expanded="false" aria-label="Talk to Rose"><picture><source type="image/avif" srcset="/img/rose-bust-216.avif"><img src="/img/rose-bust.png?v=8" width="324" height="420" alt="" fetchpriority="low" decoding="async"></picture></button>
   <button class="rose-dock__close" type="button" data-dock-close aria-label="Hide Rose">&times;</button>
 </aside>
 
@@ -342,9 +353,14 @@
     // Pick her film by engine, not by the word "Safari": every iPhone and iPad browser (mail apps, Chrome, Aside)
     // and Safari on the Mac are WebKit, which draws the HEVC film's alpha but not the VP9 one's (that showed a dark box).
     const webkit = /Apple/.test(navigator.vendor) || /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-    const SRC = webkit ? '/rose/rose-cutout-hevc.mp4?v=10' : '/rose/rose-cutout.webm?v=10';
+    // iPhone and iPad draw the HEVC alpha as premultiplied, so their film is premultiplied (black where she is not);
+    // the straight-alpha film washed the stage light out to a white box on iOS. Safari on the Mac draws straight alpha.
+    const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    const SRC = ios ? '/rose/rose-cutout-hevc-ios.mp4?v=11' : webkit ? '/rose/rose-cutout-hevc.mp4?v=10' : '/rose/rose-cutout.webm?v=10';
+    if (ios) rose.classList.add('is-ios');
     const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const setActs = html => { acts.innerHTML = html; acts.querySelectorAll('[data-rose-play]').forEach(b => b.addEventListener('click', toggle)); };
+    // keep focus on the controls when they are swapped (Play, Pause, Keep going), so keyboard users are not dropped to the page top
+    const setActs = html => { const had = acts.contains(document.activeElement); acts.innerHTML = html; acts.querySelectorAll('[data-rose-play]').forEach(b => b.addEventListener('click', toggle)); if (had) acts.querySelector('button, a')?.focus(); };
     let started = false;
     function play() {
       if (!started) { v.src = SRC; started = true; }
@@ -356,7 +372,8 @@
     }
     function toggle() { if (!v.paused && !v.ended) { v.pause(); setActs('<button class="btn btn--primary" type="button" data-rose-play>Keep going</button>'); } else play(); }
     rose.querySelectorAll('[data-rose-play]').forEach(b => b.addEventListener('click', toggle));
-    const track = v.textTracks[0]; track.mode = 'hidden';
+    const track = v.textTracks[0]; const quiet = () => { if (track.mode !== 'hidden') track.mode = 'hidden'; }; quiet();
+    v.textTracks.addEventListener('change', quiet); v.addEventListener('loadedmetadata', quiet); v.addEventListener('playing', quiet);
     track.addEventListener('cuechange', () => { const c = track.activeCues && track.activeCues[0]; if (c) line.textContent = c.text.replace(/\n/g, ' '); });
     v.addEventListener('ended', () => {
       rose.classList.remove('is-playing');
@@ -393,12 +410,14 @@
     }, { threshold: 0.15 }).observe(rose);
     const said = new Set();
     const sayObs = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting || hidden || still() || said.has(e.target.id) || !dock.classList.contains('is-on')) return;
+      if (!e.isIntersecting || hidden || still() || matchMedia('(max-width: 639px)').matches || said.has(e.target.id) || !dock.classList.contains('is-on')) return;
       said.add(e.target.id); show(e.target.dataset.roseSay, false);
     }), { threshold: 0.5 });
     document.querySelectorAll('[data-rose-say]').forEach(s => sayObs.observe(s));
     me.addEventListener('click', () => say.hidden || da.hidden ? show('Want to start with the free IT checkup, or hear my tour again?', true) : (say.hidden = true, me.setAttribute('aria-expanded', 'false')));
     dock.querySelector('[data-dock-replay]').addEventListener('click', () => { say.hidden = true; window.roseReplay(); });
     dock.querySelector('[data-dock-close]').addEventListener('click', () => { hidden = true; dock.classList.remove('is-on'); });
+    // Escape closes her card and puts focus back on her (WCAG 2.1.1, QA 2026-12-09)
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !say.hidden) { say.hidden = true; me.setAttribute('aria-expanded', 'false'); if (dock.contains(document.activeElement)) me.focus(); } });
   }
 </script>

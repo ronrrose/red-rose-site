@@ -11,7 +11,7 @@ import pathlib
 
 src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
-PAGES = {"index.html": "home.html", "shield.html": "managed-it.html", "credits.html": "credits.html", "studio.html": "studio.html"}
+PAGES = {"index.html": "home.html", "shield.html": "managed-it.html", "credits.html": "credits.html", "studio.html": "studio.html", "labs.html": "labs.html"}
 
 
 def port(html: str) -> str:
@@ -26,10 +26,12 @@ def port(html: str) -> str:
     body = re.sub(r"<!--[\s\S]*?-->\n?", "", body)
     # pages and live links become site-relative
     body = re.sub(r'href="index\.html#', 'href="/#', body)
+    body = re.sub(r'href="index\.html\?', 'href="/?', body)  # e.g. Rose's "Hear my tour": /?rose=play
     body = body.replace('href="index.html"', 'href="/"')
     body = re.sub(r'href="shield\.html(#[^"]*)?"', lambda m: 'href="/managed-it' + (m.group(1) or "") + '"', body)
     body = re.sub(r'href="credits\.html(#[^"]*)?"', lambda m: 'href="/credits' + (m.group(1) or "") + '"', body)
     body = re.sub(r'href="studio\.html(#[^"]*)?"', lambda m: 'href="/studio' + (m.group(1) or "") + '"', body)
+    body = re.sub(r'href="labs\.html(#[^"]*)?"', lambda m: 'href="/ai-clinics' + (m.group(1) or "") + '"', body)
     body = re.sub(
         r'href="https://(?:www\.)?redrosetechnologies\.com(/[^"]*)?"',
         lambda m: 'href="' + (m.group(1) or "/") + '"',
@@ -48,6 +50,8 @@ def port(html: str) -> str:
 
 
 for name, dest in PAGES.items():
+    if not (src / name).exists():
+        raise SystemExit(f"missing mockup page: {name}")
     text = port((src / name).read_text())
     (out / dest).write_text(text)
     print(dest, len(text))
