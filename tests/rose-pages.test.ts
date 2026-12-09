@@ -235,26 +235,54 @@ describe("the Studio door page", () => {
 });
 
 describe("Rose's film on every browser", () => {
-  // The page's own choice, run against real browser identities: WebKit (every iPhone and iPad browser, Safari on the
-  // Mac) must get the HEVC film, whose alpha WebKit draws; it drew the VP9 film's dark backdrop as a box (2026-12-09).
-  const expr = home.match(/const webkit = ([^;]+);/)?.[1] ?? "";
-  const pick = (nav: { vendor: string; userAgent: string; maxTouchPoints: number }) => new Function("navigator", `return ${expr};`)(nav) as boolean;
+  // The page's own choice, run against real browser identities. WebKit drew the VP9 film's dark backdrop as a box
+  // (2026-12-09), so every iPhone, iPad and Mac Safari gets HEVC. iPhone and iPad then drew the straight-alpha HEVC
+  // film as premultiplied, which washed the stage light out to a white box, so they get the premultiplied film.
+  const webkitExpr = home.match(/const webkit = ([^;]+);/)?.[1] ?? "";
+  const iosExpr = home.match(/const ios = ([^;]+);/)?.[1] ?? "";
+  const srcExpr = home.match(/const SRC = ([^;]+);/)?.[1] ?? "";
+  type Nav = { vendor: string; userAgent: string; maxTouchPoints: number };
+  const pick = (navigator: Nav) =>
+    new Function("navigator", `const webkit = ${webkitExpr}; const ios = ${iosExpr}; return ${srcExpr};`)(navigator) as string;
   const iphone = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148";
-  const cases: [string, { vendor: string; userAgent: string; maxTouchPoints: number }, boolean][] = [
-    ["Mail or Gmail in-app browser on iPhone (no Safari token)", { vendor: "Apple Computer, Inc.", userAgent: iphone, maxTouchPoints: 5 }, true],
-    ["Safari on iPhone", { vendor: "Apple Computer, Inc.", userAgent: `${iphone} Version/18.1 Safari/604.1`, maxTouchPoints: 5 }, true],
-    ["Chrome on iPhone", { vendor: "Apple Computer, Inc.", userAgent: `${iphone.replace("Mobile/", "CriOS/131.0 Mobile/")} Safari/604.1`, maxTouchPoints: 5 }, true],
-    ["iPad in desktop mode", { vendor: "Apple Computer, Inc.", userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15", maxTouchPoints: 5 }, true],
-    ["Safari on the Mac", { vendor: "Apple Computer, Inc.", userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15", maxTouchPoints: 0 }, true],
-    ["Chrome on the Mac", { vendor: "Google Inc.", userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", maxTouchPoints: 0 }, false],
-    ["Firefox on Windows", { vendor: "", userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0", maxTouchPoints: 0 }, false],
-    ["Chrome on Android", { vendor: "Google Inc.", userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36", maxTouchPoints: 5 }, false],
+  const mac = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15";
+  const IOS = /\/rose\/rose-cutout-hevc-ios\.mp4\?v=\d+$/, MAC = /\/rose\/rose-cutout-hevc\.mp4\?v=\d+$/, VP9 = /\/rose\/rose-cutout\.webm\?v=\d+$/;
+  const cases: [string, Nav, RegExp][] = [
+    ["Mail or Gmail in-app browser on iPhone (no Safari token)", { vendor: "Apple Computer, Inc.", userAgent: iphone, maxTouchPoints: 5 }, IOS],
+    ["Safari on iPhone", { vendor: "Apple Computer, Inc.", userAgent: `${iphone} Version/18.1 Safari/604.1`, maxTouchPoints: 5 }, IOS],
+    ["Chrome on iPhone", { vendor: "Apple Computer, Inc.", userAgent: `${iphone.replace("Mobile/", "CriOS/131.0 Mobile/")} Safari/604.1`, maxTouchPoints: 5 }, IOS],
+    ["iPad in desktop mode", { vendor: "Apple Computer, Inc.", userAgent: mac, maxTouchPoints: 5 }, IOS],
+    ["Safari on the Mac", { vendor: "Apple Computer, Inc.", userAgent: mac, maxTouchPoints: 0 }, MAC],
+    ["Chrome on the Mac", { vendor: "Google Inc.", userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", maxTouchPoints: 0 }, VP9],
+    ["Firefox on Windows", { vendor: "", userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0", maxTouchPoints: 0 }, VP9],
+    ["Chrome on Android", { vendor: "Google Inc.", userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36", maxTouchPoints: 5 }, VP9],
   ];
-  for (const [name, nav, hevc] of cases) {
-    it(`${name}: ${hevc ? "HEVC" : "VP9"} film`, () => expect(pick(nav)).toBe(hevc));
+  for (const [name, nav, film] of cases) {
+    it(`${name}: ${film === IOS ? "iPhone HEVC" : film === MAC ? "Mac HEVC" : "VP9"} film`, () => expect(pick(nav)).toMatch(film));
   }
 
-  it("serves both films from this site, with the HEVC one for WebKit", () => {
-    expect(home).toMatch(/const SRC = webkit \? '\/rose\/rose-cutout-hevc\.mp4\?v=\d+' : '\/rose\/rose-cutout\.webm\?v=\d+';/);
+  it("keeps the browser's own caption bar off, since her card shows each line", () => {
+    expect(home).not.toMatch(/<track[^>]*\bdefault\b/);
+    expect(home).toMatch(/::-webkit-media-text-track-container \{ display: none !important; \}/);
   });
+});
+
+describe("the accessibility button and Rose on every page", () => {
+  // Ron, 2026-12-09: the accessibility button was only on the classic pages and Rose only on the redesigned ones.
+  const roseLayout = read("app/[locale]/(rose)/layout.tsx");
+  const classicLayout = read("app/[locale]/(classic)/layout.tsx");
+  const a11y = read("public/assets/site/a11y.js");
+  const dock = read("public/assets/site/rose-dock.js");
+  const widget = read("components/AccessibilityWidget.tsx");
+
+  it("loads the accessibility button on the redesigned pages", () => expect(roseLayout).toContain('"/assets/site/a11y.js"'));
+  it("keeps the classic pages' accessibility button and adds Rose there", () => {
+    expect(classicLayout).toContain("<AccessibilityWidget />");
+    expect(classicLayout).toContain('src="/assets/site/rose-dock.js"');
+  });
+  it("shares saved settings between the two buttons", () => {
+    expect(widget).toContain('localStorage.getItem("a11y-settings")');
+    expect(a11y).toContain("const KEY = 'a11y-settings';");
+  });
+  it("labels Rose as AI-generated on the classic pages", () => expect(dock).toContain("Rose, AI-generated host"));
 });

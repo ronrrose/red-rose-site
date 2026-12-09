@@ -12,6 +12,7 @@ import JsonLd from "@/components/JsonLd";
 import AccessibilityWidget from "@/components/AccessibilityWidget";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import HardNavToRedesign from "@/components/rose/HardNavToRedesign";
+import Script from "next/script";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -54,6 +55,8 @@ export default async function LocaleLayout({
               <AccessibilityWidget />
               <JsonLd />
               <HardNavToRedesign />
+              {/* Rose in the corner, as on the redesigned pages (public/assets/site/rose-dock.js). */}
+              <Script src="/assets/site/rose-dock.js" strategy="afterInteractive" />
             </I18nProvider>
           </NextIntlClientProvider>
         </ThemeProvider>
