@@ -65,9 +65,9 @@ describe("redesigned pages: copy rules", () => {
     for (const f of PORT_FILES) expect({ f, emDash: /—|&mdash;|\\u2014/.test(read(f)) }).toEqual({ f, emDash: false });
   });
 
-  it("publishes only the Shield starting price Ron approved (2026-12-09), plus the client's own savings quote on the home page", () => {
-    expect(Array.from(new Set(shield.match(/\$[\d,]+/g)))).toEqual(["$135"]);
-    expect(shield).toContain("From $135 per user, per month");
+  it("publishes only the Shield starting price Ron approved ($149, 2026-12-09), plus the client's own savings quote on the home page", () => {
+    expect(Array.from(new Set(shield.match(/\$[\d,]+/g)))).toEqual(["$149"]);
+    expect(shield).toContain("From $149 per user, per month");
     expect(shield).toContain("Custom quote");
     expect(studio.match(/\$\s?\d/g)).toBeNull();
     expect(credits.match(/\$\s?\d/g)).toBeNull();
