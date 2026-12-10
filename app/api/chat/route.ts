@@ -186,7 +186,7 @@ export async function POST(req: Request) {
           if (final.stop_reason === "refusal") {
             controller.enqueue(
               encoder.encode(
-                `\n\nI am not able to help with that one. Call us at ${PHONE_DISPLAY} and someone from our team will point you the right way.`
+                `\n\nI am not able to help with that one. Call us at ${PHONE_DISPLAY} and a member from our team will point you the right way.`
               )
             );
           }

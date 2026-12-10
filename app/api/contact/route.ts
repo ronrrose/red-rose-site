@@ -304,7 +304,7 @@ export async function POST(req: NextRequest) {
         <div style="font-family:system-ui,sans-serif;max-width:600px;margin:0 auto;">
           <h2 style="color:#8b1a1a;">Thanks for reaching out, ${safe.firstName}!</h2>
           <p style="font-size:15px;line-height:1.6;color:#333;">
-            We received your message and someone from our team will get back to you within one business day.
+            We received your message and a member from our team will reach out to you within one business day.
           </p>
           <p style="font-size:15px;line-height:1.6;color:#333;">
             If it's urgent, feel free to call us directly at <strong>${PHONE_DISPLAY}</strong>.

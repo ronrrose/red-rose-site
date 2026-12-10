@@ -377,3 +377,18 @@ describe("Labs 90-day targets (Ron, 2026-12-09, option A)", () => {
     expect(labs).not.toMatch(/\b(guarantee|proven|our clients saw)\b/i);
   });
 });
+
+describe("a team answers, not one man (Ron, 2026-12-10)", () => {
+  const pages = { home, shield, studio, labs, credits };
+  it("never says Ron alone calls back, picks up or answers", () => {
+    for (const [name, html] of Object.entries(pages)) {
+      const text = html.replace(/<blockquote>[\s\S]*?<\/blockquote>/g, "").replace(/"Our last IT company[^"]*"/g, "");
+      expect({ name, hit: text.match(/Ron (calls you back|will call|picks up)|Call Ron|Ask Ron|About Ron|Your call goes to Ron Rose,/)?.[0] ?? null }).toEqual({ name, hit: null });
+    }
+  });
+  it("tells every form a member from our team will reach out", () => {
+    for (const [name, html] of Object.entries({ home, shield, studio, labs })) {
+      expect({ name, ok: html.includes("A member from our team will reach out to you shortly") }).toEqual({ name, ok: true });
+    }
+  });
+});
