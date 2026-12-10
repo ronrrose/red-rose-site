@@ -392,3 +392,13 @@ describe("a team answers, not one man (Ron, 2026-12-10)", () => {
     }
   });
 });
+
+describe("the rose is the shield (Ron, 2026-12-10)", () => {
+  it("marks Shield with the Red Rose crest in the hero and on the How Shield works statement", () => {
+    expect(shield).toMatch(/<p class="hero__kicker"><img class="shield-crest" src="\/img\/shield-crest-h112\.png"[^>]*>Red Rose Shield, the IT and security team<\/p>/);
+    expect(shield).toMatch(/<img class="shield-crest shield-crest--lg"[^>]*>\s*<\/picture>\s*<p class="t-label">How Shield works<\/p>/);
+    for (const f of ["h112.png", "h224.png", "h336.png", "h112.avif", "h224.avif", "h336.avif"]) {
+      expect(existsSync(`public/img/shield-crest-${f}`)).toBe(true);
+    }
+  });
+});

@@ -64,6 +64,11 @@
      content, and an anchored heading still clears the fixed header (72, or 56 on a phone) by 32 / 24. */
   main > :is(section, .section):not(.hero, .section--hero), footer.closing { --padt: 104px; --padb: 56px; }
   @media (max-width: 639px) { main > :is(section, .section):not(.hero, .section--hero), footer.closing { --padt: 80px; --padb: 40px; } }
+  /* The rose is the shield (Ron, 2026-12-10): the Red Rose crest marks Shield, in place of a generic shield icon.
+     It sits by the hero label on the first screen and large on the How Shield works statement. */
+  .hero__kicker .shield-crest { height: 28px; width: auto; flex: none; }
+  .shield-crest--lg { display: block; height: 112px; width: auto; margin-bottom: var(--s-6); }
+  @media (max-width: 639px) { .shield-crest--lg { height: 88px; margin-bottom: var(--s-5); } }
 </style>
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -106,7 +111,7 @@
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Red Rose Shield, the IT and security team</p>
+        <p class="hero__kicker"><img class="shield-crest" src="/img/shield-crest-h112.png" alt="" width="25" height="28" decoding="async">Red Rose Shield, the IT and security team</p>
         <h1 id="hero-h">Managed IT and security for medical and dental practices</h1>
         <p class="hero__lead">Help desk, 24/7 monitoring, backups and the HIPAA paperwork, from one local team. We sign your BAA, and there is no contract to sign.</p>
         <div class="btn-row">
@@ -148,6 +153,7 @@
 
   <section class="section statement" id="promise" data-rose-say="Security first, then everything else." data-moment="word-highlight" aria-label="How Shield works">
     <div class="wrap">
+      <picture><source type="image/avif" srcset="/img/shield-crest-h112.avif 1x, /img/shield-crest-h224.avif 2x, /img/shield-crest-h336.avif 3x"><img class="shield-crest shield-crest--lg" src="/img/shield-crest-h224.png" srcset="/img/shield-crest-h112.png 1x, /img/shield-crest-h224.png 2x, /img/shield-crest-h336.png 3x" alt="" width="98" height="112" loading="lazy" decoding="async"></picture>
       <p class="t-label">How Shield works</p>
       <p class="mo-wh__text">Most IT companies sell security as an add-on. We start with <strong>security and compliance</strong>, then build the help desk, the network and the backups on top of it.</p>
     </div>
