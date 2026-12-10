@@ -1,0 +1,117 @@
+import { describe, expect, it } from "vitest";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildAll, DOCS } from "../scripts/email-signatures/build.mjs";
+
+const files: Record<string, string> = buildAll();
+const entries = Object.entries(files);
+const codetwo = entries.filter(([p]) => p.startsWith("codetwo/"));
+const previews = entries.filter(([p]) => p.startsWith("preview/"));
+const PUBLIC = fileURLToPath(new URL("../public", import.meta.url));
+
+const imgs = (html: string) => html.match(/<img\b[^>]*>/g) ?? [];
+const hrefs = (html: string) => Array.from(html.matchAll(/href="([^"]*)"/g), (m) => m[1]);
+// Visible text only: drop CodeTwo notes and conditional-comment blocks, then tags.
+const text = (html: string) =>
+  html
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ");
+
+describe("email signatures", () => {
+  it("builds every CodeTwo rule, snippet and preview", () => {
+    expect(codetwo.length).toBeGreaterThanOrEqual(18);
+    expect(previews.length).toBeGreaterThanOrEqual(8);
+  });
+
+  it("committed files match the builder (rerun node scripts/email-signatures/build.mjs)", () => {
+    for (const [rel, html] of entries) {
+      const path = join(DOCS, rel);
+      expect(existsSync(path), rel).toBe(true);
+      expect(readFileSync(path, "utf8"), rel).toBe(html);
+    }
+  });
+
+  it("uses no em or en dashes", () => {
+    for (const [rel, html] of entries) {
+      expect(html, rel).not.toMatch(/[—–]|&mdash;|&ndash;/);
+    }
+  });
+
+  it("gives every image alt text, a width and a height", () => {
+    for (const [rel, html] of entries) {
+      for (const tag of imgs(html)) {
+        expect(tag, rel).toMatch(/\salt="[^"]+"/);
+        expect(tag, rel).toMatch(/\swidth="\d+"/);
+        expect(tag, rel).toMatch(/\sheight="\d+"/);
+      }
+    }
+  });
+
+  it("hosts CodeTwo images on the site over https, and every file exists", () => {
+    for (const [rel, html] of codetwo) {
+      for (const tag of imgs(html)) {
+        const src = tag.match(/src="([^"]+)"/)?.[1] ?? "";
+        expect(src, rel).toMatch(/^https:\/\/www\.redrosetechnologies\.com\/email\/v1\//);
+        if (!src.includes("{")) {
+          const local = join(PUBLIC, src.replace("https://www.redrosetechnologies.com/", ""));
+          expect(existsSync(local), src).toBe(true);
+        }
+      }
+    }
+    expect(existsSync(join(PUBLIC, "email/v1/people/Ron.Rose.png"))).toBe(true);
+  });
+
+  it("links only to https, tel: or mailto:, with UTM tags on site links", () => {
+    for (const [rel, html] of codetwo) {
+      for (const href of hrefs(html)) {
+        expect(href, rel).toMatch(/^(https:\/\/|tel:\+1\d{10}$|mailto:)/);
+        if (href.startsWith("https://www.redrosetechnologies.com")) {
+          expect(href, rel).toContain("utm_source=email-signature");
+          expect(href, rel).toContain("utm_campaign=");
+        }
+      }
+    }
+  });
+
+  it("has no dead links in what CodeTwo sends", () => {
+    for (const [rel, html] of codetwo) expect(html, rel).not.toContain('href="#"');
+  });
+
+  it("uses CodeTwo placeholders, not Ron's details, in the templates", () => {
+    const light = files["codetwo/10-new-external-light.html"];
+    for (const p of ["{Display name}", "{Title}", "{E-mail}", "{First name}.{Last name}.png"]) expect(light).toContain(p);
+    for (const [rel, html] of codetwo) expect(html, rel).not.toContain("rrose@");
+  });
+
+  it("uses the main line and approved wording", () => {
+    const all = entries.map(([, h]) => text(h)).join(" ");
+    expect(all).toContain("941-206-4709");
+    expect(all).not.toMatch(/954[-. ]?857[-. ]?1100/);
+    expect(all).toContain("Verified in Anthropic's Cyber Verification Program (Defense Access)");
+    expect(all).not.toMatch(/Ron (will )?calls? you back/i);
+    expect(all).toContain("A member from our team will reach out to you shortly.");
+    // Only the published Shield price and the client's own quoted saving.
+    for (const m of Array.from(all.matchAll(/\$[\d,]+/g))) expect(["$149", "$75,000"]).toContain(m[0]);
+  });
+
+  it("labels Rose as AI-generated wherever she appears", () => {
+    for (const [rel, html] of entries) {
+      const t = text(html);
+      if (/\bRose\b(?! Technologies| Shield| Labs| Studio| Confidentiality)/.test(t.replace(/Ron Rose|Red Rose/g, ""))) {
+        expect(t, rel).toMatch(/AI-generated/);
+      }
+    }
+  });
+
+  it("keeps the CodeTwo tenant out of the public repo", () => {
+    for (const [rel, html] of entries) expect(html, rel).not.toMatch(/dashboard\/tenants\//);
+  });
+
+  it("keeps each CodeTwo rule small", () => {
+    for (const [rel, html] of codetwo) expect(Buffer.byteLength(html), rel).toBeLessThan(16_000);
+  });
+});
