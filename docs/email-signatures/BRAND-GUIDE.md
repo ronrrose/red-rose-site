@@ -18,13 +18,13 @@ EMAIL_FONTS_DIR=/path/to/red-hat-woff2 node scripts/email-signatures/assets.mjs
 
 | File | When it is used | What it shows |
 |---|---|---|
-| `10-new-external-light` | New emails to outside addresses (option A) | Photo, name, title, credential, contact rows, booking button, Meet Rose, three teams, trust line |
-| `11-new-external-card` | Same rule, if the brand card is chosen (option B) | The same content on an oxblood card, plus a "Save my contact" QR |
+| `10-new-external-light` | Option A, the light alternative (kept for client demos) | Photo, name, title, credential, contact rows, booking button, Meet Rose, three teams, trust line |
+| `11-new-external-card` | New emails to outside addresses (option B, chosen 2026-12-10) | Photo, name, title, credential, contact rows, booking button, Meet Rose and the three teams on an oxblood card, plus a "Save my contact" QR |
 | `20-replies-and-forwards` | Every reply and forward | Two lines: who, how to reach us, book a call |
 | `30-internal` | Mail between people at Red Rose | Name, title, email, Roam office, Team star badge when it is your month |
 | `40-shield-help-desk` | Shield team replies to clients | Reply signature plus a one-click "How did we do?" survey |
 | `50` to `54` banners | Scheduled, one at a time | Shield, Labs, Studio, Meet Rose, client quote |
-| `60-government-buyers` | Recipient is a government domain | UEI, CAGE, NAICS, Microsoft Partner, reseller line |
+| `60-government-buyers` | Recipient is a government domain | A companion card under the brand card: UEI, CAGE and NAICS set large, Microsoft Partner, reseller line |
 | `70-disclaimer` | Every external email, always last | Red Rose confidentiality notice |
 | `80-autoreply-info` | info@ outside business hours | Plain reply that a team member will reach out, the main line, a booking link |
 
@@ -101,11 +101,16 @@ All hosted on the site, under a versioned folder: `https://www.redrosetechnologi
 Rules:
 - Every image has `alt`, `width` and `height`. Banner alt text repeats every word on the banner,
   so a reader with images off gets the whole message.
-- Never overwrite a published image. Changing an image means a new folder (`v2`), because mail
-  apps and proxies cache images for a long time and old emails still point at `v1`.
+- Never overwrite a published image once signatures are live. Changing an image means a new
+  folder (`v2`), because mail apps and proxies cache images for a long time and old emails
+  still point at `v1`. Before the first signed email goes out, `v1` may still change.
 - People photos are named exactly as CodeTwo builds the name: `{First name}.{Last name}.png`,
   matching Entra ID, for example `Ron.Rose.png`.
 - Photos come from the site's graded set or a real shoot. No stock people.
+- The look for people photos: brand red jacket, black shirt, a red rose, on the Red Rose
+  swirl backdrop, cropped head and shoulders with the rose in the lower corner. `Ron.Rose.png`
+  is his headshot with the outfit and backdrop changed to this look (face unchanged); the source
+  is `scripts/email-signatures/source/ron-rose-red-1024.jpg`.
 
 ## 6. Dark mode
 

@@ -70,11 +70,14 @@ function shoot(name, w, h, html, { jpg = false, quality = 84, dir = OUT } = {}) 
 const img = (p) => `file://${join(PUB, p)}`;
 
 // Headshot: 96 x 96 in the signature, rounded corners baked in so Outlook shows them too.
+// Source: Ron's headshot in the brand red blazer and black shirt on the Red Rose swirl backdrop
+// (scripts/email-signatures/source, 1024 x 1024; the 2048 master lives in the Brand Kit).
+const SRC = join(ROOT, "scripts/email-signatures/source");
 shoot(
   "people/Ron.Rose.png",
   96,
   96,
-  page(96, 96, `<div style="width:96px;height:96px;border-radius:12px;overflow:hidden;"><img src="${img("img/ron-rose-1018.jpg")}" style="width:150px;height:auto;margin:-6px 0 0 -27px;display:block;"></div>`),
+  page(96, 96, `<div style="width:96px;height:96px;border-radius:12px;overflow:hidden;background:${color.ink};"><img src="file://${join(SRC, "ron-rose-red-1024.jpg")}" style="width:151px;height:auto;margin:-24px 0 0 -50px;display:block;"></div>`),
 );
 
 // Crest tile: the Red Rose crest on an oxblood square (the silver line art vanishes on white).

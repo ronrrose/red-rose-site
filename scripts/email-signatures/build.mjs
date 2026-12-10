@@ -59,7 +59,7 @@ export const outlookRules = [
   { file: "20-replies-and-forwards.html", rule: "Outlook: default for replies and forwards", html: (s) => signatureReply(s) + disclaimerBlock() },
   { file: "30-internal.html", rule: "Outlook: internal, picked from the add-in pane", html: (s) => signatureInternal(s) },
   { file: "40-shield-help-desk.html", rule: "Outlook: Shield help desk, default for replies for the Shield team", html: (s) => signatureHelpDesk(s) + disclaimerBlock() },
-  { file: "60-government-buyers.html", rule: "Outlook: government buyers, picked from the add-in pane", html: (s) => signatureLight(s) + governmentBlock() + disclaimerBlock() },
+  { file: "60-government-buyers.html", rule: "Outlook: government buyers, picked from the add-in pane", html: (s) => signatureCard(s) + governmentBlock() + disclaimerBlock() },
 ];
 
 const snippets = {
@@ -78,20 +78,20 @@ const body = (lines) =>
 
 export const previews = [
   {
-    id: "a-light",
-    title: "Option A: new email to a client or prospect",
+    id: "b-card",
+    title: "New email to a client or prospect (option B, the brand card)",
     who: "Every new email from anyone at Red Rose to an outside address",
     to: "Dana Whitfield <dana@example.com>",
     subject: "Your free IT checkup",
-    stack: [body(["Hi Dana,", "Thanks for the time today. I've attached the checkup summary and the two quotes we talked about.", "Thank you,"]), signatureLight(ron), bannerBlock(banners[0]), disclaimerBlock()],
+    stack: [body(["Hi Dana,", "Thanks for the time today. I've attached the checkup summary and the two quotes we talked about.", "Thank you,"]), signatureCard(ron), bannerBlock(banners[3]), disclaimerBlock()],
   },
   {
-    id: "b-card",
-    title: "Option B: the brand card",
-    who: "Same rule as option A, if you pick the card look",
+    id: "a-light",
+    title: "Option A: the light alternative",
+    who: "Kept in the set for client demos and for anyone who prefers a light signature",
     to: "Dana Whitfield <dana@example.com>",
     subject: "Your free IT checkup",
-    stack: [body(["Hi Dana,", "Thanks for the time today. I've attached the checkup summary and the two quotes we talked about.", "Thank you,"]), signatureCard(ron), bannerBlock(banners[3]), disclaimerBlock()],
+    stack: [body(["Hi Dana,", "Thanks for the time today. I've attached the checkup summary and the two quotes we talked about.", "Thank you,"]), signatureLight(ron), bannerBlock(banners[0]), disclaimerBlock()],
   },
   {
     id: "reply",
@@ -123,7 +123,7 @@ export const previews = [
     who: "Added only when a recipient's address ends in .gov, .mil or a state domain",
     to: "Contracting Officer <buyer@agency.gov>",
     subject: "Capability statement: Red Rose Technologies",
-    stack: [body(["Good afternoon,", "Our capability statement is attached, with our registration details below.", "Thank you,"]), signatureLight(ron), governmentBlock(), disclaimerBlock()],
+    stack: [body(["Good afternoon,", "Our capability statement is attached, with our registration details below.", "Thank you,"]), signatureCard(ron), governmentBlock(), disclaimerBlock()],
   },
   {
     id: "autoreply",
