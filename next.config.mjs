@@ -19,6 +19,11 @@ const nextConfig = {
     return [
       { source: "/:lang(es|fr|pt)", destination: "/", permanent: true },
       { source: "/:lang(es|fr|pt)/:path*", destination: "/:path*", permanent: true },
+      // Short addresses for print, cards and email: the team names lead to their pages.
+      // Not permanent, so Shield and Labs can move to these addresses later without
+      // browsers holding on to a cached redirect.
+      { source: "/shield", destination: "/managed-it", permanent: false },
+      { source: "/labs", destination: "/ai-clinics", permanent: false },
     ];
   },
 };
