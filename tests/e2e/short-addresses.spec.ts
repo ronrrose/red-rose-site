@@ -8,6 +8,9 @@ import { expect, test } from "@playwright/test";
 const short = [
   { from: "/shield", to: "/managed-it", h1: /Managed IT and security/i },
   { from: "/labs", to: "/ai-clinics", h1: /AI/ },
+  // Capitalised, as someone may type it from the pamphlet.
+  { from: "/Shield", to: "/managed-it", h1: /Managed IT and security/i },
+  { from: "/Labs", to: "/ai-clinics", h1: /AI/ },
 ];
 
 for (const { from, to, h1 } of short) {

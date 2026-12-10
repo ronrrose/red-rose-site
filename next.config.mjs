@@ -22,8 +22,12 @@ const nextConfig = {
       // Short addresses for print, cards and email: the team names lead to their pages.
       // Not permanent, so Shield and Labs can move to these addresses later without
       // browsers holding on to a cached redirect.
+      // Vercel matches paths case-sensitively, so the capitalised spelling someone
+      // may type from the pamphlet gets its own entry.
       { source: "/shield", destination: "/managed-it", permanent: false },
+      { source: "/Shield", destination: "/managed-it", permanent: false },
       { source: "/labs", destination: "/ai-clinics", permanent: false },
+      { source: "/Labs", destination: "/ai-clinics", permanent: false },
     ];
   },
 };
