@@ -52,7 +52,7 @@ All four are under Feature settings in the CodeTwo Admin Panel.
 | Autoresponder | The info@ after-hours reply. Cloud only |
 | Sent Items Update | Cloud mode only: the sender's Sent Items show the signature the recipient got |
 
-## 3. Mode: a decision for Ron
+## 3. Mode (decided 2026-12-10)
 
 | | Outlook (client-side) add-in | Cloud (server-side) |
 |---|---|---|
@@ -65,11 +65,35 @@ All four are under Feature settings in the CodeTwo Admin Panel.
 | Message-property placeholders | No (only Display name and E-mail of the From field) | Yes |
 | Autoresponder | Not available | Available |
 
-Recommended for Red Rose: Outlook add-in for everyone's signatures, the same story we tell
-healthcare clients (mail stays inside Microsoft 365). Cloud mode only for the info@
-autoresponder, after confirming CodeTwo will sign a BAA. For a full live demo of every feature
-(stacked rules, recipient rules, Sent Items Update), cloud mode on Ron's mailbox alone shows
-the most.
+Decided: Outlook add-in for everyone's signatures, info@ included, the same story we tell
+healthcare clients (mail stays inside Microsoft 365). Cloud mode for the info@ autoresponder
+only. Red Rose signed a BAA with CodeTwo as part of the partner agreement, so cloud mode is
+cleared for mail that may carry patient information. For a full live demo of every feature
+(stacked rules, recipient rules, Sent Items Update), cloud mode on one test mailbox shows the
+most.
+
+## 3a. info@, the company mailbox
+
+Replies to people who write in go out from info@, with the company card instead of a person.
+
+| Rule (Outlook mode) | Senders | Logic | Template |
+|---|---|---|---|
+| info@ new email | Email addresses: `info@redrosetechnologies.com` (not Selected senders) | Default for new messages | `codetwo/outlook/15-info-new-shield.html` |
+| info@ replies and forwards | Same | Default for replies and forwards | `codetwo/outlook/25-info-replies.html` |
+
+- Turn on "Change CodeTwo Outlook (client-side) signatures to match the email address in the
+  From field" (tenant, Outlook add-in, Show advanced settings, General settings). Without it,
+  a person sending from info@ gets their own signature.
+- Everyone who answers info@ needs Send as or Send on behalf on the mailbox.
+- Outlook desktop and web: the info@ signature appears when From is info@.
+- Outlook for iPhone and Android remove the signature when From is changed to a shared
+  mailbox. That is a Microsoft limit, not CodeTwo's. Answer info@ from a computer or the web
+  when the signature matters.
+- Do not also add cloud signature rules for info@: in cloud mode CodeTwo adds the mailbox's
+  signature below the one Outlook already inserted, so the email would carry two.
+- The autoresponder (`80-autoreply-info.html`) signs as the company and states the hours:
+  Monday to Friday, 8am to 6pm Eastern, the same as the site, its schema and
+  `tests/business-hours.test.ts`. Change all of them together.
 
 ## 4a. Rules in cloud mode (`codetwo/`), in order
 
@@ -86,7 +110,10 @@ Move down.
 | 5 to 9 | Campaign banners | All Red Rose users | Outside the organization | One week each, in turn | `50` to `54-banner-*.html` |
 | 10 | Government buyers | All Red Rose users | Domains ending `.gov`, `.mil`, and state domains | Off | `60-government-buyers.html` |
 | 11 | Notice | All Red Rose users | Outside the organization | Off | `70-disclaimer.html` |
-| 12 | info@ autoresponder | info@ | Anyone | Outside business hours | `80-autoreply-info.html` |
+| 12 | info@ autoresponder | info@ | Anyone | Outside business hours (Mon to Fri, 8am to 6pm ET) | `80-autoreply-info.html` |
+
+The cloud folder also holds `15-info-new.html` and `25-info-replies.html`, the info@ card and
+reply as stacking parts, for a tenant that runs info@ in cloud mode instead (section 3a).
 
 Exceptions go in the lower section of the Senders step. Clone rule 5 to make rules 6 to 9 so
 the conditions carry over, then change only the Scheduler dates and the template.
@@ -149,12 +176,12 @@ signatures come back as they were.
 
 ## 8. Open items for Ron
 
-- Mode: Outlook add-in for signatures, cloud only for the autoresponder (section 3), and
-  whether to run cloud mode on Ron's mailbox alone as the live demo.
-- Confirm the Microsoft Partner ID 6963034 is current.
-- Confirm UEI, CAGE and NAICS against SAM.gov before the government block goes live.
-- The main line is 941-206-4709 everywhere; the older signature used 954-857-1100. Confirm
-  which line, if either, should appear for Ron.
-- A "Leave us a Google review" line is possible once the Google Business Profile link is
-  confirmed. No star ratings are shown until there are real reviews to point to.
-- Business hours for the info@ autoresponder.
+Settled 2026-12-10: Outlook add-in mode; the BAA with CodeTwo is signed; UEI, CAGE, NAICS and
+the Microsoft Partner ID are Ron's own registrations; 941-206-4709 is the business line;
+hours are Monday to Friday, 8am to 6pm Eastern.
+
+Still open:
+- No public Google Business Profile shows for the Florida company yet (only an unrelated
+  Red Rose Technologies Ltd in the UK). A "Leave us a Google review" line waits until the
+  profile is live and verified, with the same hours. No star ratings until there are real
+  reviews to point to.

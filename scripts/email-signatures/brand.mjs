@@ -30,6 +30,10 @@ export const company = {
   web: "redrosetechnologies.com",
   place: "Lakewood Ranch, Florida",
   reach: "Clients in Florida, California, New York and Texas",
+  // Same hours as the site, its schema and tests/business-hours.test.ts.
+  hours: "Monday to Friday, 8am to 6pm Eastern",
+  hoursShort: "Mon to Fri, 8am to 6pm ET",
+  info: "info@redrosetechnologies.com",
   microsoft: "Microsoft Partner (ID 6963034)",
   anthropic: "Verified in Anthropic's Cyber Verification Program (Defense Access)",
   booking: "https://ro.am/ronrose/meeting",

@@ -19,6 +19,8 @@ import {
   codetwoSender,
   disclaimerBlock,
   governmentBlock,
+  signatureInfoCard,
+  signatureInfoReply,
   ron,
   signatureCard,
   signatureHelpDesk,
@@ -40,13 +42,15 @@ const header = (rule) =>
 export const rules = [
   { file: "10-new-external-light.html", rule: "Signature: new emails to outside recipients (option A, light)", html: (s) => signatureLight(s) },
   { file: "11-new-external-card.html", rule: "Signature: new emails to outside recipients (option B, brand card)", html: (s) => signatureCard(s) },
+  { file: "15-info-new.html", rule: "Signature: info@ new emails to outside recipients (company card)", html: () => signatureInfoCard() },
   { file: "20-replies-and-forwards.html", rule: "Signature: replies and forwards", html: (s) => signatureReply(s) },
+  { file: "25-info-replies.html", rule: "Signature: info@ replies and forwards", html: () => signatureInfoReply() },
   { file: "30-internal.html", rule: "Signature: emails inside Red Rose", html: (s) => signatureInternal(s) },
   { file: "40-shield-help-desk.html", rule: "Signature: Shield help desk replies, with one-click survey", html: (s) => signatureHelpDesk(s) },
   ...banners.map((b, i) => ({ file: `5${i}-banner-${b.key}.html`, rule: `Campaign banner: ${b.key} (scheduled)`, html: () => bannerBlock(b) })),
   { file: "60-government-buyers.html", rule: "Block: government recipients (.gov, .mil, state domains)", html: () => governmentBlock() },
   { file: "70-disclaimer.html", rule: "Block: confidentiality notice (always last)", html: () => disclaimerBlock() },
-  { file: "80-autoreply-info.html", rule: "Autoresponder: info@ outside business hours", html: (s) => `${autoreplyBody()}${signatureReply(s)}` },
+  { file: "80-autoreply-info.html", rule: "Autoresponder: info@ outside business hours", html: () => `${autoreplyBody()}${signatureInfoReply()}` },
 ];
 
 // Outlook (client-side) mode has no stacking: each rule carries one whole signature, so the
@@ -56,7 +60,9 @@ export const outlookRules = [
     { file: `1${i}-new-light-${b.key}.html`, rule: `Outlook: new email, option A, ${b.key} banner (scheduled)`, html: (s) => signatureLight(s) + bannerBlock(b) + disclaimerBlock() },
     { file: `1${i}-new-card-${b.key}.html`, rule: `Outlook: new email, option B, ${b.key} banner (scheduled)`, html: (s) => signatureCard(s) + bannerBlock(b) + disclaimerBlock() },
   ]),
+  { file: "15-info-new-shield.html", rule: "Outlook: info@ default for new messages (From field is info@)", html: () => signatureInfoCard() + bannerBlock(banners[0]) + disclaimerBlock() },
   { file: "20-replies-and-forwards.html", rule: "Outlook: default for replies and forwards", html: (s) => signatureReply(s) + disclaimerBlock() },
+  { file: "25-info-replies.html", rule: "Outlook: info@ default for replies and forwards (From field is info@)", html: () => signatureInfoReply() + disclaimerBlock() },
   { file: "30-internal.html", rule: "Outlook: internal, picked from the add-in pane", html: (s) => signatureInternal(s) },
   { file: "40-shield-help-desk.html", rule: "Outlook: Shield help desk, default for replies for the Shield team", html: (s) => signatureHelpDesk(s) + disclaimerBlock() },
   { file: "60-government-buyers.html", rule: "Outlook: government buyers, picked from the add-in pane", html: (s) => signatureCard(s) + governmentBlock() + disclaimerBlock() },
@@ -92,6 +98,22 @@ export const previews = [
     to: "Dana Whitfield <dana@example.com>",
     subject: "Your free IT checkup",
     stack: [body(["Hi Dana,", "Thanks for the time today. I've attached the checkup summary and the two quotes we talked about.", "Thank you,"]), signatureLight(ron), bannerBlock(banners[0]), disclaimerBlock()],
+  },
+  {
+    id: "info",
+    title: "From info@: the company card",
+    who: "New email sent from info@, with the crest and the team in place of a person",
+    to: "Dana Whitfield <dana@example.com>",
+    subject: "Your free IT checkup",
+    stack: [body(["Hi Dana,", "Thanks for reaching out. Your checkup is booked for Thursday at 10, and the summary is attached.", "Thank you,"]), signatureInfoCard(true), bannerBlock(banners[0]), disclaimerBlock()],
+  },
+  {
+    id: "info-reply",
+    title: "Reply from info@",
+    who: "Every reply or forward sent from info@",
+    to: "Dana Whitfield <dana@example.com>",
+    subject: "RE: Your free IT checkup",
+    stack: [body(["Dana, Thursday at 10 works. A member from our team will bring the network map.", "Thank you,"]), signatureInfoReply(), disclaimerBlock()],
   },
   {
     id: "reply",
@@ -131,7 +153,7 @@ export const previews = [
     who: "Sent once per sender when someone writes to info@ outside business hours",
     to: "Dana Whitfield <dana@example.com>",
     subject: "We got your email: Red Rose Technologies",
-    stack: [autoreplyBody(), signatureReply(ron)],
+    stack: [autoreplyBody(), signatureInfoReply()],
   },
 ];
 

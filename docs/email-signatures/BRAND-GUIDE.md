@@ -20,13 +20,15 @@ EMAIL_FONTS_DIR=/path/to/red-hat-woff2 node scripts/email-signatures/assets.mjs
 |---|---|---|
 | `10-new-external-light` | Option A, the light alternative (kept for client demos) | Photo, name, title, credential, contact rows, booking button, Meet Rose, three teams, trust line |
 | `11-new-external-card` | New emails to outside addresses (option B, chosen 2026-12-10) | Photo, name, title, credential, contact rows, booking button, Meet Rose and the three teams on an oxblood card, plus a "Save my contact" QR |
+| `15-info-new` | New emails sent from info@ | The brand card with the crest and "Client team" in place of a person, info@, the hours, the free IT checkup button, Meet Rose, the three teams and a "Save our contact" QR |
 | `20-replies-and-forwards` | Every reply and forward | Two lines: who, how to reach us, book a call |
+| `25-info-replies` | Replies and forwards sent from info@ | Crest, "Client team", main line, info@, site, hours, book a free IT checkup |
 | `30-internal` | Mail between people at Red Rose | Name, title, email, Roam office, Team star badge when it is your month |
 | `40-shield-help-desk` | Shield team replies to clients | Reply signature plus a one-click "How did we do?" survey |
 | `50` to `54` banners | Scheduled, one at a time | Shield, Labs, Studio, Meet Rose, client quote |
 | `60-government-buyers` | Recipient is a government domain | A companion card under the brand card: UEI, CAGE and NAICS set large, Microsoft Partner, reseller line |
 | `70-disclaimer` | Every external email, always last | Red Rose confidentiality notice |
-| `80-autoreply-info` | info@ outside business hours | Plain reply that a team member will reach out, the main line, a booking link |
+| `80-autoreply-info` | info@ outside business hours | Plain reply that a team member will reach out, the hours, the main line, a booking link, signed with the info@ reply |
 
 In Outlook (client-side) mode the same pieces come combined into whole signatures, in
 `codetwo/outlook/`. Previews of each, filled in for Ron, are in `preview/`. Open
