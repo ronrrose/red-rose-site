@@ -96,6 +96,76 @@ const contactSchema = z.object({
 
 type ContactBody = z.infer<typeof contactSchema>;
 
+/**
+ * Known solicitors who fill in the form by hand or with outreach tools.
+ *
+ * They pass the honeypot and the gibberish checks because their names and
+ * messages read like a person's. Taken from the info@ inbox (Mar to Dec 2026):
+ * "Operators Capital" / "New York Savings" MSP-funding pitches from rotating
+ * .co domains, jmailservice.com ad sellers, lenders and agencies. Matching
+ * submissions are dropped silently (no CRM row, no email, no auto-reply).
+ * Add to these lists when a new campaign shows up.
+ */
+const BLOCKED_EMAIL_DOMAINS = [
+  "jmailservice.com",
+  "heylending.com",
+  "whatnotlab.com",
+  "scalelogangrowth.com",
+  "badoutdoors.com",
+  "dumbofirm.co",
+  "brookgrange.co",
+  "bayrow.co",
+  "caryagency.co",
+  "cobblebrow.co",
+  "auburnunion.co",
+  "marltonadvisory.co",
+  "odessapartners.co",
+  "korper.nl",
+  "networking4all.com",
+];
+
+/** Digits only, US numbers without the leading 1. */
+const BLOCKED_PHONES = ["6313256351", "5187393131", "8054002077", "9294510548"];
+
+/** Lowercase phrases from the campaigns' scripts. */
+const BLOCKED_PHRASES = [
+  "operators capital",
+  "new york savings",
+  "back managed it providers",
+  "backs managed it providers",
+  "backing managed it providers",
+  "backing of businesses like yours",
+  "targeted visitors",
+  "showing up first whenever someone searches",
+  "banner at the top of search results",
+  "guaranteed traffic",
+  "traffic estimates",
+  "approve a line of credit",
+];
+
+function digitsOnly(s: string): string {
+  const d = s.replace(/\D/g, "");
+  return d.length === 11 && d.startsWith("1") ? d.slice(1) : d;
+}
+
+/** True when the submission matches a known solicitation campaign. */
+function isKnownSolicitor(body: ContactBody): string | null {
+  const domain = body.email.trim().toLowerCase().split("@").pop() || "";
+  const blockedDomain = BLOCKED_EMAIL_DOMAINS.find((d) => domain === d || domain.endsWith("." + d));
+  if (blockedDomain) return `email domain ${blockedDomain}`;
+
+  const text = `${body.phone ?? ""} ${body.message ?? ""}`;
+  const phones = [digitsOnly(body.phone ?? ""), digitsOnly(text)];
+  const blockedPhone = BLOCKED_PHONES.find((p) => phones.some((d) => d.includes(p)));
+  if (blockedPhone) return `phone ${blockedPhone}`;
+
+  const lower = (body.message ?? "").toLowerCase().replace(/\s+/g, " ");
+  const blockedPhrase = BLOCKED_PHRASES.find((p) => lower.includes(p));
+  if (blockedPhrase) return `phrase "${blockedPhrase}"`;
+
+  return null;
+}
+
 const RECAPTCHA_SECRET = process.env.RECAPTCHA_SECRET_KEY || "";
 // NEXT_PUBLIC_ values are inlined at build time, on the server as well as in
 // the browser, so this is exactly the site key the visitor's page was built
@@ -191,6 +261,13 @@ export async function POST(req: NextRequest) {
     // Message gibberish check (e.g. "EyFcrFhZMDkoB0dkzRiHMfYN54AHylZZocNe...")
     if (body.message && isGibberish(body.message)) {
       console.warn(`Spam blocked (gibberish message) from ${ip}`);
+      return NextResponse.json({ success: true });
+    }
+
+    // Known solicitation campaigns: silently accept so they do not retry
+    const solicitor = isKnownSolicitor(body);
+    if (solicitor) {
+      console.warn(`Spam blocked (known solicitor: ${solicitor}) from ${ip}`);
       return NextResponse.json({ success: true });
     }
 
