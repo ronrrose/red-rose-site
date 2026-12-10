@@ -335,11 +335,61 @@ export function disclaimerBlock() {
 }
 
 // Autoresponder (cloud rule): the reply someone gets when they write to info@ after hours.
+// info@: the company mailbox. Same brand card as option B, with the crest and the team in place
+// of a person, so a reply from info@ looks as finished as one from Ron. CodeTwo applies it when
+// info@ is in the From field (Outlook mode needs "match the From field" switched on).
+const infoSender = { mode: "codetwo" };
+
+export function signatureInfoCard(preview = false) {
+  const s = preview ? { mode: "preview" } : infoSender;
+  const qr = slot(
+    s,
+    "QR Code image",
+    `<img src="qr-standin.png" width="64" height="64" alt="QR code slot: CodeTwo draws a vCard QR here" style="display:block;width:64px;height:64px;border:0;">`,
+    `insert the QR Code image placeholder (64 x 64, vCard: ${company.name}, ${company.phone}, ${company.info}, ${company.web})`,
+  );
+  const row = (l, html) =>
+    `<tr><td style="${T}${RESET}font-size:11px;line-height:20px;font-weight:700;letter-spacing:1px;color:${color.cardAccent};padding:0 10px 0 0;" valign="top">${l}</td><td style="${T}${RESET}font-size:13px;line-height:20px;color:${color.white};">${html}</td></tr>`;
+  const rows = table(
+    [
+      row("T", `${link(company.phoneHref, company.phone, `color:${color.white};`)} <span style="color:${color.cardMuted};">(call or text)</span>`),
+      row("E", link(`mailto:${company.info}`, company.info, `color:${color.white};`)),
+      row("W", link(tagged("/", "info-web-link"), company.web, `color:${color.white};`)),
+      row("H", `${company.hours}`),
+    ].join(""),
+  );
+  const head = `${table(
+    `<tr><td valign="top" style="padding:2px 12px 0 0;"><img src="${asset("crest-tile.png")}" width="32" height="32" alt="Red Rose crest" style="display:block;width:32px;height:32px;border:0;"></td><td valign="top"><div style="${D}${RESET}font-size:24px;line-height:28px;font-weight:700;color:${color.white};">${company.name}</div><div style="${T}${RESET}font-size:11px;line-height:16px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:${color.cardAccent};padding:4px 0 0 0;">Client team</div><div style="${T}${RESET}font-size:13px;line-height:18px;color:${color.cardMuted};padding:6px 0 0 0;">${company.tagline}</div></td></tr>`,
+  )}<div style="font-size:12px;line-height:12px;">&nbsp;</div>${rows}`;
+  const actions = columns([
+    { w: 272, valign: "middle", html: `<div style="padding:0 0 10px 0;">${bookingButtonTeam(true)}</div>` },
+    { w: 260, valign: "middle", fill: true, html: `<div style="padding:0 0 10px 0;">${meetRose(true)}</div>` },
+  ]);
+  const inner = `<tr><td bgcolor="${color.ink}" style="background:${color.ink};border-radius:14px 14px 0 0;padding:20px 20px 16px 20px;">${head}<div style="font-size:14px;line-height:14px;">&nbsp;</div>${actions}</td></tr><tr><td bgcolor="${color.cardSurface}" style="background:${color.cardSurface};border-radius:0 0 14px 14px;padding:14px 20px 16px 20px;">${doorsBlock(
+    true,
+  )}<div style="border-top:1px solid #4A2227;font-size:1px;line-height:1px;margin:14px 0 12px 0;">&nbsp;</div>${table(
+    `<tr><td valign="middle" style="padding:0 12px 0 0;">${qr}</td><td valign="middle" style="${T}${RESET}font-size:12px;line-height:17px;color:${color.cardMuted};"><span style="color:${color.white};font-weight:700;">Save our contact</span><br>Point your phone's camera here to add us to your contacts.</td></tr>`,
+  )}</td></tr><tr><td style="padding:12px 2px 0 2px;">${trustLine()}</td></tr>`;
+  return fluid(inner);
+}
+
+export function signatureInfoReply() {
+  const ink = color.ink;
+  return table(
+    `<tr><td valign="top" style="padding:2px 10px 0 0;"><img src="${asset("crest-tile.png")}" width="28" height="28" alt="Red Rose crest" style="display:block;width:28px;height:28px;border:0;"></td><td valign="top" style="${T}${RESET}font-size:13px;line-height:19px;color:${color.muted};"><span style="${D}font-weight:700;color:${ink};">${company.name}</span>${SEP}Client team<br>${nowrap(
+      `${link(company.phoneHref, company.phone, `color:${ink};`)}${SEP}`,
+    )} ${nowrap(`${link(`mailto:${company.info}`, company.info, `color:${ink};`)}${SEP}`)} ${nowrap(link(tagged("/", "info-reply-web"), company.web, `color:${ink};`))}<br>${nowrap(
+      `${company.hoursShort}${SEP}`,
+    )} ${nowrap(link(tagged("/contact", "info-reply-checkup"), "Book a free IT checkup&nbsp;&rarr;", `color:${color.red};font-weight:700;`))}</td></tr>`,
+    "max-width:600px;",
+  );
+}
+
 export function autoreplyBody() {
   const p = (html) => `<p style="${T}${RESET}font-size:14px;line-height:21px;color:${color.ink};margin:0 0 12px 0;">${html}</p>`;
   return `${p("Thank you for writing to Red Rose Technologies.")}${p(
     "A member from our team will reach out to you shortly.",
-  )}${p(
+  )}${p(`Our hours are ${company.hours}.`)}${p(
     `If something is down or you think you have been hacked, call ${link(company.phoneHref, company.phone, `color:${color.red};font-weight:700;`)} now.`,
   )}${p(`To pick a time yourself, ${link(company.booking, "book a 30-minute call", `color:${color.red};font-weight:700;`)}.`)}`;
 }
