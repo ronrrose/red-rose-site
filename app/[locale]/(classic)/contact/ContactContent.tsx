@@ -207,7 +207,7 @@ export default function ContactContent() {
                   <div className="text-center py-12">
                     <CheckCircle className="w-14 h-14 text-green-500 mx-auto mb-4" />
                     <h3 className="text-xl font-bold text-ink mb-2">Message sent</h3>
-                    <p className="text-faded text-sm mb-6">Check your inbox for a confirmation. Someone from our team will get back to you within one business day.</p>
+                    <p className="text-faded text-sm mb-6">Check your inbox for a confirmation. A member from our team will reach out to you within one business day.</p>
                     <button
                       onClick={() => setStatus("idle")}
                       className="px-6 py-2.5 rounded-xl border border-line text-secondary font-medium hover:bg-raised/50 transition-colors text-sm"
