@@ -10,8 +10,10 @@ to show clients what CodeTwo can do on our own mail first.
 - `codetwo/snippets/`: the values for the conditional placeholders.
 - `preview/`: the same set filled in for Ron. Open `preview/index.html`.
 - `BRAND-GUIDE.md`: colours, type, images, words and accessibility rules.
-- Images: `public/email/v1/`, served from `https://www.redrosetechnologies.com/email/v1/` once
-  this branch is merged and deployed. The signatures show broken images until then.
+- Images: `public/email/v1/`, served from `https://www.redrosetechnologies.com/email/v1/`.
+
+Ron chose option B, the brand card, for new external email (2026-12-10). Option A stays in
+the set as the light alternative and as a demo for clients.
 
 Rebuild after any change to `scripts/email-signatures/*.mjs`:
 
@@ -25,7 +27,7 @@ npx vitest run tests/email-signatures.test.ts
 
 ## 1. Before anything goes live
 
-1. Merge and deploy this branch so the images exist on the site.
+1. Check the images load from the site (they shipped with PR #74).
 2. For each person, in Microsoft 365:
    - Entra ID: Display name, Job title, Mobile (blank is fine: the row disappears). Ron's Job
      title: `Founder & Chief Technology Officer`.
@@ -77,7 +79,7 @@ Move down.
 
 | # | Rule | Senders | Recipients | Scheduler | Template |
 |---|---|---|---|---|---|
-| 1 | New email, external | All Red Rose users, except the Shield team | Outside the organization | Off | `10-new-external-light.html` (or `11-new-external-card.html`) |
+| 1 | New email, external | All Red Rose users, except the Shield team | Outside the organization | Off | `11-new-external-card.html` (option B, chosen; `10-new-external-light.html` is option A) |
 | 2 | Replies and forwards | All Red Rose users, except the Shield team | Outside the organization | Off | `20-replies-and-forwards.html` |
 | 3 | Internal | All Red Rose users | Inside the organization | Off | `30-internal.html` |
 | 4 | Shield help desk | The `Shield team` group | Outside the organization | Off | `40-shield-help-desk.html` |
@@ -93,11 +95,11 @@ the conditions carry over, then change only the Scheduler dates and the template
 
 | Rule | Senders | Scheduler | Logic | Template |
 |---|---|---|---|---|
-| New email, Shield banner | All Red Rose users, except the Shield team | Daily, every 5 days, starting day 1 | Default for new messages | `10-new-light-shield.html` (or `10-new-card-shield.html`) |
-| New email, Labs banner | Same | Same, starting day 2 | Default for new messages | `11-new-*-labs.html` |
-| New email, Studio banner | Same | Same, starting day 3 | Default for new messages | `12-new-*-studio.html` |
-| New email, Meet Rose banner | Same | Same, starting day 4 | Default for new messages | `13-new-*-rose.html` |
-| New email, client quote banner | Same | Same, starting day 5 | Default for new messages | `14-new-*-quote.html` |
+| New email, Shield banner | All Red Rose users, except the Shield team | Daily, every 5 days, starting day 1 | Default for new messages | `10-new-card-shield.html` (option B, chosen; the `-light-` files are option A) |
+| New email, Labs banner | Same | Same, starting day 2 | Default for new messages | `11-new-card-labs.html` |
+| New email, Studio banner | Same | Same, starting day 3 | Default for new messages | `12-new-card-studio.html` |
+| New email, Meet Rose banner | Same | Same, starting day 4 | Default for new messages | `13-new-card-rose.html` |
+| New email, client quote banner | Same | Same, starting day 5 | Default for new messages | `14-new-card-quote.html` |
 | Replies and forwards | All Red Rose users, except the Shield team | Off | Default for replies and forwards | `20-replies-and-forwards.html` |
 | Shield help desk | The `Shield team` group | Off | Default for new messages and for replies and forwards | `40-shield-help-desk.html` |
 | Internal | All Red Rose users | Off | Not default: picked from the add-in pane | `30-internal.html` |
@@ -147,7 +149,6 @@ signatures come back as they were.
 
 ## 8. Open items for Ron
 
-- Option A (light) or option B (brand card) for new external email.
 - Mode: Outlook add-in for signatures, cloud only for the autoresponder (section 3), and
   whether to run cloud mode on Ron's mailbox alone as the live demo.
 - Confirm the Microsoft Partner ID 6963034 is current.

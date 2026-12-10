@@ -307,16 +307,19 @@ export function bannerBlock(b) {
   );
 }
 
+// Government buyers: a companion card under option B, added only when a recipient is on a
+// .gov, .mil or state domain. The registration numbers are set large so a contracting officer
+// can copy them straight into a vendor file.
 export function governmentBlock() {
-  const row = (l, v) =>
-    `<span style="color:${color.red};font-weight:700;letter-spacing:1px;">${l}</span>&nbsp;${v}`;
+  const stat = (l, v, w) => ({
+    w,
+    html: `<div style="padding:0 16px 12px 0;"><div style="${T}${RESET}font-size:11px;line-height:16px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:${color.cardAccent};">${l}</div><div style="${D}${RESET}font-size:16px;line-height:22px;font-weight:700;color:${color.white};">${v}</div></div>`,
+  });
+  const ids = columns([stat("UEI", procurement.uei, 180), stat("CAGE", procurement.cage, 120), { ...stat("NAICS", procurement.naics, 250), fill: true }]);
   return fluid(
     `<tr><td style="padding:14px 0 0 0;">${table(
-      `<tr><td style="border-left:3px solid ${color.red};background:${color.surface};padding:10px 14px;${T}${RESET}font-size:12px;line-height:19px;color:${color.ink};" bgcolor="${color.surface}"><div style="${D}font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:${color.ink};padding:0 0 2px 0;">For government buyers</div>${row("UEI", procurement.uei)} &nbsp;&nbsp; ${row(
-        "CAGE",
-        procurement.cage,
-      )}<br>${row("NAICS", procurement.naics)}<br>${company.microsoft} &nbsp;|&nbsp; ${procurement.reseller}</td></tr>`,
-      "width:100%;",
+      `<tr><td bgcolor="${color.ink}" style="background:${color.ink};border-radius:14px 14px 0 0;padding:14px 20px 12px 20px;${D}${RESET}font-size:15px;line-height:20px;font-weight:700;color:${color.white};">For government buyers<br><span style="${T}font-size:12px;line-height:17px;font-weight:400;color:${color.cardMuted};">Our registration details, ready for your vendor file.</span></td></tr><tr><td bgcolor="${color.cardSurface}" style="background:${color.cardSurface};border-radius:0 0 14px 14px;padding:16px 20px 6px 20px;">${ids}<div style="border-top:1px solid #4A2227;font-size:1px;line-height:1px;margin:0 0 10px 0;">&nbsp;</div><div style="${T}${RESET}font-size:12px;line-height:18px;color:${color.cardMuted};padding:0 0 10px 0;"><span style="color:${color.white};font-weight:700;">${company.microsoft}</span> &nbsp;|&nbsp; ${procurement.reseller}</div></td></tr>`,
+      "width:100%;border-collapse:separate;",
       'width="100%"',
     )}</td></tr>`,
   );
