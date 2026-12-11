@@ -35,8 +35,8 @@
   .rose-dock__close { position: absolute; right: -6px; top: 34px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: #fff; color: var(--p-ink);
     box-shadow: 0 2px 8px rgb(26 3 6 / .25); font-size: 14px; line-height: 24px; cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { .rose-dock { transition: opacity .2s; transform: none; } }
-  @media (max-width: 639px) {
-    .nav__bar > .nav__logo .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* the small corner Rose on every screen under 1024px and every touch screen (an open iPhone Duo is 669px) */
+  @media (max-width: 1023px), (pointer: coarse) {
     .rose-dock { right: 16px; bottom: 16px; }
     .rose-dock__say { max-width: min(200px, calc(100vw - 164px)); }
     /* a smaller Rose on phones, so she covers less of the text she floats over */
@@ -45,6 +45,9 @@
       -webkit-mask: radial-gradient(circle 28px at 50% calc(100% - 28px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat;
               mask: radial-gradient(circle 28px at 50% calc(100% - 28px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat; }
     .rose-dock__close { top: auto; bottom: 36px; right: -8px; } /* measured from her disc, so it stays put when her card opens */
+  }
+  @media (max-width: 639px) {
+    .nav__bar > .nav__logo .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   }
 
   /* Photos are AVIF in a <picture> with the JPEG as fallback. The picture takes the frame's absolute fill
@@ -365,7 +368,7 @@
       clearTimeout(timer); if (!withActions) timer = setTimeout(() => { say.hidden = true; me.setAttribute('aria-expanded', 'false'); }, ms); };
     // She speaks on her own only on screens 640 wide and up, and only once the hero is behind you: on phones her card
     // covered the hero buttons and form fields (QA, 2026-12-09), so there she speaks when tapped. Her greeting is her first line.
-    const auto = () => !still() && !matchMedia('(max-width: 639px)').matches;
+    const auto = () => !still() && matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches;
     let greeted = false;
     setTimeout(() => dock.classList.add('is-on'), 1200);
     const said = new Set();

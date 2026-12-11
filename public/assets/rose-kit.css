@@ -201,7 +201,7 @@ main > :is(.hero, .section--hero) {
 }
 :is(.hero, .section--hero) > .wrap { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; row-gap: var(--s-7); }
 :is(.hero, .section--hero) > .wrap > .hero-text { min-height: 0; }
-@media (max-width: 639px) {
+@media (max-width: 1023px) {
   main > :is(.hero, .section--hero) { height: auto; min-height: 100vh; min-height: 100svh; }
   main > :is(.hero, .section--hero):has(> :is(.wrap, .container)) { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; grid-auto-rows: auto; }
   main > :is(.hero, .section--hero) > :is(.wrap, .container) { height: auto; }

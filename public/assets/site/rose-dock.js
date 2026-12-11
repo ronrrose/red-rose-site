@@ -35,7 +35,7 @@
     '.rose-dock__close{position:absolute;right:-6px;top:34px;width:24px;height:24px;border-radius:50%;border:0;background:#fff;color:#1a0306;',
     'box-shadow:0 2px 8px rgb(26 3 6/.25);font-size:14px;line-height:24px;cursor:pointer;padding:0}',
     '@media (prefers-reduced-motion:reduce){.rose-dock{transition:opacity .2s;transform:none}}',
-    '@media (max-width:639px){.rose-dock{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.rose-dock__say{max-width:min(200px,calc(100vw - 164px))}',
+    '@media (max-width:1023px),(pointer:coarse){.rose-dock{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.rose-dock__say{max-width:min(200px,calc(100vw - 164px))}',
     '.rose-dock__me{width:56px;height:82px}.rose-dock__me::before{width:56px;height:56px}',
     '.rose-dock__me img{left:-3px;width:62px;height:82px;',
     '-webkit-mask:radial-gradient(circle 28px at 50% calc(100% - 28px),#000 98%,transparent 100%),linear-gradient(#000,#000) top/100% 52% no-repeat;',
@@ -81,8 +81,9 @@
     }
     setTimeout(function () {
       dock.classList.add('is-on');
-      // On phones her greeting covered the hero's buttons (QA, 2026-12-09): there she speaks when tapped.
-      if (!still() && !matchMedia('(max-width: 639px)').matches) show("I'm Rose, Red Rose Technologies' AI-generated host. Tap me any time.", false, 6000);
+      // On phones her greeting covered the hero's buttons (QA, 2026-12-09), and on an open iPhone Duo (669px)
+      // it covered headings (2026-12-10): she speaks on her own only on a desktop-size screen with a mouse.
+      if (!still() && matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) show("I'm Rose, Red Rose Technologies' AI-generated host. Tap me any time.", false, 6000);
     }, 1200);
     me.addEventListener('click', function () {
       if (say.hidden || da.hidden) show('Want a free IT checkup, or my 28-second tour of the house first?', true);

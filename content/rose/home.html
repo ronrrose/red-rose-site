@@ -81,6 +81,17 @@
     .rose__beam, .rose__base { left: calc(50% + var(--shift)); }
     .rose__bubble { left: 0; top: 64px; width: 230px; }
   }
+  /* the small corner Rose on every screen under 1024px and every touch screen (an open iPhone Duo is 669px) */
+  @media (max-width: 1023px), (pointer: coarse) {
+    .rose-dock { right: 16px; bottom: 16px; }
+    .rose-dock__say { max-width: min(200px, calc(100vw - 164px)); }
+    /* a smaller Rose on phones, so she covers less of the text she floats over */
+    .rose-dock__me { width: 56px; height: 82px; } .rose-dock__me::before { width: 56px; height: 56px; }
+    .rose-dock__me img { left: -3px; width: 62px; height: 82px;
+      -webkit-mask: radial-gradient(circle 28px at 50% calc(100% - 28px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat;
+              mask: radial-gradient(circle 28px at 50% calc(100% - 28px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat; }
+    .rose-dock__close { top: auto; bottom: 36px; right: -8px; } /* measured from her disc, so it stays put when her card opens */
+  }
   @media (max-width: 639px) {
     .nav__bar > .nav__logo .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .rose { --shift: 64px; }
@@ -91,14 +102,6 @@
     .rose__tag { font-size: 12px; white-space: nowrap; }
     .rose__line { font-size: 15px; }
     .rose__actions .btn { height: 36px; padding-inline: 12px; font-size: 14px; }
-    .rose-dock { right: 16px; bottom: 16px; }
-    .rose-dock__say { max-width: min(200px, calc(100vw - 164px)); }
-    /* a smaller Rose on phones, so she covers less of the text she floats over */
-    .rose-dock__me { width: 56px; height: 82px; } .rose-dock__me::before { width: 56px; height: 56px; }
-    .rose-dock__me img { left: -3px; width: 62px; height: 82px;
-      -webkit-mask: radial-gradient(circle 28px at 50% calc(100% - 28px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat;
-              mask: radial-gradient(circle 28px at 50% calc(100% - 28px), #000 98%, transparent 100%), linear-gradient(#000, #000) top / 100% 52% no-repeat; }
-    .rose-dock__close { top: auto; bottom: 36px; right: -8px; } /* measured from her disc, so it stays put when her card opens */
   }
 
   @media (max-width: 359px) { .rose__figure { height: 420px; } .rose__bubble { width: 160px; } .rose__tag { white-space: normal; } }   /* the smallest phones: a shorter Rose and a narrower card keep them apart */
@@ -414,7 +417,7 @@
     }, { threshold: 0.15 }).observe(rose);
     const said = new Set();
     const sayObs = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting || hidden || still() || matchMedia('(max-width: 639px)').matches || said.has(e.target.id) || !dock.classList.contains('is-on')) return;
+      if (!e.isIntersecting || hidden || still() || !matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches || said.has(e.target.id) || !dock.classList.contains('is-on')) return;
       said.add(e.target.id); show(e.target.dataset.roseSay, false);
     }), { threshold: 0.5 });
     document.querySelectorAll('[data-rose-say]').forEach(s => sayObs.observe(s));

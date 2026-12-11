@@ -339,6 +339,45 @@ describe("Rose's corner bubble is smaller on phones (Ron, 2026-12-09)", () => {
   });
 });
 
+describe("Rose on an open iPhone Duo, tablets and touch screens (Ron, 2026-12-10)", () => {
+  // An open Duo is 669px wide, past the old 640px phone line: she was full size there and her
+  // lines popped up over the headings as Ron scrolled ("words overlapping each other").
+  const squash = (s: string) => s.replace(/\s+/g, "");
+  const files = { ...PAGES, classic: "public/assets/site/rose-dock.js" };
+  const DESK = "matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches";
+  it("draws the small corner Rose under 1024px and on every touch screen, on every page", () => {
+    for (const [name, f] of Object.entries(files)) {
+      const css = squash(read(f));
+      expect({ name, small: css.includes("@media(max-width:1023px),(pointer:coarse){.rose-dock{right:16px;") }).toEqual({ name, small: true });
+    }
+  });
+  it("speaks on her own only on a desktop-size screen with a mouse", () => {
+    for (const [name, f] of Object.entries(files)) {
+      const src = read(f);
+      // the credits page has no lines for her to say
+      expect({ name, desk: src.includes(DESK), phoneOnly: src.includes("matchMedia('(max-width: 639px)').matches") })
+        .toEqual({ name, desk: name !== "credits", phoneOnly: false });
+    }
+  });
+});
+
+describe("The first section on a short tablet-width screen (Ron, 2026-12-10)", () => {
+  // held to one screen between 640 and 1023px, its picture ran under the next heading on an open Duo
+  const kit = read("public/assets/rose-kit.css").replace(/\s+/g, "");
+  it("grows to hold its words and picture under 1024px", () =>
+    expect(kit).toContain("@media(max-width:1023px){main>:is(.hero,.section--hero){height:auto;min-height:100vh;min-height:100svh;}"));
+});
+
+describe("The classic pages' header on a phone (Ron, 2026-12-10)", () => {
+  // at 85% white the header let the heading scrolling under it show through its own words
+  const css = read("app/globals.css");
+  it("is close to solid in light and dark", () => {
+    const alphas = (css.match(/--nav-bg:\s*rgba\([^)]*\)/g) ?? []).map((m) => Number(m.replace(/.*,\s*([\d.]+)\s*\)$/, "$1")));
+    expect(alphas.length).toBe(2);
+    for (const a of alphas) expect(a).toBeGreaterThanOrEqual(0.95);
+  });
+});
+
 describe("Red Rose Labs (/ai-clinics), Ron's notes of 2026-12-09", () => {
   it("demos Claude first, beside ChatGPT, Gemini and Copilot", () => {
     const demos = labs.slice(labs.indexOf('id="demos"'), labs.indexOf("</section>", labs.indexOf('id="demos"')));
