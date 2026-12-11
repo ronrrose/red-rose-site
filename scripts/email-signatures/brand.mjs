@@ -67,13 +67,13 @@ export const banners = [
   {
     key: "studio",
     file: "banner-studio.jpg",
-    alt: "Red Rose Studio. Websites, search listings and marketing for practices. One front door with your IT and security team. Talk to Red Rose Studio.",
+    alt: "Red Rose Studio. Websites, search listings and marketing for practices. Connected with your IT and security services. Talk to Red Rose Studio.",
     path: "/studio",
   },
   {
     key: "rose",
     file: "banner-rose.jpg",
-    alt: "Meet Rose. Our AI-generated host shows you around in 28 seconds. Three teams behind one front door, with captions. Play the tour.",
+    alt: "Meet Rose, our AI-generated host. A 28-second video on how we secure your practice and keep you on top of HIPAA, with captions. Play the video.",
     path: "/?rose=play",
   },
   {
