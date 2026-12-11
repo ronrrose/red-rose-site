@@ -8,7 +8,7 @@ export async function generateMetadata({ params }: { params: { locale: Locale } 
   return {
     title: { absolute: "Red Rose Labs: Private AI and Automation for Practices" },
     description:
-      "A private AI that runs inside your practice, or cloud AI and Copilot set up for HIPAA. Live demos of Claude, ChatGPT, Gemini and Copilot, automations and hands-on clinics, from Lakewood Ranch.",
+      "Private AI inside your practice, or cloud AI and Copilot set up for HIPAA. Live demos of Claude, ChatGPT, Gemini and Copilot, from Lakewood Ranch.",
     openGraph: pageOpenGraph({
       title: "Red Rose Labs: private AI and automation for practices",
       description: "Private AI in your building, or cloud AI set up for HIPAA, with automations your team actually uses.",

@@ -6,9 +6,9 @@ import html from "@/content/rose/studio.html";
 
 export async function generateMetadata({ params }: { params: { locale: Locale } }): Promise<Metadata> {
   return {
-    title: { absolute: "Red Rose Studio: Websites, Search Listings and Marketing for Practices" },
+    title: { absolute: "Red Rose Studio: Websites and Marketing for Practices" },
     description:
-      "Websites designed and built in house, search listings kept accurate, and marketing for practices around Lakewood Ranch. Every site is checked for accessibility, speed and security before launch.",
+      "Websites built in house, accurate search listings and marketing for practices near Lakewood Ranch, checked for accessibility, speed and security.",
     openGraph: pageOpenGraph({
       title: "Red Rose Studio: websites and marketing for practices",
       description: "Websites, search listings and marketing, built in house by the team that keeps practices secure.",
