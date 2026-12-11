@@ -46,7 +46,7 @@ export const servicesHeading = "Three connected services to support you";
 
 export const doors = [
   { key: "studio", name: "Red Rose Studio", short: "Studio", line: "Your website, search listings and marketing.", path: "/studio" },
-  { key: "shield", name: "Red Rose Shield", short: "Shield", line: "Help desk, network, backups, security and HIPAA.", offer: "From $149 per user, per month", path: "/managed-it" },
+  { key: "shield", name: "Red Rose Shield", short: "Shield", line: "Help desk, network, backups, security and HIPAA.", path: "/managed-it" },
   { key: "labs", name: "Red Rose Labs", short: "Labs", line: "AI for the phones, the front desk and the paperwork.", path: "/ai-clinics" },
 ];
 
@@ -55,7 +55,7 @@ export const banners = [
   {
     key: "shield",
     file: "banner-shield.jpg",
-    alt: "Red Rose Shield. Managed IT and security for medical and dental practices. From $149 per user, per month. See Shield plans.",
+    alt: "Red Rose Shield. Managed IT and security for medical and dental practices. Priced after a free IT checkup. See Shield plans.",
     path: "/managed-it",
   },
   {

@@ -57,7 +57,7 @@ export const rules = [
 // Outlook (client-side) mode has no stacking: each rule carries one whole signature, so the
 // banner and the notice are built in. Banner weeks are cloned rules with staggered Scheduler dates.
 export const outlookRules = [
-  // Ron's default for new email (2026-12-11): the card holds Shield's offer, so no banner under it.
+  // Ron's default for new email (2026-12-11): the card already lists Shield, so no banner under it.
   { file: "09-new-card.html", rule: "Outlook: new email, option B (brand card, no banner), default", html: (s) => signatureCard(s) + disclaimerBlock() },
   ...banners.flatMap((b, i) => [
     { file: `1${i}-new-light-${b.key}.html`, rule: `Outlook: new email, option A, ${b.key} banner (scheduled)`, html: (s) => signatureLight(s) + bannerBlock(b) + disclaimerBlock() },
