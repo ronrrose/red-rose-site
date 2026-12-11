@@ -18,7 +18,7 @@ EMAIL_FONTS_DIR=/path/to/red-hat-woff2 node scripts/email-signatures/assets.mjs
 
 | File | When it is used | What it shows |
 |---|---|---|
-| `10-new-external-light` | Option A, the light alternative (kept for client demos) | Photo, name, title, credential, contact rows, booking button, Meet Rose, three teams, trust line |
+| `10-new-external-light` | Option A, the light alternative (kept for client demos) | Photo, name, title, credential, contact rows, booking button, Meet Rose, the three connected services, trust line |
 | `11-new-external-card` | New emails to outside addresses (option B, chosen 2026-12-10; v2 layout 2026-12-11) | An oxblood card in two columns: a 176px photo with the "Save my contact" QR under it on the left; name, title, credential, phone, email, web, booking button and Meet Rose on the right; then "Three connected services to support you" as a list, with Shield's "From $149 per user, per month", so no banner is needed |
 | `15-info-new` | New emails sent from info@ | The brand card with the crest and "Client team" in place of a person, info@, the hours, the free IT checkup button, Meet Rose, the three connected services (Shield's price included) and a "Save our contact" QR |
 | `20-replies-and-forwards` | Every reply and forward | Two lines: who, how to reach us, book a call |
@@ -136,7 +136,7 @@ Copy comes from the live site, word for word. Do not write new claims in a signa
 - The client quote is Dr. Gangi's words exactly, with "One client's reported result".
 - No em dashes or en dashes. Commas, colons and full stops do the work.
 - Buttons are a verb and a thing: "Book a 30-min strategy call", "See Shield plans",
-  "Play the tour".
+  "Play the video".
 
 ## 8. Links and tracking
 

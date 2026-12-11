@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildAll, DOCS } from "../scripts/email-signatures/build.mjs";
 import { CARD_PHOTO } from "../scripts/email-signatures/parts.mjs";
+import { banners } from "../scripts/email-signatures/brand.mjs";
 
 const files: Record<string, string> = buildAll();
 const entries = Object.entries(files);
@@ -163,5 +164,17 @@ describe("brand card v2", () => {
     const png = readFileSync(join(PUBLIC, "email/v1/people/Ron.Rose.png"));
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([CARD_PHOTO * 2, CARD_PHOTO * 2]);
     expect(files["codetwo/outlook/09-new-card.html"]).toContain(`width="${CARD_PHOTO}" height="${CARD_PHOTO}"`);
+  });
+
+  it("keeps the old front-door wording out of every built file and banner", () => {
+    for (const [rel, html] of entries) expect(text(html), rel).not.toMatch(/front door|Three teams/i);
+    for (const b of banners) expect(b.alt, b.key).not.toMatch(/front door|Three teams/i);
+  });
+
+  it("says what the Rose banner's video covers and labels her as AI-generated", () => {
+    const rose = banners.find((b) => b.key === "rose");
+    expect(rose?.alt).toContain("our AI-generated host");
+    expect(rose?.alt).toContain("A 28-second video on how we secure your practice and keep you on top of HIPAA");
+    expect(rose?.alt).toContain("Play the video");
   });
 });

@@ -17,6 +17,7 @@ const OUT = join(ROOT, "public/email/v1");
 const PUB = join(ROOT, "public");
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const FONTS = process.env.EMAIL_FONTS_DIR || "";
+if (!FONTS || !existsSync(FONTS)) console.warn("EMAIL_FONTS_DIR is not set: banner text will render in Arial, not Red Hat.");
 const WORK = join(tmpdir(), `rr-email-assets-${process.pid}`);
 mkdirSync(WORK, { recursive: true });
 mkdirSync(join(OUT, "people"), { recursive: true });
@@ -146,7 +147,7 @@ const banner = (name, photo, pos, kicker, head, sub, cta) =>
 
 banner("banner-shield.jpg", "assets/img/photo-shield-hero-a-960.jpg", "55% 50%", "Red Rose Shield", "Managed IT and security for medical and dental practices", "From $149 per user, per month", "See Shield plans");
 banner("banner-labs.jpg", "assets/img/photo-labs-band-960.jpg", "70% 50%", "Red Rose Labs", "Four assistants, side by side, live", "Claude, ChatGPT, Gemini and Copilot on your own work", "Book a live AI demo");
-banner("banner-studio.jpg", "assets/img/photo-estate-band-960.jpg", "60% 60%", "Red Rose Studio", "Websites, search listings and marketing for practices", "One front door with your IT and security team", "Talk to Red Rose Studio");
+banner("banner-studio.jpg", "assets/img/photo-estate-band-960.jpg", "60% 60%", "Red Rose Studio", "Websites, search listings and marketing for practices", "Connected with your IT and security services", "Talk to Red Rose Studio");
 
 // Meet Rose: her still on the left, a play button, and the AI-generated label in the copy.
 shoot(
@@ -156,7 +157,7 @@ shoot(
   page(
     600,
     150,
-    `<div class="b"><div class="rule"></div><div class="ph" style="background:radial-gradient(120% 90% at 40% 30%,#3a1418 0%,${color.ink} 70%);"><img src="${img("img/rose-still.png")}" style="object-fit:cover;object-position:50% 8%;"><div style="position:absolute;left:96px;top:51px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;z-index:2;"><div style="width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:14px solid ${color.ink};margin-left:4px;"></div></div></div><div class="tx"><div class="k t">Meet Rose</div><div class="h d">Our AI-generated host shows you around in 28 seconds</div><div class="s t">Three teams behind one front door, with captions</div><div class="c t">Play the tour&nbsp;&rarr;</div></div><img class="crest" src="${img("img/shield-crest-h112.png")}"></div>`,
+    `<div class="b"><div class="rule"></div><div class="ph" style="background:radial-gradient(120% 90% at 40% 30%,#3a1418 0%,${color.ink} 70%);"><img src="${img("img/rose-still.png")}" style="object-fit:cover;object-position:50% 8%;"><div style="position:absolute;left:96px;top:51px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;z-index:2;"><div style="width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:14px solid ${color.ink};margin-left:4px;"></div></div></div><div class="tx"><div class="k t">Meet Rose, our AI-generated host</div><div class="h d">A 28-second video on how we secure your practice</div><div class="s t">And keep you on top of HIPAA, with captions</div><div class="c t">Play the video&nbsp;&rarr;</div></div><img class="crest" src="${img("img/shield-crest-h112.png")}"></div>`,
     bannerCss,
   ),
   { jpg: true },
