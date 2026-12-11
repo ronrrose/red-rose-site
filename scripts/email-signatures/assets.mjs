@@ -39,6 +39,8 @@ html,body{margin:0;padding:0;background:transparent;width:${w}px;height:${h}px;o
 ${css}</style></head><body>${body}</body></html>`;
 
 function shoot(name, w, h, html, { jpg = false, quality = 84, dir = OUT } = {}) {
+  // ONLY=people/Ron.Rose.png renders just that file and leaves the others as they are.
+  if (process.env.ONLY && !process.env.ONLY.split(",").includes(name)) return;
   const src = join(WORK, `${name.replace(/\//g, "_")}.html`);
   writeFileSync(src, html);
   const png = join(WORK, `${name.replace(/\//g, "_")}.png`);
@@ -69,15 +71,16 @@ function shoot(name, w, h, html, { jpg = false, quality = 84, dir = OUT } = {}) 
 
 const img = (p) => `file://${join(PUB, p)}`;
 
-// Headshot: 96 x 96 in the signature, rounded corners baked in so Outlook shows them too.
+// Headshot: 176 x 176 on the v2 brand card (Ron, 2026-12-11), rounded corners baked in so Outlook
+// shows them too. Smaller places (option A, 96) scale the same file down.
 // Source: Ron's headshot in the brand red blazer and black shirt on the Red Rose swirl backdrop
 // (scripts/email-signatures/source, 1024 x 1024; the 2048 master lives in the Brand Kit).
 const SRC = join(ROOT, "scripts/email-signatures/source");
 shoot(
   "people/Ron.Rose.png",
-  96,
-  96,
-  page(96, 96, `<div style="width:96px;height:96px;border-radius:12px;overflow:hidden;background:${color.ink};"><img src="file://${join(SRC, "ron-rose-red-1024.jpg")}" style="width:151px;height:auto;margin:-24px 0 0 -50px;display:block;"></div>`),
+  176,
+  176,
+  page(176, 176, `<div style="width:176px;height:176px;border-radius:16px;overflow:hidden;background:${color.ink};"><img src="file://${join(SRC, "ron-rose-red-1024.jpg")}" style="width:277px;height:auto;margin:-44px 0 0 -92px;display:block;"></div>`),
 );
 
 // Crest tile: the Red Rose crest on an oxblood square (the silver line art vanishes on white).

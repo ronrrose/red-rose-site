@@ -78,7 +78,7 @@ Replies to people who write in go out from info@, with the company card instead 
 
 | Rule (Outlook mode) | Senders | Logic | Template |
 |---|---|---|---|
-| info@ new email | Email addresses: `info@redrosetechnologies.com` (not Selected senders) | Default for new messages | `codetwo/outlook/15-info-new-shield.html` |
+| info@ new email | Email addresses: `info@redrosetechnologies.com` (not Selected senders) | Default for new messages | `codetwo/outlook/15-info-new.html` (no banner: the card carries Shield's price) |
 | info@ replies and forwards | Same | Default for replies and forwards | `codetwo/outlook/25-info-replies.html` |
 
 - Turn on "Change CodeTwo Outlook (client-side) signatures to match the email address in the
@@ -120,8 +120,14 @@ the conditions carry over, then change only the Scheduler dates and the template
 
 ## 4b. Rules in Outlook mode (`codetwo/outlook/`)
 
+Since 2026-12-11 the default for new email is the v2 brand card with no banner under it
+(`09-new-card.html`): Ron found the card plus a banner crowded, and the card now carries
+Shield's price itself. The banner rotation below stays available for a campaign; when one runs,
+switch its rules on in place of `09-new-card.html`, never alongside it.
+
 | Rule | Senders | Scheduler | Logic | Template |
 |---|---|---|---|---|
+| New email (default) | All Red Rose users, except the Shield team | Off | Default for new messages | `09-new-card.html` (v2 brand card, no banner) |
 | New email, Shield banner | All Red Rose users, except the Shield team | Daily, every 5 days, starting day 1 | Default for new messages | `10-new-card-shield.html` (option B, chosen; the `-light-` files are option A) |
 | New email, Labs banner | Same | Same, starting day 2 | Default for new messages | `11-new-card-labs.html` |
 | New email, Studio banner | Same | Same, starting day 3 | Default for new messages | `12-new-card-studio.html` |
@@ -150,7 +156,7 @@ Create these in the editor (Placeholder menu, Conditional), then they resolve pe
 
 Two more are inserted from the editor, not typed:
 - `{QR Code image}` in the brand card: a vCard with Display name, Title, Company, Phone,
-  E-mail and Web page, 64 x 64. HTML signatures only.
+  E-mail and Web page, 100 x 100, under the photo. HTML signatures only.
 - `{One-click survey}` in the help desk rule: 5-point, labels Poor, Fair, Good, Great,
   Excellent. In cloud mode a keyword can strip it from bulk messages.
 

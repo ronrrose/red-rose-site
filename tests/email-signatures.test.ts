@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildAll, DOCS } from "../scripts/email-signatures/build.mjs";
+import { CARD_PHOTO } from "../scripts/email-signatures/parts.mjs";
 
 const files: Record<string, string> = buildAll();
 const entries = Object.entries(files);
@@ -113,5 +114,54 @@ describe("email signatures", () => {
 
   it("keeps each CodeTwo rule small", () => {
     for (const [rel, html] of codetwo) expect(Buffer.byteLength(html), rel).toBeLessThan(16_000);
+  });
+});
+
+// Ron's notes on the live option B card, 2026-12-11.
+describe("brand card v2", () => {
+  const cards = [
+    "codetwo/outlook/09-new-card.html",
+    "codetwo/outlook/15-info-new.html",
+    "codetwo/outlook/60-government-buyers.html",
+    "codetwo/11-new-external-card.html",
+    "codetwo/15-info-new.html",
+  ];
+
+  it("calls the doors three connected services, not a front door", () => {
+    for (const rel of cards) {
+      const t = text(files[rel]);
+      expect(t, rel).toContain("Three connected services to support you");
+      expect(t, rel).not.toMatch(/front door|Three teams/i);
+    }
+  });
+
+  it("says what Rose's 28-second video covers", () => {
+    for (const rel of cards) expect(text(files[rel]), rel).toContain("A 28-second video on how we secure your practice and keep you on top of HIPAA");
+  });
+
+  it("folds Shield's price into the card, so the default new-email signatures carry no banner", () => {
+    for (const rel of ["codetwo/outlook/09-new-card.html", "codetwo/outlook/15-info-new.html"]) {
+      expect(text(files[rel]), rel).toContain("From $149 per user, per month");
+      for (const tag of imgs(files[rel])) expect(tag, rel).not.toMatch(/banner-/);
+    }
+  });
+
+  it("sets a brand colour on every link, so no mail app shows link blue", () => {
+    for (const [rel, html] of entries) {
+      for (const a of html.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? []) {
+        if (/^<a\b[^>]*>\s*<img\b[^>]*>\s*<\/a>$/.test(a)) continue;
+        expect(a, rel).toMatch(/^<a\b[^>]*style="[^"]*(^|;|")\s*color:#[0-9A-Fa-f]{6}/);
+      }
+    }
+  });
+
+  it("drops the one-letter T, E and W labels", () => {
+    for (const rel of cards) expect(files[rel], rel).not.toMatch(/>\s*[TEWMH]\s*<\/td>/);
+  });
+
+  it("hosts the headshot at twice the size the card shows it", () => {
+    const png = readFileSync(join(PUBLIC, "email/v1/people/Ron.Rose.png"));
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([CARD_PHOTO * 2, CARD_PHOTO * 2]);
+    expect(files["codetwo/outlook/09-new-card.html"]).toContain(`width="${CARD_PHOTO}" height="${CARD_PHOTO}"`);
   });
 });
