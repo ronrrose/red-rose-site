@@ -120,14 +120,14 @@ the conditions carry over, then change only the Scheduler dates and the template
 
 ## 4b. Rules in Outlook mode (`codetwo/outlook/`)
 
-Since 2026-12-11 the default for new email is the brand card (v3, wide) with no banner under it
+Since 2026-12-11 the default for new email is the brand card (wide on a laptop, stacked on a phone) with no banner under it
 (`09-new-card.html`): Ron found the card plus a banner crowded, and the card now carries
 Shield's price itself. The banner rotation below stays available for a campaign; when one runs,
 switch its rules on in place of `09-new-card.html`, never alongside it.
 
 | Rule | Senders | Scheduler | Logic | Template |
 |---|---|---|---|---|
-| New email (default) | All Red Rose users, except the Shield team | Off | Default for new messages | `09-new-card.html` (brand card v3, wide, no banner) |
+| New email (default) | All Red Rose users, except the Shield team | Off | Default for new messages | `09-new-card.html` (brand card, wide on a laptop and stacked on a phone, no banner) |
 | New email, Shield banner | All Red Rose users, except the Shield team | Daily, every 5 days, starting day 1 | Default for new messages | `10-new-card-shield.html` (option B, chosen; the `-light-` files are option A) |
 | New email, Labs banner | Same | Same, starting day 2 | Default for new messages | `11-new-card-labs.html` |
 | New email, Studio banner | Same | Same, starting day 3 | Default for new messages | `12-new-card-studio.html` |

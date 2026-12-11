@@ -67,19 +67,37 @@ export function fluid(inner, style = "", w = 600) {
   )}<!--[if mso]></td></tr></table><![endif]-->`;
 }
 
-// Columns side by side, as real table cells. They used to be inline-block divs that stacked on
-// phones, but Outlook strips display and width from divs when CodeTwo inserts a signature, so
-// every column fell under the one before and the card ran down the page in one narrow strip
-// (Ron, 2026-12-11: "too vertical ... too much white space on the right"). Table cells keep
-// their place in every mail app. Each column's `w` includes its own right padding.
-export function columns(cols) {
-  const tds = cols
-    .map((c) => {
-      const v = c.valign || "top";
-      return `<td width="${c.w}" valign="${v}" style="width:${c.w}px;vertical-align:${v};">${c.html}</td>`;
-    })
-    .join("");
-  return table(`<tr>${tds}</tr>`);
+// Columns that sit side by side on a laptop and stack on a phone (Ron, 2026-12-11: "It needs to
+// be dynamic"). There is no media query to lean on: Outlook drops <style> blocks, and when
+// CodeTwo inserts a signature it also strips width from divs and vertical-align from tables,
+// which is why the v2 inline-block divs arrived as one tall strip. What it keeps, checked in
+// Outlook on the web and in Microsoft's own editor library (roosterjs), is display, width and
+// max-width on a table. So each column is a table set to display:inline-table, width:100% and
+// max-width of the column's size: side by side while the columns fit, each one the full width
+// of the card once they don't. An inline table sits on the baseline of its first row, so every
+// column opens with the same 1px row and the columns line up along their tops without
+// vertical-align. `w` includes the column's right padding; `gap` is the space under each column,
+// which separates them once they stack. Outlook for Windows ignores inline-table and gets real
+// cells through the conditional table. Each line of columns also starts about one line of the
+// mail app's own text below its top (the columns sit on that text's baseline), so the padding
+// around a flow() is FLOW_LIFT smaller than it looks.
+export const FLOW_LIFT = 12;
+const FLOW_SPACER = `<tr><td style="font-size:1px;line-height:1px;">&nbsp;</td></tr>`;
+export function flow(cols, gap = 0) {
+  const mso = (html) => `<!--[if mso]>${html}<![endif]-->`;
+  return (
+    mso(`<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>`) +
+    cols
+      .map(
+        (c) =>
+          `${mso(`<td width="${c.w}" valign="top">`)}${table(
+            `${FLOW_SPACER}<tr><td style="padding:0 0 ${gap}px 0;">${c.html}</td></tr>`,
+            `display:inline-table;width:100%;max-width:${c.w}px;`,
+          )}${mso("</td>")}`,
+      )
+      .join("") +
+    mso("</tr></table>")
+  );
 }
 
 // The colour goes on the <a> itself: Outlook rewrites links when it inserts a signature and
@@ -197,7 +215,9 @@ function doorsBlock(onDark = false) {
 }
 
 // The wide cards' lower band: the heading and Rose's video on one line, then the three services
-// side by side, so the card reads across the email instead of down it (Ron, 2026-12-11).
+// side by side, so the card reads across the email instead of down it (Ron, 2026-12-11). On a
+// phone each piece takes its own line.
+const BAND_GAP = 2;
 function servicesBand() {
   const ink = color.white;
   const sub = color.cardMuted;
@@ -205,10 +225,13 @@ function servicesBand() {
   const heading = table(
     `<tr><td valign="middle" style="padding:0 10px 0 0;"><img src="${asset("crest-tile.png")}" width="32" height="32" alt="Red Rose crest" style="display:block;width:32px;height:32px;border:0;"></td><td valign="middle" style="${D}${RESET}font-size:15px;line-height:20px;font-weight:700;color:${ink};">${servicesHeading}</td></tr>`,
   );
-  const top = columns([
-    { w: CARD_INNER - ROSE_W, valign: "middle", html: heading },
-    { w: ROSE_W, valign: "middle", html: meetRose(true) },
-  ]);
+  const top = flow(
+    [
+      { w: CARD_INNER - ROSE_W, html: `<div style="padding:0 ${CARD_PAD}px 0 0;">${heading}</div>` },
+      { w: ROSE_W, html: meetRose(true) },
+    ],
+    BAND_GAP,
+  );
   const col = Math.floor(CARD_INNER / doors.length);
   const cells = doors.map((d, i) => ({
     w: i < doors.length - 1 ? col : CARD_INNER - col * (doors.length - 1),
@@ -220,7 +243,7 @@ function servicesBand() {
       d.offer ? `<div style="${T}${RESET}font-size:13px;line-height:19px;color:${ink};font-weight:700;padding:2px 0 0 0;">${d.offer}</div>` : ""
     }</div>`,
   }));
-  return `${top}<div style="border-top:1px solid #4A2227;font-size:1px;line-height:1px;margin:14px 0 14px 0;">&nbsp;</div>${columns(cells)}`;
+  return `${top}<div style="border-top:1px solid #4A2227;font-size:1px;line-height:1px;margin:${14 - BAND_GAP}px 0 ${14 - FLOW_LIFT}px 0;">&nbsp;</div>${flow(cells, BAND_GAP)}`;
 }
 
 function trustLine(onDark = false) {
@@ -234,7 +257,7 @@ const hr = (c = color.hairline) =>
 
 // Option A: the light executive signature for new emails to people outside Red Rose.
 export function signatureLight(sender) {
-  const top = columns([
+  const top = flow([
     { w: 112, html: `<div style="padding:0 16px 14px 0;">${photo(sender)}</div>` },
     {
       w: 480,
@@ -249,17 +272,18 @@ export function signatureLight(sender) {
   );
 }
 
-// Option B: the oxblood brand card, v3: wide (Ron, 2026-12-11). v2 put the photo and QR in a
-// left column beside the details, but those columns were divs Outlook flattened, so the card
-// arrived as one tall strip with the right half of the email empty. v3 is built from table
-// cells and runs across: photo, then who and how to reach, then the booking button and the QR;
-// below, the three services side by side with Rose's video beside their heading; credentials
-// under the card. About half the height of v2 as Outlook drew it.
+// Option B: the oxblood brand card, wide on a laptop and stacked on a phone (Ron, 2026-12-11).
+// v2 put the photo and QR in a left column beside the details, but those columns were divs
+// Outlook flattened, so the card arrived as one tall strip with the right half of the email
+// empty. Now it runs across: photo, then who and how to reach, then the booking button and the
+// QR; below, the three services side by side with Rose's video beside their heading; credentials
+// under the card. Each of those is a flow() column, so on a phone they fall into one column in
+// the same order, each the full width of the card.
 export const CARD_W = 760;
 export const CARD_PHOTO = 176;
 export const CARD_QR = 100;
 const CARD_PAD = 24;
-const CARD_INNER = CARD_W - CARD_PAD * 2;
+export const CARD_INNER = CARD_W - CARD_PAD * 2;
 const ROSE_W = 300;
 const ACT_W = 250;
 
@@ -272,9 +296,10 @@ function saveContact(qr, line = "Save my contact") {
   );
 }
 
+const TOP_GAP = 4;
 function wideCard(left, actions) {
-  const top = columns([...left, { w: ACT_W, html: actions }]);
-  const inner = `<tr><td bgcolor="${color.ink}" style="background:${color.ink};border-radius:14px 14px 0 0;padding:22px ${CARD_PAD}px 22px ${CARD_PAD}px;">${top}</td></tr><tr><td bgcolor="${color.cardSurface}" style="background:${color.cardSurface};border-radius:0 0 14px 14px;padding:18px ${CARD_PAD}px 20px ${CARD_PAD}px;">${servicesBand()}</td></tr><tr><td style="padding:12px 2px 0 2px;">${trustLine()}</td></tr>`;
+  const top = flow([...left, { w: ACT_W, html: actions }], TOP_GAP);
+  const inner = `<tr><td bgcolor="${color.ink}" style="background:${color.ink};border-radius:14px 14px 0 0;padding:${22 - FLOW_LIFT}px ${CARD_PAD}px ${22 - TOP_GAP}px ${CARD_PAD}px;">${top}</td></tr><tr><td bgcolor="${color.cardSurface}" style="background:${color.cardSurface};border-radius:0 0 14px 14px;padding:${18 - FLOW_LIFT}px ${CARD_PAD}px ${20 - BAND_GAP}px ${CARD_PAD}px;">${servicesBand()}</td></tr><tr><td style="padding:12px 2px 0 2px;">${trustLine()}</td></tr>`;
   return fluid(inner, "", CARD_W);
 }
 
@@ -375,10 +400,10 @@ export function governmentBlock() {
     w,
     html: `<div style="padding:0 16px 12px 0;"><div style="${T}${RESET}font-size:11px;line-height:16px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:${color.cardAccent};">${l}</div><div style="${D}${RESET}font-size:16px;line-height:22px;font-weight:700;color:${color.white};">${v}</div></div>`,
   });
-  const ids = columns([stat("UEI", procurement.uei, 200), stat("CAGE", procurement.cage, 140), stat("NAICS", procurement.naics, CARD_INNER - 340)]);
+  const ids = flow([stat("UEI", procurement.uei, 200), stat("CAGE", procurement.cage, 140), stat("NAICS", procurement.naics, CARD_INNER - 340)]);
   return fluid(
     `<tr><td style="padding:14px 0 0 0;">${table(
-      `<tr><td bgcolor="${color.ink}" style="background:${color.ink};border-radius:14px 14px 0 0;padding:14px ${CARD_PAD}px 12px ${CARD_PAD}px;${D}${RESET}font-size:15px;line-height:20px;font-weight:700;color:${color.white};">For government buyers<br><span style="${T}font-size:12px;line-height:17px;font-weight:400;color:${color.cardMuted};">Our registration details, ready for your vendor file.</span></td></tr><tr><td bgcolor="${color.cardSurface}" style="background:${color.cardSurface};border-radius:0 0 14px 14px;padding:16px ${CARD_PAD}px 6px ${CARD_PAD}px;">${ids}<div style="border-top:1px solid #4A2227;font-size:1px;line-height:1px;margin:0 0 10px 0;">&nbsp;</div><div style="${T}${RESET}font-size:12px;line-height:18px;color:${color.cardMuted};padding:0 0 10px 0;"><span style="color:${color.white};font-weight:700;">${company.microsoft}</span> &nbsp;|&nbsp; ${procurement.reseller}</div></td></tr>`,
+      `<tr><td bgcolor="${color.ink}" style="background:${color.ink};border-radius:14px 14px 0 0;padding:14px ${CARD_PAD}px 12px ${CARD_PAD}px;${D}${RESET}font-size:15px;line-height:20px;font-weight:700;color:${color.white};">For government buyers<br><span style="${T}font-size:12px;line-height:17px;font-weight:400;color:${color.cardMuted};">Our registration details, ready for your vendor file.</span></td></tr><tr><td bgcolor="${color.cardSurface}" style="background:${color.cardSurface};border-radius:0 0 14px 14px;padding:${16 - FLOW_LIFT}px ${CARD_PAD}px 6px ${CARD_PAD}px;">${ids}<div style="border-top:1px solid #4A2227;font-size:1px;line-height:1px;margin:0 0 10px 0;">&nbsp;</div><div style="${T}${RESET}font-size:12px;line-height:18px;color:${color.cardMuted};padding:0 0 10px 0;"><span style="color:${color.white};font-weight:700;">${company.microsoft}</span> &nbsp;|&nbsp; ${procurement.reseller}</div></td></tr>`,
       "width:100%;border-collapse:separate;",
       'width="100%"',
     )}</td></tr>`,
@@ -422,7 +447,7 @@ export function signatureInfoCard(preview = false) {
     line(link(tagged("/", "info-web-link"), company.web, `color:${color.white};`)),
     line(`<span style="color:${color.cardMuted};">${company.hours}</span>`),
   ].join("");
-  const headW = 300;
+  const headW = 244;
   return wideCard(
     [
       { w: headW, html: `<div style="padding:0 ${CARD_PAD}px 0 0;">${head}</div>` },

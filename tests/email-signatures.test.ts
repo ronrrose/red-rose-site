@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildAll, DOCS } from "../scripts/email-signatures/build.mjs";
-import { CARD_PHOTO, CARD_W } from "../scripts/email-signatures/parts.mjs";
+import { CARD_INNER, CARD_PHOTO, CARD_W } from "../scripts/email-signatures/parts.mjs";
 import { banners } from "../scripts/email-signatures/brand.mjs";
 
 const files: Record<string, string> = buildAll();
@@ -113,8 +113,11 @@ describe("email signatures", () => {
     for (const [rel, html] of entries) expect(html, rel).not.toMatch(/dashboard\/tenants\//);
   });
 
+  // Outlook takes at most 30,000 characters of signature from an add-in such as CodeTwo; keep
+  // each rule well under that. The government rule (card + registration card + notice) is the
+  // largest, at about 17 KB with the flowing columns.
   it("keeps each CodeTwo rule small", () => {
-    for (const [rel, html] of codetwo) expect(Buffer.byteLength(html), rel).toBeLessThan(16_000);
+    for (const [rel, html] of codetwo) expect(Buffer.byteLength(html), rel).toBeLessThan(20_000);
   });
 });
 
@@ -166,27 +169,53 @@ describe("brand card v2", () => {
     expect(files["codetwo/outlook/09-new-card.html"]).toContain(`width="${CARD_PHOTO}" height="${CARD_PHOTO}"`);
   });
 
-  // Ron, 2026-12-11: "it's still too vertical. I need it wide." Outlook strips display and
-  // width from divs, so inline-block columns stacked into one narrow strip.
-  it("lays every column out in table cells, which Outlook keeps side by side", () => {
-    for (const [rel, html] of codetwo) expect(html, rel).not.toMatch(/<div[^>]*display:inline-block/);
+  // Ron, 2026-12-11: "it's still too vertical. I need it wide." and then "It needs to be dynamic."
+  // Outlook strips display and width from divs (so v2's inline-block columns stacked into one
+  // strip) but keeps display, width and max-width on tables, so columns are inline tables.
+  const FLOW_OPEN = '<!--[if mso]><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><![endif]-->';
+  const FLOW_CLOSE = "<!--[if mso]></tr></table><![endif]-->";
+  const flows = (html: string) =>
+    html
+      .split(FLOW_OPEN)
+      .slice(1)
+      .map((g) => g.slice(0, g.indexOf(FLOW_CLOSE)));
+  const colWidths = (group: string) =>
+    Array.from(group.matchAll(/display:inline-table;width:100%;max-width:(\d+)px;/g), (m) => Number(m[1]));
+
+  it("builds columns from inline tables, never inline-block divs Outlook flattens", () => {
+    for (const [rel, html] of codetwo) {
+      expect(html, rel).not.toMatch(/<div[^>]*display:inline-block/);
+      // Every column is full width until its cap, and opens with the same 1px row so the
+      // columns line up along their tops without vertical-align (Outlook drops it on tables).
+      for (const m of Array.from(html.matchAll(/<table[^>]*display:inline-table[^>]*>([\s\S]{0,120})/g))) {
+        expect(m[0], rel).toMatch(/width:100%;max-width:\d+px;/);
+        expect(m[1], rel).toMatch(/^<tr><td style="font-size:1px;line-height:1px;[^"]*">&nbsp;<\/td><\/tr>/);
+      }
+    }
   });
 
-  it("runs the brand cards across the email: photo, details and booking in one row", () => {
+  it("runs the brand cards across a laptop screen and stacks them on a phone", () => {
     for (const rel of ["codetwo/outlook/09-new-card.html", "codetwo/outlook/60-government-buyers.html"]) {
       const html = files[rel];
       expect(html, rel).toContain(`max-width:${CARD_W}px`);
-      const row = html.match(/<tr><td width="\d+"[\s\S]*?<\/td><\/tr><\/table>/)?.[0] ?? "";
-      expect(row, rel).toContain(`width="${CARD_PHOTO}" height="${CARD_PHOTO}"`);
-      expect(row, rel).toContain("{Display name}");
-      expect(row, rel).toContain("{Booking button on dark}");
-      expect(row, rel).toContain("{QR Code image}");
+      const [top] = flows(html);
+      // Photo, details and the booking button with the QR: one row on a laptop.
+      expect(colWidths(top), rel).toHaveLength(3);
+      expect(top, rel).toContain(`width="${CARD_PHOTO}" height="${CARD_PHOTO}"`);
+      expect(top, rel).toContain("{Display name}");
+      expect(top, rel).toContain("{Booking button on dark}");
+      expect(top, rel).toContain("{QR Code image}");
     }
     for (const rel of cards) {
-      const t = text(files[rel]);
-      // The three services sit side by side after the heading, not in a list.
-      expect(files[rel], rel).toMatch(/Studio&nbsp;&rarr;[\s\S]*<\/td><td width="\d+"[^>]*>[\s\S]*Shield&nbsp;&rarr;/);
-      expect(t, rel).toContain("Three connected services to support you");
+      const groups = flows(files[rel]);
+      expect(groups.length, rel).toBeGreaterThanOrEqual(3);
+      // Each row of columns fits inside the card, so they sit side by side at full width.
+      for (const g of groups) expect(colWidths(g).reduce((a, b) => a + b, 0), rel).toBeLessThanOrEqual(CARD_INNER);
+      // The three services are columns of their own after the heading, not a list.
+      const svc = groups.find((g) => g.includes("Studio&nbsp;&rarr;"));
+      expect(colWidths(svc ?? ""), rel).toHaveLength(3);
+      expect(svc, rel).toContain("Shield&nbsp;&rarr;");
+      expect(text(files[rel]), rel).toContain("Three connected services to support you");
     }
   });
 
