@@ -40,10 +40,13 @@ export const company = {
   roseTour: `${SITE}/?rose=play`,
 };
 
-// The three doors, in the order the site shows them.
+// The three services, in the order the site shows them. Ron (2026-12-11): "three teams behind one
+// front door" read as clever but unclear, so the signature calls them three connected services.
+export const servicesHeading = "Three connected services to support you";
+
 export const doors = [
   { key: "studio", name: "Red Rose Studio", short: "Studio", line: "Your website, search listings and marketing.", path: "/studio" },
-  { key: "shield", name: "Red Rose Shield", short: "Shield", line: "Help desk, network, backups, security and HIPAA.", path: "/managed-it" },
+  { key: "shield", name: "Red Rose Shield", short: "Shield", line: "Help desk, network, backups, security and HIPAA.", offer: "From $149 per user, per month", path: "/managed-it" },
   { key: "labs", name: "Red Rose Labs", short: "Labs", line: "AI for the phones, the front desk and the paperwork.", path: "/ai-clinics" },
 ];
 

@@ -19,8 +19,8 @@ EMAIL_FONTS_DIR=/path/to/red-hat-woff2 node scripts/email-signatures/assets.mjs
 | File | When it is used | What it shows |
 |---|---|---|
 | `10-new-external-light` | Option A, the light alternative (kept for client demos) | Photo, name, title, credential, contact rows, booking button, Meet Rose, three teams, trust line |
-| `11-new-external-card` | New emails to outside addresses (option B, chosen 2026-12-10) | Photo, name, title, credential, contact rows, booking button, Meet Rose and the three teams on an oxblood card, plus a "Save my contact" QR |
-| `15-info-new` | New emails sent from info@ | The brand card with the crest and "Client team" in place of a person, info@, the hours, the free IT checkup button, Meet Rose, the three teams and a "Save our contact" QR |
+| `11-new-external-card` | New emails to outside addresses (option B, chosen 2026-12-10; v2 layout 2026-12-11) | An oxblood card in two columns: a 176px photo with the "Save my contact" QR under it on the left; name, title, credential, phone, email, web, booking button and Meet Rose on the right; then "Three connected services to support you" as a list, with Shield's "From $149 per user, per month", so no banner is needed |
+| `15-info-new` | New emails sent from info@ | The brand card with the crest and "Client team" in place of a person, info@, the hours, the free IT checkup button, Meet Rose, the three connected services (Shield's price included) and a "Save our contact" QR |
 | `20-replies-and-forwards` | Every reply and forward | Two lines: who, how to reach us, book a call |
 | `25-info-replies` | Replies and forwards sent from info@ | Crest, "Client team", main line, info@, site, hours, book a free IT checkup |
 | `30-internal` | Mail between people at Red Rose | Name, title, email, Roam office, Team star badge when it is your month |
@@ -94,7 +94,7 @@ All hosted on the site, under a versioned folder: `https://www.redrosetechnologi
 
 | Image | Shown at | File size on disk | Notes |
 |---|---|---|---|
-| `people/First.Last.png` | 96 x 96 | 192 x 192 | Rounded corners baked in, head and shoulders, 12px radius |
+| `people/First.Last.png` | 176 x 176 on the card (96 in option A) | 352 x 352 | Rounded corners baked in, head and shoulders, 16px radius |
 | `crest-tile.png` | 32 x 32 (28 in replies) | 64 x 64 | Crest on an ink tile, because the silver crest disappears on white |
 | `rose-thumb.png` | 36 x 36 | 72 x 72 | Red ring and play badge, for light backgrounds |
 | `rose-thumb-dark.png` | 36 x 36 | 72 x 72 | White ring, for the brand card |
@@ -156,7 +156,12 @@ Roam (`ro.am/ronrose/meeting`) for Ron and to the site's contact page for everyo
 ## 10. Do and don't
 
 Do:
-- Keep one photo, one button and one banner per email.
+- Keep one photo, one button and at most one banner per email. The v2 brand card carries Shield's
+  price itself, so the default new-email signatures run without a banner (Ron, 2026-12-11).
+- Set the colour on every link's own `<a>` tag. Colour set only on a span inside a link is
+  dropped by Outlook when it inserts the signature, and the link turns blue.
+- Call Studio, Shield and Labs "three connected services", not "three teams behind one front
+  door", which read as unclear. Say what Rose's video covers whenever it is linked.
 - Let the reply signature carry long threads; the full signature is for first contact.
 - Retire a banner after its campaign. Keep the rotation to five or fewer.
 

@@ -2,7 +2,7 @@
 // Tables, inline styles, fixed image sizes and solid fills only, so Outlook for Windows,
 // Outlook on the web, Apple Mail, Gmail and phones all draw the same thing.
 
-import { ASSET_BASE, color, font, company, doors, disclaimer, procurement, tagged } from "./brand.mjs";
+import { ASSET_BASE, color, font, company, doors, servicesHeading, disclaimer, procurement, tagged } from "./brand.mjs";
 
 export const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -81,7 +81,10 @@ export function columns(cols, gap = 0) {
   return `<div style="font-size:0;line-height:0;">${out}</div>`;
 }
 
+// The colour goes on the <a> itself: Outlook rewrites links when it inserts a signature and
+// drops colour set only on a span inside, so mail apps fell back to link blue (Ron, 2026-12-11).
 function link(href, text, style) {
+  if (!/(^|;)\s*color:/.test(style) && /<img /.test(text) === false) throw new Error(`link without a colour: ${href}`);
   return `<a href="${esc(href)}" style="text-decoration:none;${style}">${text}</a>`;
 }
 
@@ -114,35 +117,36 @@ function booking(sender, onDark = false) {
   );
 }
 
+// Rose's tour is her 28-second intro: how Red Rose secures practices, keeps them on top of
+// HIPAA and automates the busywork (public/rose/rose-house.vtt). The line says what it covers.
 function meetRose(onDark = false) {
   const ink = onDark ? color.white : color.ink;
   const sub = onDark ? color.cardMuted : color.muted;
+  const href = tagged("/?rose=play", "meet-rose");
   return table(
-    `<tr><td valign="middle" style="padding:0 8px 0 0;">${link(
-      tagged("/?rose=play", "meet-rose"),
-      `<img src="${asset(onDark ? "rose-thumb-dark.png" : "rose-thumb.png")}" width="36" height="36" alt="Play Rose's 28-second tour" style="display:block;width:36px;height:36px;border:0;">`,
+    `<tr><td valign="top" style="padding:2px 10px 0 0;">${link(
+      href,
+      `<img src="${asset(onDark ? "rose-thumb-dark.png" : "rose-thumb.png")}" width="36" height="36" alt="Play Rose's 28-second video" style="display:block;width:36px;height:36px;border:0;">`,
       "",
-    )}</td><td valign="middle" style="${T}${RESET}font-size:12px;line-height:16px;color:${sub};">${link(
-      tagged("/?rose=play", "meet-rose"),
-      `<span style="font-weight:700;color:${ink};">Meet Rose</span>`,
-      "",
-    )}<br>Our AI-generated host, 28-second tour</td></tr>`,
+    )}</td><td valign="top" style="${T}${RESET}font-size:12px;line-height:17px;color:${sub};">${link(
+      href,
+      "Meet Rose, our AI-generated host",
+      `font-weight:700;color:${ink};`,
+    )}<br>A 28-second video on how we secure your practice and keep you on top of HIPAA</td></tr>`,
   );
 }
 
+// One line each, no T / E / W letters: a lone "T" was picked up by mail apps as a link (Ron, 2026-12-11).
 function contactRows(sender, onDark = false) {
-  const label = onDark ? color.cardAccent : color.red;
   const ink = onDark ? color.white : color.ink;
   const sub = onDark ? color.cardMuted : color.muted;
-  const row = (l, html) =>
-    `<tr><td style="${T}${RESET}font-size:11px;line-height:20px;font-weight:700;letter-spacing:1px;color:${label};padding:0 10px 0 0;" valign="top">${l}</td><td style="${T}${RESET}font-size:13px;line-height:20px;color:${ink};">${html}</td></tr>`;
-  const rows = [
-    row("T", `${link(company.phoneHref, company.phone, `color:${ink};`)} <span style="color:${sub};">(call or text)</span>`),
-    optional(sender, sender.mobile, row("M", esc(sender.mobile))),
-    row("E", link(`mailto:${sender.email}`, esc(sender.email), `color:${ink};`)),
-    row("W", link(tagged("/", "web-link"), company.web, `color:${ink};`)),
-  ];
-  return table(rows.join(""));
+  const line = (html) => `<div style="${T}${RESET}font-size:13px;line-height:20px;color:${ink};">${html}</div>`;
+  return [
+    line(`${link(company.phoneHref, company.phone, `color:${ink};`)} <span style="color:${sub};">call or text</span>`),
+    optional(sender, sender.mobile, line(`${esc(sender.mobile)} <span style="color:${sub};">mobile</span>`)),
+    line(link(`mailto:${sender.email}`, esc(sender.email), `color:${ink};`)),
+    line(link(tagged("/", "web-link"), company.web, `color:${ink};`)),
+  ].join("");
 }
 
 function nameBlock(sender, onDark = false) {
@@ -166,24 +170,29 @@ function photo(sender, size = 96) {
   return `<img src="${esc(sender.photo)}" width="${size}" height="${size}" alt="${esc(sender.name)}" style="display:block;width:${size}px;height:${size}px;border:0;border-radius:12px;">`;
 }
 
+// The three services as a short list, one line each on a desktop. A three-column row was
+// squeezed to one word a line on phones (Ron, 2026-12-11). Shield carries its starting price,
+// so no Shield banner is needed under the card.
 function doorsBlock(onDark = false) {
   const ink = onDark ? color.white : color.ink;
   const sub = onDark ? color.cardMuted : color.muted;
   const label = onDark ? color.cardAccent : color.red;
-  const cells = doors
+  const rows = doors
     .map(
       (d, i) =>
-        `<td valign="top" width="33%" style="width:33%;padding:0 ${i < 2 ? 12 : 0}px 0 0;">${link(
+        `<tr><td valign="top" width="76" style="width:76px;padding:0 10px ${i < doors.length - 1 ? 8 : 0}px 0;${T}${RESET}font-size:13px;line-height:19px;font-weight:700;white-space:nowrap;">${link(
           tagged(d.path, `door-${d.key}`),
-          `<span style="${T}${RESET}display:block;font-size:11px;line-height:16px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:${label};">${d.short}&nbsp;&rarr;</span>`,
-          "",
-        )}<div style="${T}${RESET}font-size:12px;line-height:17px;color:${sub};padding:2px 0 0 0;">${d.line}</div></td>`,
+          `${d.short}&nbsp;&rarr;`,
+          `color:${label};font-weight:700;`,
+        )}</td><td valign="top" style="padding:0 0 ${i < doors.length - 1 ? 8 : 0}px 0;${T}${RESET}font-size:13px;line-height:19px;color:${sub};">${d.line}${
+          d.offer ? ` <span style="color:${ink};font-weight:700;white-space:nowrap;">${d.offer}</span>` : ""
+        }</td></tr>`,
     )
     .join("");
   const heading = table(
-    `<tr><td valign="middle" style="padding:0 10px 0 0;"><img src="${asset("crest-tile.png")}" width="32" height="32" alt="Red Rose crest" style="display:block;width:32px;height:32px;border:0;"></td><td valign="middle" style="${D}${RESET}font-size:13px;line-height:18px;font-weight:700;color:${ink};">Three teams behind one front door</td></tr>`,
+    `<tr><td valign="middle" style="padding:0 10px 0 0;"><img src="${asset("crest-tile.png")}" width="32" height="32" alt="Red Rose crest" style="display:block;width:32px;height:32px;border:0;"></td><td valign="middle" style="${D}${RESET}font-size:14px;line-height:18px;font-weight:700;color:${ink};">${servicesHeading}</td></tr>`,
   );
-  return `${heading}<div style="font-size:10px;line-height:10px;">&nbsp;</div>${table(`<tr>${cells}</tr>`, "width:100%;", 'width="100%"')}`;
+  return `${heading}<div style="font-size:12px;line-height:12px;">&nbsp;</div>${table(rows, "width:100%;", 'width="100%"')}`;
 }
 
 function trustLine(onDark = false) {
@@ -213,26 +222,46 @@ export function signatureLight(sender) {
   );
 }
 
-// Option B: the oxblood brand card.
+// Option B: the oxblood brand card, v2 (Ron, 2026-12-11). The first version ran one crowded
+// column beside empty space with a Shield banner straight under it. Now the photo is larger
+// with the QR under it on the left; name, contacts, booking and Rose on the right; the three
+// services as a list in the band below (Shield's price folded in, so no banner); credentials
+// under the card. Two rows, so on a phone it stacks as photo, name and contacts, QR, actions.
+export const CARD_PHOTO = 176;
+export const CARD_QR = 100;
+const CARD_LEFT = CARD_PHOTO + 20;
+const CARD_RIGHT = 560 - CARD_LEFT;
 export function signatureCard(sender) {
   const qr = slot(
     sender,
     "QR Code image",
-    `<img src="qr-standin.png" width="64" height="64" alt="QR code slot: CodeTwo draws a vCard QR here" style="display:block;width:64px;height:64px;border:0;">`,
-    "insert the QR Code image placeholder (64 x 64, vCard with Display name, Title, Company, Phone, E-mail, Web page)",
+    `<img src="qr-standin.png" width="${CARD_QR}" height="${CARD_QR}" alt="QR code slot: CodeTwo draws a vCard QR here" style="display:block;width:${CARD_QR}px;height:${CARD_QR}px;border:0;">`,
+    `insert the QR Code image placeholder (${CARD_QR} x ${CARD_QR}, vCard with Display name, Title, Company, Phone, E-mail, Web page)`,
   );
-  const head = columns([
-    { w: 112, html: `<div style="padding:0 16px 14px 0;">${photo(sender)}</div>` },
-    { w: 440, fill: true, html: `${nameBlock(sender, true)}<div style="font-size:12px;line-height:12px;">&nbsp;</div>${contactRows(sender, true)}` },
+  const who = columns([
+    { w: CARD_LEFT, html: `<div style="padding:0 20px 16px 0;">${photo(sender, CARD_PHOTO)}</div>` },
+    {
+      w: CARD_RIGHT,
+      fill: true,
+      html: `<div style="padding:0 0 16px 0;">${nameBlock(sender, true)}<div style="font-size:12px;line-height:12px;">&nbsp;</div>${contactRows(sender, true)}</div>`,
+    },
   ]);
-  const actions = columns([
-    { w: 272, valign: "middle", html: `<div style="padding:0 0 10px 0;">${booking(sender, true)}</div>` },
-    { w: 260, valign: "middle", fill: true, html: `<div style="padding:0 0 10px 0;">${meetRose(true)}</div>` },
+  const save = columns([
+    {
+      w: CARD_LEFT,
+      html: `<div style="padding:0 20px 16px 0;">${table(
+        `<tr><td bgcolor="${color.white}" style="background:${color.white};border-radius:8px;padding:6px;">${qr}</td></tr>`,
+        "border-collapse:separate;",
+      )}<div style="${T}${RESET}font-size:11px;line-height:15px;color:${color.cardMuted};padding:6px 0 0 0;"><span style="color:${color.white};font-weight:700;">Save my contact</span><br>Scan with your phone's camera</div></div>`,
+    },
+    {
+      w: CARD_RIGHT,
+      fill: true,
+      html: `<div style="padding:0 0 16px 0;">${booking(sender, true)}<div style="font-size:14px;line-height:14px;">&nbsp;</div>${meetRose(true)}</div>`,
+    },
   ]);
-  const inner = `<tr><td bgcolor="${color.ink}" style="background:${color.ink};border-radius:14px 14px 0 0;padding:20px 20px 16px 20px;">${head}<div style="font-size:14px;line-height:14px;">&nbsp;</div>${actions}</td></tr><tr><td bgcolor="${color.cardSurface}" style="background:${color.cardSurface};border-radius:0 0 14px 14px;padding:14px 20px 16px 20px;">${doorsBlock(
+  const inner = `<tr><td bgcolor="${color.ink}" style="background:${color.ink};border-radius:14px 14px 0 0;padding:22px 20px 6px 20px;">${who}${save}</td></tr><tr><td bgcolor="${color.cardSurface}" style="background:${color.cardSurface};border-radius:0 0 14px 14px;padding:16px 20px 18px 20px;">${doorsBlock(
     true,
-  )}<div style="border-top:1px solid #4A2227;font-size:1px;line-height:1px;margin:14px 0 12px 0;">&nbsp;</div>${table(
-    `<tr><td valign="middle" style="padding:0 12px 0 0;">${qr}</td><td valign="middle" style="${T}${RESET}font-size:12px;line-height:17px;color:${color.cardMuted};"><span style="color:${color.white};font-weight:700;">Save my contact</span><br>Point your phone's camera here to add me to your contacts.</td></tr>`,
   )}</td></tr><tr><td style="padding:12px 2px 0 2px;">${trustLine()}</td></tr>`;
   return fluid(inner);
 }
@@ -348,16 +377,13 @@ export function signatureInfoCard(preview = false) {
     `<img src="qr-standin.png" width="64" height="64" alt="QR code slot: CodeTwo draws a vCard QR here" style="display:block;width:64px;height:64px;border:0;">`,
     `insert the QR Code image placeholder (64 x 64, vCard: ${company.name}, ${company.phone}, ${company.info}, ${company.web})`,
   );
-  const row = (l, html) =>
-    `<tr><td style="${T}${RESET}font-size:11px;line-height:20px;font-weight:700;letter-spacing:1px;color:${color.cardAccent};padding:0 10px 0 0;" valign="top">${l}</td><td style="${T}${RESET}font-size:13px;line-height:20px;color:${color.white};">${html}</td></tr>`;
-  const rows = table(
-    [
-      row("T", `${link(company.phoneHref, company.phone, `color:${color.white};`)} <span style="color:${color.cardMuted};">(call or text)</span>`),
-      row("E", link(`mailto:${company.info}`, company.info, `color:${color.white};`)),
-      row("W", link(tagged("/", "info-web-link"), company.web, `color:${color.white};`)),
-      row("H", `${company.hours}`),
-    ].join(""),
-  );
+  const line = (html) => `<div style="${T}${RESET}font-size:13px;line-height:20px;color:${color.white};">${html}</div>`;
+  const rows = [
+    line(`${link(company.phoneHref, company.phone, `color:${color.white};`)} <span style="color:${color.cardMuted};">call or text</span>`),
+    line(link(`mailto:${company.info}`, company.info, `color:${color.white};`)),
+    line(link(tagged("/", "info-web-link"), company.web, `color:${color.white};`)),
+    line(`<span style="color:${color.cardMuted};">${company.hours}</span>`),
+  ].join("");
   const head = `${table(
     `<tr><td valign="top" style="padding:2px 12px 0 0;"><img src="${asset("crest-tile.png")}" width="32" height="32" alt="Red Rose crest" style="display:block;width:32px;height:32px;border:0;"></td><td valign="top"><div style="${D}${RESET}font-size:24px;line-height:28px;font-weight:700;color:${color.white};">${company.name}</div><div style="${T}${RESET}font-size:11px;line-height:16px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:${color.cardAccent};padding:4px 0 0 0;">Client team</div><div style="${T}${RESET}font-size:13px;line-height:18px;color:${color.cardMuted};padding:6px 0 0 0;">${company.tagline}</div></td></tr>`,
   )}<div style="font-size:12px;line-height:12px;">&nbsp;</div>${rows}`;

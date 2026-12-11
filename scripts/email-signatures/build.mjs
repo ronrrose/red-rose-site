@@ -56,11 +56,14 @@ export const rules = [
 // Outlook (client-side) mode has no stacking: each rule carries one whole signature, so the
 // banner and the notice are built in. Banner weeks are cloned rules with staggered Scheduler dates.
 export const outlookRules = [
+  // Ron's default for new email (2026-12-11): the v2 card holds Shield's offer, so no banner under it.
+  { file: "09-new-card.html", rule: "Outlook: new email, option B (brand card v2, no banner), default", html: (s) => signatureCard(s) + disclaimerBlock() },
   ...banners.flatMap((b, i) => [
     { file: `1${i}-new-light-${b.key}.html`, rule: `Outlook: new email, option A, ${b.key} banner (scheduled)`, html: (s) => signatureLight(s) + bannerBlock(b) + disclaimerBlock() },
     { file: `1${i}-new-card-${b.key}.html`, rule: `Outlook: new email, option B, ${b.key} banner (scheduled)`, html: (s) => signatureCard(s) + bannerBlock(b) + disclaimerBlock() },
   ]),
-  { file: "15-info-new-shield.html", rule: "Outlook: info@ default for new messages (From field is info@)", html: () => signatureInfoCard() + bannerBlock(banners[0]) + disclaimerBlock() },
+  // The info@ card carries Shield's price too (2026-12-11), so no banner under it either.
+  { file: "15-info-new.html", rule: "Outlook: info@ default for new messages (From field is info@)", html: () => signatureInfoCard() + disclaimerBlock() },
   { file: "20-replies-and-forwards.html", rule: "Outlook: default for replies and forwards", html: (s) => signatureReply(s) + disclaimerBlock() },
   { file: "25-info-replies.html", rule: "Outlook: info@ default for replies and forwards (From field is info@)", html: () => signatureInfoReply() + disclaimerBlock() },
   { file: "30-internal.html", rule: "Outlook: internal, picked from the add-in pane", html: (s) => signatureInternal(s) },
@@ -89,7 +92,7 @@ export const previews = [
     who: "Every new email from anyone at Red Rose to an outside address",
     to: "Dana Whitfield <dana@example.com>",
     subject: "Your free IT checkup",
-    stack: [body(["Hi Dana,", "Thanks for the time today. I've attached the checkup summary and the two quotes we talked about.", "Thank you,"]), signatureCard(ron), bannerBlock(banners[3]), disclaimerBlock()],
+    stack: [body(["Hi Dana,", "Thanks for the time today. I've attached the checkup summary and the two quotes we talked about.", "Thank you,"]), signatureCard(ron), disclaimerBlock()],
   },
   {
     id: "a-light",
@@ -105,7 +108,7 @@ export const previews = [
     who: "New email sent from info@, with the crest and the team in place of a person",
     to: "Dana Whitfield <dana@example.com>",
     subject: "Your free IT checkup",
-    stack: [body(["Hi Dana,", "Thanks for reaching out. Your checkup is booked for Thursday at 10, and the summary is attached.", "Thank you,"]), signatureInfoCard(true), bannerBlock(banners[0]), disclaimerBlock()],
+    stack: [body(["Hi Dana,", "Thanks for reaching out. Your checkup is booked for Thursday at 10, and the summary is attached.", "Thank you,"]), signatureInfoCard(true), disclaimerBlock()],
   },
   {
     id: "info-reply",
