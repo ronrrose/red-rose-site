@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildAll, DOCS } from "../scripts/email-signatures/build.mjs";
-import { CARD_PHOTO } from "../scripts/email-signatures/parts.mjs";
+import { CARD_PHOTO, CARD_W } from "../scripts/email-signatures/parts.mjs";
 import { banners } from "../scripts/email-signatures/brand.mjs";
 
 const files: Record<string, string> = buildAll();
@@ -164,6 +164,34 @@ describe("brand card v2", () => {
     const png = readFileSync(join(PUBLIC, "email/v1/people/Ron.Rose.png"));
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([CARD_PHOTO * 2, CARD_PHOTO * 2]);
     expect(files["codetwo/outlook/09-new-card.html"]).toContain(`width="${CARD_PHOTO}" height="${CARD_PHOTO}"`);
+  });
+
+  // Ron, 2026-12-11: "it's still too vertical. I need it wide." Outlook strips display and
+  // width from divs, so inline-block columns stacked into one narrow strip.
+  it("lays every column out in table cells, which Outlook keeps side by side", () => {
+    for (const [rel, html] of codetwo) expect(html, rel).not.toMatch(/<div[^>]*display:inline-block/);
+  });
+
+  it("runs the brand cards across the email: photo, details and booking in one row", () => {
+    for (const rel of ["codetwo/outlook/09-new-card.html", "codetwo/outlook/60-government-buyers.html"]) {
+      const html = files[rel];
+      expect(html, rel).toContain(`max-width:${CARD_W}px`);
+      const row = html.match(/<tr><td width="\d+"[\s\S]*?<\/td><\/tr><\/table>/)?.[0] ?? "";
+      expect(row, rel).toContain(`width="${CARD_PHOTO}" height="${CARD_PHOTO}"`);
+      expect(row, rel).toContain("{Display name}");
+      expect(row, rel).toContain("{Booking button on dark}");
+      expect(row, rel).toContain("{QR Code image}");
+    }
+    for (const rel of cards) {
+      const t = text(files[rel]);
+      // The three services sit side by side after the heading, not in a list.
+      expect(files[rel], rel).toMatch(/Studio&nbsp;&rarr;[\s\S]*<\/td><td width="\d+"[^>]*>[\s\S]*Shield&nbsp;&rarr;/);
+      expect(t, rel).toContain("Three connected services to support you");
+    }
+  });
+
+  it("does not lean on text-transform, which Outlook strips", () => {
+    for (const rel of ["codetwo/outlook/09-new-card.html", "codetwo/outlook/15-info-new.html"]) expect(files[rel], rel).not.toContain("text-transform");
   });
 
   it("keeps the old front-door wording out of every built file and banner", () => {

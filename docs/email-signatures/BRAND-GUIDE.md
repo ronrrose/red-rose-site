@@ -19,7 +19,7 @@ EMAIL_FONTS_DIR=/path/to/red-hat-woff2 node scripts/email-signatures/assets.mjs
 | File | When it is used | What it shows |
 |---|---|---|
 | `10-new-external-light` | Option A, the light alternative (kept for client demos) | Photo, name, title, credential, contact rows, booking button, Meet Rose, the three connected services, trust line |
-| `11-new-external-card` | New emails to outside addresses (option B, chosen 2026-12-10; v2 layout 2026-12-11) | An oxblood card in two columns: a 176px photo with the "Save my contact" QR under it on the left; name, title, credential, phone, email, web, booking button and Meet Rose on the right; then "Three connected services to support you" as a list, with Shield's "From $149 per user, per month", so no banner is needed |
+| `11-new-external-card` | New emails to outside addresses (option B, chosen 2026-12-10; v3 wide layout 2026-12-11) | An oxblood card 760px wide that reads across: the 176px photo; name, title, credential, phone, email and web; then the booking button with the "Save my contact" QR beside its caption. Below, "Three connected services to support you" with Meet Rose beside the heading and the three services side by side, Shield with "From $149 per user, per month", so no banner is needed |
 | `15-info-new` | New emails sent from info@ | The brand card with the crest and "Client team" in place of a person, info@, the hours, the free IT checkup button, Meet Rose, the three connected services (Shield's price included) and a "Save our contact" QR |
 | `20-replies-and-forwards` | Every reply and forward | Two lines: who, how to reach us, book a call |
 | `25-info-replies` | Replies and forwards sent from info@ | Crest, "Client team", main line, info@, site, hours, book a free IT checkup |
@@ -76,10 +76,15 @@ Sentence case for everything except the small uppercase labels (title, door name
 
 ## 4. Layout
 
-- Maximum width 600px. On phones every block becomes full width and the photo, contact column,
-  booking button and Meet Rose stack instead of squeezing. No media queries are needed, so it
-  holds in Gmail and Outlook on phones.
-- Outlook for Windows ignores `max-width`; it gets fixed 600px tables through conditional
+- The brand cards (option B, the info@ card, the government block) and the notice are 760px wide;
+  option A and the small signatures stay at 600px. 760px is about the widest that still fits a
+  laptop's reading pane without sideways scrolling.
+- Columns are table cells, never `display:inline-block` divs. Outlook strips `display` and
+  `width` from divs when CodeTwo inserts a signature, so div columns fell under each other and
+  the v2 card arrived as one tall strip with half the email empty (Ron, 2026-12-11). The cost:
+  on a phone the card does not restack; mail apps shrink it to fit the screen.
+- Don't rely on `text-transform`: Outlook strips it too, so titles show as typed.
+- Outlook for Windows ignores `max-width`; it gets fixed-width tables through conditional
   comments.
 - Spacing steps: 4, 8, 10, 12, 14, 16 px. Blocks are separated by a 1px hairline with 14px
   either side.
@@ -156,7 +161,7 @@ Roam (`ro.am/ronrose/meeting`) for Ron and to the site's contact page for everyo
 ## 10. Do and don't
 
 Do:
-- Keep one photo, one button and at most one banner per email. The v2 brand card carries Shield's
+- Keep one photo, one button and at most one banner per email. The brand card carries Shield's
   price itself, so the default new-email signatures run without a banner (Ron, 2026-12-11).
 - Set the colour on every link's own `<a>` tag. Colour set only on a span inside a link is
   dropped by Outlook when it inserts the signature, and the link turns blue.
