@@ -65,16 +65,16 @@ describe("redesigned pages: copy rules", () => {
     for (const f of PORT_FILES) expect({ f, emDash: /—|&mdash;|\\u2014/.test(read(f)) }).toEqual({ f, emDash: false });
   });
 
-  it("publishes only the Shield starting price Ron approved ($149, 2026-12-09), plus the client's own savings quote on the home page", () => {
-    expect(Array.from(new Set(shield.match(/\$[\d,]+/g)))).toEqual(["$149"]);
-    expect(shield).toContain("From $149 per user, per month");
+  it("shows no prices (Ron took the Shield price down 2026-12-11), only the client's own savings quote on the home page", () => {
+    expect(shield.match(/\$\s?\d/g)).toBeNull();
+    expect(shield).not.toMatch(/per user, per month/);
     expect(shield).toContain("Custom quote");
     expect(studio.match(/\$\s?\d/g)).toBeNull();
     expect(credits.match(/\$\s?\d/g)).toBeNull();
     // The savings estimator's own output is the only dollar figure on Labs, and it is worked out from the visitor's inputs.
     expect(labs.replace(/<span class="calc__num" data-calc-dollars>[^<]*<\/span>/, "").match(/\$\s?\d/g)).toBeNull();
     expect(Array.from(new Set(home.match(/\$[\d,]+/g)))).toEqual(["$75,000"]);
-    expect(shield).toContain("Priced after a free IT checkup"); // Professional: no number approved
+    expect(shield.match(/Priced after a free IT checkup/g)?.length).toBe(3); // nav, Essentials, Professional
   });
 
   it("labels Rose as AI-generated wherever she appears", () => {
