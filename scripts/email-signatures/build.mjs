@@ -16,6 +16,7 @@ import {
   bannerBlock,
   bookingButtonRon,
   bookingButtonTeam,
+  CARD_W,
   codetwoSender,
   disclaimerBlock,
   governmentBlock,
@@ -56,11 +57,11 @@ export const rules = [
 // Outlook (client-side) mode has no stacking: each rule carries one whole signature, so the
 // banner and the notice are built in. Banner weeks are cloned rules with staggered Scheduler dates.
 export const outlookRules = [
-  // Ron's default for new email (2026-12-11): the v2 card holds Shield's offer, so no banner under it.
-  { file: "09-new-card.html", rule: "Outlook: new email, option B (brand card v2, no banner), default", html: (s) => signatureCard(s) + disclaimerBlock() },
+  // Ron's default for new email (2026-12-11): the card holds Shield's offer, so no banner under it.
+  { file: "09-new-card.html", rule: "Outlook: new email, option B (brand card, no banner), default", html: (s) => signatureCard(s) + disclaimerBlock() },
   ...banners.flatMap((b, i) => [
     { file: `1${i}-new-light-${b.key}.html`, rule: `Outlook: new email, option A, ${b.key} banner (scheduled)`, html: (s) => signatureLight(s) + bannerBlock(b) + disclaimerBlock() },
-    { file: `1${i}-new-card-${b.key}.html`, rule: `Outlook: new email, option B, ${b.key} banner (scheduled)`, html: (s) => signatureCard(s) + bannerBlock(b) + disclaimerBlock() },
+    { file: `1${i}-new-card-${b.key}.html`, rule: `Outlook: new email, option B, ${b.key} banner (scheduled)`, html: (s) => signatureCard(s) + bannerBlock(b, CARD_W) + disclaimerBlock() },
   ]),
   // The info@ card carries Shield's price too (2026-12-11), so no banner under it either.
   { file: "15-info-new.html", rule: "Outlook: info@ default for new messages (From field is info@)", html: () => signatureInfoCard() + disclaimerBlock() },
@@ -201,7 +202,7 @@ export function buildAll() {
   out["preview/index.html"] = local(index);
   for (const p of previews) {
     const one = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${p.title}</title>
-<style>body{margin:0;background:#fff;} .bd{padding:24px;max-width:640px;}</style></head><body><div class="bd">${p.stack.join("")}</div></body></html>`;
+<style>body{margin:0;background:#fff;} .bd{padding:24px;max-width:820px;}</style></head><body><div class="bd">${p.stack.join("")}</div></body></html>`;
     out[`preview/${p.id}.html`] = local(one);
   }
   return out;
