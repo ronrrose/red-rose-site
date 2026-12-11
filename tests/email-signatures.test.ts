@@ -96,8 +96,9 @@ describe("email signatures", () => {
     expect(all).toContain("Verified in Anthropic's Cyber Verification Program (Defense Access)");
     expect(all).not.toMatch(/Ron (will )?calls? you back/i);
     expect(all).toContain("A member from our team will reach out to you shortly.");
-    // Only the published Shield price and the client's own quoted saving.
-    for (const m of Array.from(all.matchAll(/\$[\d,]+/g))) expect(["$149", "$75,000"]).toContain(m[0]);
+    // No prices (Ron took them down 2026-12-11); only the client's own quoted saving.
+    for (const m of Array.from(all.matchAll(/\$[\d,]+/g))) expect(["$75,000"]).toContain(m[0]);
+    expect(all).not.toMatch(/per user, per month/);
   });
 
   it("labels Rose as AI-generated wherever she appears", () => {
@@ -143,9 +144,10 @@ describe("brand card v2", () => {
     for (const rel of cards) expect(text(files[rel]), rel).toContain("A 28-second video on how we secure your practice and keep you on top of HIPAA");
   });
 
-  it("folds Shield's price into the card, so the default new-email signatures carry no banner", () => {
+  it("keeps the default new-email signatures banner-free, with Shield in the card and no price", () => {
     for (const rel of ["codetwo/outlook/09-new-card.html", "codetwo/outlook/15-info-new.html"]) {
-      expect(text(files[rel]), rel).toContain("From $149 per user, per month");
+      expect(text(files[rel]), rel).toContain("Help desk, network, backups, security and HIPAA.");
+      expect(text(files[rel]), rel).not.toMatch(/\$\d/);
       for (const tag of imgs(files[rel])) expect(tag, rel).not.toMatch(/banner-/);
     }
   });

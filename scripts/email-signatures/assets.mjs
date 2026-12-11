@@ -145,7 +145,7 @@ const banner = (name, photo, pos, kicker, head, sub, cta) =>
     { jpg: true },
   );
 
-banner("banner-shield.jpg", "assets/img/photo-shield-hero-a-960.jpg", "55% 50%", "Red Rose Shield", "Managed IT and security for medical and dental practices", "From $149 per user, per month", "See Shield plans");
+banner("banner-shield.jpg", "assets/img/photo-shield-hero-a-960.jpg", "55% 50%", "Red Rose Shield", "Managed IT and security for medical and dental practices", "Priced after a free IT checkup", "See Shield plans");
 banner("banner-labs.jpg", "assets/img/photo-labs-band-960.jpg", "70% 50%", "Red Rose Labs", "Four assistants, side by side, live", "Claude, ChatGPT, Gemini and Copilot on your own work", "Book a live AI demo");
 banner("banner-studio.jpg", "assets/img/photo-estate-band-960.jpg", "60% 60%", "Red Rose Studio", "Websites, search listings and marketing for practices", "Connected with your IT and security services", "Talk to Red Rose Studio");
 
