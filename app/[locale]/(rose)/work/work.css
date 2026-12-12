@@ -1,0 +1,47 @@
+/* /work: the portfolio. Kit tokens and classes (rose-kit.css), on a tighter rhythm than the ported
+   pages: Ron wants no big white space, so these sections size to their content instead of a screen
+   each (--h: 0 cancels the kit's one-screen floor). main.work keeps every rule here scoped to this
+   page and outranks the kit's main > section rules whatever order the two stylesheets load in. */
+
+main.work > section { --h: 0; padding: var(--s-8) 0 0; }
+main.work > section:first-child { padding-top: calc(var(--nav) + var(--s-6)); }
+main.work > section:last-child { padding-bottom: var(--s-8); }
+@media (min-width: 1024px) {
+  main.work > section { padding-top: var(--s-9); }
+  main.work > section:first-child { padding-top: calc(var(--nav) + var(--s-8)); }
+}
+
+/* the intro: words on the left, our own before and after film on the right */
+main.work .work-intro > .grid { align-items: center; row-gap: var(--s-6); }
+.work-intro__copy { display: grid; gap: var(--s-4); align-content: start; }
+.work-intro__copy > .btn-row { margin-top: var(--s-2); }
+.work-film { display: grid; gap: var(--s-3); }
+.work-film > video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--r-lg);
+  background: var(--p-inv-bg); }
+.work-film > figcaption { font-size: var(--t-small); line-height: 1.5; color: var(--muted); max-width: 72ch; }
+
+/* the tiles: the desktop shot fills the frame, the phone shot rises from its bottom right corner */
+main.work .work-grid { row-gap: var(--s-8); }
+.work-tile { --tile-ratio: 16 / 10; }
+.work-shots { border: 1px solid var(--line); }
+.work-shots > .work-shots__phone {
+  position: absolute; right: 5%; bottom: 0; width: 21%; height: auto; aspect-ratio: 390 / 844;
+  object-fit: cover; object-position: top; border: 1px solid var(--line); border-bottom: 0;
+  border-radius: 14px 14px 0 0; box-shadow: 0 -10px 28px -14px rgb(26 3 6 / 0.4);
+}
+.work-tile > .work-ai { font-size: var(--t-small); color: var(--muted); margin-top: calc(-1 * var(--s-2)); }
+.work-links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+.work-links > .link { min-height: 24px; }
+
+/* a phone: one tile per row (the kit pairs small tiles side by side, too narrow for these) */
+@media (max-width: 639px) {
+  main.work .grid > .work-tile { grid-column: 1 / -1; }
+  main.work .work-grid { row-gap: var(--s-7); }
+}
+
+/* the close: one compact band, the same action as the top */
+.work-close__box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5);
+  padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
+.work-close__copy { display: grid; gap: var(--s-2); }
+.work-close__copy > h2 { font-size: var(--t-h3); line-height: 1.2; }
+@media (min-width: 1024px) { .work-close__box { padding: var(--s-7) var(--s-8); } }
