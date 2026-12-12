@@ -31,8 +31,8 @@ test.beforeEach(async ({ page }) => {
 
 test("renders the heading, the film and one tile per site", async ({ page }) => {
   await page.goto("/work");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Websites we built");
-  await expect(page).toHaveTitle("Websites we built | Red Rose Technologies");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Websites we build and look after");
+  await expect(page).toHaveTitle("Websites we build and look after | Red Rose Technologies");
   await expect(page.locator("#clients article.work-tile")).toHaveCount(WORK_SITES.filter((s) => s.kind === "client").length);
   await expect(page.locator("#own article.work-tile")).toHaveCount(WORK_SITES.filter((s) => s.kind === "own").length);
 
@@ -50,11 +50,13 @@ test("renders the heading, the film and one tile per site", async ({ page }) => 
   expect(await film.evaluate((v: HTMLVideoElement) => v.autoplay || !v.paused)).toBe(false);
   await expect(page.locator("#before-after figcaption")).toContainText("is AI-generated");
 
-  // JSON-LD lists the same sites.
+  // JSON-LD lists the same sites, and names us as creator only of the sites we built.
   const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
   const nodes = blocks.flatMap((b) => JSON.parse(b)["@graph"] ?? [JSON.parse(b)]);
   const list = nodes.find((n) => n["@type"] === "CollectionPage").mainEntity.itemListElement;
-  expect(list.map((i: { item: { url: string } }) => i.item.url)).toEqual(WORK_SITES.map((s) => s.url));
+  type Item = { item: { url: string; creator?: unknown } };
+  expect(list.map((i: Item) => i.item.url)).toEqual(WORK_SITES.map((s) => s.url));
+  expect(list.map((i: Item) => Boolean(i.item.creator))).toEqual(WORK_SITES.map((s) => s.role === "built"));
   expect(nodes.map((n) => n["@type"])).toContain("BreadcrumbList");
 });
 

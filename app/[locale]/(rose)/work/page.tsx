@@ -4,19 +4,24 @@
    the redesign's markup. */
 import type { Metadata } from "next";
 import { defaultLocale, type Locale } from "@/i18n/config";
-import { localeAlternates, localeUrl } from "@/lib/metadata";
+import { localeAlternates, localeUrl, pageOpenGraph } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site-config";
 import { chromeAroundMain, withSiteKeys } from "@/lib/rose-page";
 import credits from "@/content/rose/credits.html";
 import { BEFORE_AFTER, WORK_SITES, shot, type WorkSite } from "@/content/work/sites";
 import "./work.css";
 
-const TITLE = "Websites we built";
+const TITLE = "Websites we build and look after";
 const DESCRIPTION =
-  "Live websites Red Rose Studio built for clients and for our own brands, with desktop and phone screenshots and a link to each real site.";
+  "Live websites Red Rose Studio built or looks after each month, for clients and our own brands, with desktop and phone screenshots and links.";
 
 export async function generateMetadata({ params }: { params: { locale: Locale } }): Promise<Metadata> {
-  return { title: TITLE, description: DESCRIPTION, alternates: localeAlternates("/work", params.locale) };
+  return {
+    title: TITLE,
+    description: DESCRIPTION,
+    openGraph: pageOpenGraph({ title: `${TITLE}: Red Rose Studio`, description: DESCRIPTION }),
+    alternates: localeAlternates("/work", params.locale),
+  };
 }
 
 const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
@@ -96,7 +101,8 @@ function schema() {
           itemListElement: WORK_SITES.map((s, i) => ({
             "@type": "ListItem",
             position: i + 1,
-            item: { "@type": "WebSite", name: s.name, url: s.url, creator: org },
+            // creator only where we built the site; a site we look after names no maker
+            item: { "@type": "WebSite", name: s.name, url: s.url, ...(s.role === "built" ? { creator: org } : {}) },
           })),
         },
       },
@@ -125,7 +131,8 @@ export default function WorkPage() {
               <h1 id="work-h">{TITLE}</h1>
               <p className="t-lead">
                 {count(WORK_SITES.length).replace(/^./, (c) => c.toUpperCase())} live sites: {count(clients.length)} for
-                clients and {count(own.length)} for brands Ron Rose founded. Every link opens the real site.
+                clients and {count(own.length)} for brands Ron Rose founded. Each one says whether we built it or look
+                after it each month, and every link opens the real site.
               </p>
               <div className="btn-row">
                 <a className="btn btn--primary" href="/contact">
@@ -162,7 +169,7 @@ export default function WorkPage() {
           <div className="wrap">
             <div className="section-head">
               <h2 id="clients-h">Client sites</h2>
-              <p>Built for small businesses and medical practices. Each one is live today.</p>
+              <p>For small businesses, medical practices and health planning councils. Each one is live today.</p>
             </div>
             <div className="grid work-grid">
               {clients.map((site) => (
