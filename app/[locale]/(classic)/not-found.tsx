@@ -1,8 +1,9 @@
 import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "lucide-react";
+import SpotTheHackEmbed from "@/components/SpotTheHackEmbed";
 import { PRIMARY_CTA_LABEL } from "@/lib/site-config";
 
-/** The branded 404, rendered inside the locale layout (nav, footer, skip link). */
+/** The branded 404, rendered inside the locale layout (nav, footer, skip link), with the security game. */
 export default function NotFound() {
   return (
     <section className="section-padding">
@@ -29,6 +30,9 @@ export default function NotFound() {
             Go to the homepage
           </Link>
         </div>
+      </div>
+      <div className="container-site">
+        <SpotTheHackEmbed />
       </div>
     </section>
   );

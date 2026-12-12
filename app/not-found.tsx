@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SpotTheHackEmbed from "@/components/SpotTheHackEmbed";
 import { PRIMARY_CTA_LABEL } from "@/lib/site-config";
 
 /**
@@ -12,6 +13,9 @@ import { PRIMARY_CTA_LABEL } from "@/lib/site-config";
  * download the classic nav, footer and chat scripts and carry the classic 404
  * markup, and that cost the redesign its Lighthouse speed score.
  * In-locale 404s still use app/[locale]/(classic)/not-found.tsx.
+ *
+ * Both 404s carry the "Can you spot the hack?" game (components/SpotTheHackEmbed.tsx),
+ * framed and lazy, so the game's code never ships with other pages.
  */
 export const metadata: Metadata = {
   title: "Page not found",
@@ -19,9 +23,10 @@ export const metadata: Metadata = {
 };
 
 const CSS = `
-  .nf { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 48px 24px;
+  .nf { margin: 0; padding: 48px 24px 64px;
         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1b1b1f; background: #fbfaf8; }
-  .nf main { max-width: 36rem; text-align: center; }
+  .nf main { max-width: 1180px; margin: 0 auto; text-align: center; }
+  .nf .nf-intro { max-width: 36rem; margin: 0 auto; padding-top: 8vh; }
   .nf .nf-mark { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 600; margin-bottom: 40px; }
   .nf .nf-code { margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8b1a1a; }
   .nf h1 { margin: 0 0 16px; font-size: clamp(30px, 5vw, 36px); line-height: 1.15; text-wrap: balance; }
@@ -42,22 +47,25 @@ export default function RootNotFound() {
       <body className="nf">
         <style dangerouslySetInnerHTML={{ __html: CSS }} />
         <main id="main">
-          <a className="nf-mark" href="/">
-            {/* eslint-disable-next-line @next/next/no-img-element -- a plain server-rendered 404 */}
-            <img src="/img/logo-72.png" alt="" width={36} height={36} />
-            Red Rose Technologies
-          </a>
-          <p className="nf-code">404</p>
-          <h1>We could not find that page</h1>
-          <p className="nf-lede">The link may be out of date, or the address may have a typo.</p>
-          <div className="nf-row">
-            <a className="nf-btn nf-primary" href="/contact">
-              {PRIMARY_CTA_LABEL}
+          <div className="nf-intro">
+            <a className="nf-mark" href="/">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a plain server-rendered 404 */}
+              <img src="/img/logo-72.png" alt="" width={36} height={36} />
+              Red Rose Technologies
             </a>
-            <a className="nf-btn nf-secondary" href="/">
-              Go to the homepage
-            </a>
+            <p className="nf-code">404</p>
+            <h1>We could not find that page</h1>
+            <p className="nf-lede">The link may be out of date, or the address may have a typo.</p>
+            <div className="nf-row">
+              <a className="nf-btn nf-primary" href="/contact">
+                {PRIMARY_CTA_LABEL}
+              </a>
+              <a className="nf-btn nf-secondary" href="/">
+                Go to the homepage
+              </a>
+            </div>
           </div>
+          <SpotTheHackEmbed />
         </main>
       </body>
     </html>

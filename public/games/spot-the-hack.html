@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can You Spot the Hack?</title>
+<meta name="description" content="Real scams land on a phone. Trust it or flag it, learn the tell, and see what our team fixes if it already happened. From Red Rose Technologies.">
+<link rel="canonical" href="https://www.redrosetechnologies.com/games/spot-the-hack.html">
+<link rel="icon" href="/favicon.ico">
+<style>
+/* VOICE: arcade urgency with a calm teacher underneath
+   IDEA: a phone in your hand that keeps buzzing with real attacks
+   PICTURE: the phone itself, live messages landing on its screen
+   COLOUR and TYPE: deep plum night, alarm red, lilac support; system sans, 800 for headings (the site CSP serves fonts from this site only)
+   LAYOUT: modest title, then the phone as the whole stage, controls under thumb */
+:root{color-scheme:light dark;--bg:light-dark(#f6f2fb,#170d26);--ink:light-dark(#1d1229,#f4eefb);--soft:light-dark(#5d4f70,#b9a9d1);--red:#c8202d;--red-ink:light-dark(#c8202d,#ff6b73);--lil:light-dark(#e6dcf5,#2a1a42);--card:light-dark(#ffffff,#22143a);--ok:light-dark(#1f7a56,#5fd3a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red-ink);outline-offset:2px}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;justify-content:space-between;max-width:1100px;margin:0 auto}
+.top h1{font-size:clamp(32px,6vw,52px)}
+.top h1 span{color:var(--red-ink)}
+.top p{margin:6px 0 0;color:var(--soft);max-width:52ch}
+.brand{font-size:13px;color:var(--soft)}
+</style>
+<header class="band" style="padding-bottom:0">
+  <div class="top">
+    <div>
+      <h1>Can you spot <span>the hack?</span></h1>
+      <p>Real attacks land on this phone. Decide fast: trust it, or flag it. Every answer teaches you the tell.</p>
+    </div>
+    <div class="brand">Got Hacked? We Fix. Powered by Red Rose Technologies</div>
+  </div>
+</header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px;max-width:1100px;margin:0 auto;align-items:start}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.phone{margin:0 auto;width:min(100%,380px);background:#0b0612;border-radius:44px;padding:14px;box-shadow:0 30px 60px -30px rgba(40,10,70,.55),inset 0 0 0 2px #3a2a55}
+.screen{background:linear-gradient(180deg,#2a1747,#140a24);border-radius:32px;min-height:560px;padding:18px 16px 16px;color:#f4eefb;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.notch{width:110px;height:26px;background:#0b0612;border-radius:0 0 16px 16px;margin:-18px auto 10px}
+.status{display:flex;justify-content:space-between;font-size:13px;color:#c9b8e6;margin-bottom:12px}
+.status b{color:#fff;font-weight:600}
+.view{flex:1;display:flex;flex-direction:column;gap:12px}
+.msg{background:#f4eefb;color:#1d1229;border-radius:20px;padding:14px 16px;animation:land .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes land{from{transform:translateY(-24px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.from{display:flex;gap:10px;align-items:center;font-size:13px;color:#5d4f70;margin-bottom:6px}
+.ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-family:inherit;color:#fff;flex:none}
+.body{font-size:16px;line-height:1.45}
+.body a{color:#2a5bd7;word-break:break-all}
+.q{font-size:14px;color:#c9b8e6;text-align:center;margin-top:auto}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{min-height:52px;border:0;border-radius:16px;font-weight:600;font-size:16px}
+.trust{background:#e6dcf5;color:#2a1a42}
+.flag{background:var(--red);color:#fff}
+.verdict{border-radius:18px;padding:14px 16px;animation:land .4s ease}
+.verdict h3{font-size:20px;margin-bottom:6px}
+.v-good{background:#163a2d;border:1px solid #2f7a5a}
+.v-bad{background:#4a0f1a;border:1px solid var(--red)}
+.verdict ul{margin:6px 0 8px;padding-left:18px;font-size:14px}
+.verdict p{margin:0;font-size:14px;color:#e8def6}
+.next{background:#fff;color:#1d1229}
+.meter{height:6px;background:#3a2a55;border-radius:3px;overflow:hidden;margin-bottom:12px}
+.meter i{display:block;height:100%;background:var(--red);width:0;transition:width .4s}
+.modes{display:grid;gap:10px}
+.mode{display:flex;gap:12px;align-items:center;text-align:left;background:#f4eefb;color:#1d1229;border:0;border-radius:18px;padding:12px 14px;min-height:64px}
+.mode b{display:block;font-family:inherit;font-size:16px}
+.mode small{color:#5d4f70;font-size:13px}
+.big{font-family:inherit;font-weight:800;font-size:clamp(44px,12vw,64px);line-height:1;text-align:center}
+.risk{text-align:center;font-weight:600;letter-spacing:.02em}
+a.btn{display:grid;place-items:center;text-decoration:none}
+.sos{background:#c8202d;color:#fff}
+.sos b{color:#fff}
+.sos small{color:#ffe3e5}
+.verdict .svcline{margin:10px 0 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.25);color:#f4eefb}
+.verdict .svcline a{color:#ffd1d5;font-weight:600}
+</style>
+<main class="band">
+  <div class="stage">
+    <div class="phone" aria-live="polite">
+      <div class="screen">
+        <div class="notch"></div>
+        <div class="status"><span id="clock">9:41</span><b id="score">Score 0</b><span id="count"></span></div>
+        <div class="meter"><i id="bar"></i></div>
+        <div class="view" id="view"></div>
+      </div>
+    </div>
+
+    <aside id="side"></aside>
+  </div>
+</main>
+
+<style>
+.panel{background:var(--card);border-radius:22px;padding:20px;border:1px solid var(--lil)}
+.panel h2{font-size:24px;margin-bottom:8px}
+.panel p{margin:0 0 12px;color:var(--soft)}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tips li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.tips li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--red);margin-top:7px}
+label{display:block;font-size:14px;font-weight:500;margin:10px 0 4px}
+input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--lil);background:var(--bg);color:var(--ink);min-height:48px}
+.cta{width:100%;margin-top:12px;min-height:52px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:600}
+.ghost{width:100%;margin-top:10px;min-height:48px;border-radius:14px;background:transparent;border:1px solid var(--soft);color:var(--ink);font-weight:600}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.err{color:var(--red-ink);font-size:13px;min-height:18px}
+.done{color:var(--ok);font-weight:600}
+.hot{font-family:inherit;font-size:22px;color:var(--ink);text-decoration:none}
+a.cta,a.ghost{display:grid;place-items:center;text-decoration:none;text-align:center}
+a.ghost{color:var(--ink)}
+.svc{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:12px}
+.svc b{display:block;font-family:inherit;font-size:16px}
+.svc span{font-size:14px;color:var(--soft)}
+.fixnow{border:2px solid var(--red-ink);border-radius:18px;padding:16px;margin-bottom:16px}
+.fixnow h3{font-size:20px;margin-bottom:6px}
+.fixnow p{margin:0 0 8px;color:var(--ink)}
+</style>
+
+<style>
+footer{text-align:center;color:var(--soft);font-size:13px}
+</style>
+<footer class="band">Scenarios are composites of common scams, not real messages. Never share codes, passwords or payment details with anyone who contacts you first.</footer>
+
+<script>
+{
+const SERVICES={
+account:{name:'Hacked account recovery',line:'Email, social media, gaming or bank login taken over? We help you get back in, sign the attacker out and lock it down.'},
+device:{name:'Compromised computer or phone',line:'Scary pop-ups, a stranger with remote access, or a file you should not have opened? We clean it up and check what was touched.'},
+scam:{name:'Scam response',line:'Sent money, gift cards or a wire to a scammer? Call fast. We walk you through the bank, card company and fraud reports, and close the door they used.'},
+sim:{name:'SIM swap recovery',line:'Phone stuck on SOS while your accounts change? We help you get your number back and secure everything tied to it.'},
+identity:{name:'Identity theft help',line:'Credit or accounts opened in your name? We help you freeze your credit at all three bureaus, file your report at IdentityTheft.gov and lock down every account.'},
+business:{name:'Business email and payment fraud',line:'Fake invoice, changed bank details or a hacked office mailbox? We contain it, find how they got in and help you report it.'}
+};
+const SVC={family:['scam','identity','device',null,'scam'],everyday:['scam','sim','scam',null,'scam','identity'],genz:['account','device','account','account',null],biz:['business','device','scam',null,'business']};
+const BOOK='https://ro.am/ronrose/meeting';
+const ICON={bank:['B','#1f5fbf'],sms:['!','#6b4bd8'],call:['C','#1f7a56'],mail:['@','#b8402c'],app:['A','#d0622a'],game:['G','#5a3fb0'],pc:['W','#2b6fd6']};
+const MODES={
+family:{name:'Family',sub:'For parents and grandparents',items:[
+{k:'call',f:'Incoming call. Unknown number',t:'"Grandma, it\'s me. I\'m in trouble and I\'m in jail. Please don\'t tell Mom. I need $3,000 in gift cards today."',a:'scam',why:['Panic plus a secret','Gift cards as payment','Voices can be cloned with AI from a short clip'],fix:'Hang up and call your grandchild on the number you already have. Set a family code word tonight.'},
+{k:'sms',f:'Text from "Medicare"',t:'Your benefits will be suspended today. Verify your Social Security number at <a>medicare-benefits-help.com</a>',a:'scam',why:['Medicare does not text for your SSN','A threat with a deadline','Look-alike web address'],fix:'Delete it. If worried, call the number on your Medicare card.'},
+{k:'pc',f:'Pop-up on your computer',t:'MICROSOFT WARNING. Your computer is infected. Do not turn it off. Call support now at 1-888-555-0142.',a:'scam',why:['Real warnings never list a phone number','Scare tactics in capitals','"Do not turn it off" keeps you trapped'],fix:'Close the browser, or hold the power button. Never call the number.'},
+{k:'app',f:'Notification inside your pharmacy app',t:'Your prescription is ready for pickup at your usual store.',a:'safe',why:['Arrived inside the app you installed','No link, no request for info, no payment'],fix:'This one is fine. Safe messages tell you something; they do not ask for anything.'},
+{k:'sms',f:'Text from "USPS"',t:'Your package is held at our facility. Pay the $1.99 redelivery fee: <a>usps-redeliver.top</a>',a:'scam',why:['USPS does not text for fees','Strange ending: .top','Tiny fee to grab your card number'],fix:'Track packages only on usps.com, typed in yourself.'}]},
+everyday:{name:'Everyday',sub:'Banking, phones and payment apps',items:[
+{k:'bank',f:'Text, then a call from "your bank"',t:'"Did you try a $892 Zelle payment? Reply NO." Then a call: "Fraud team here. Read me the code we just texted to cancel it."',a:'scam',why:['Real banks never ask you to read them a code','The text and call are a two-step setup','Rushing you before you think'],fix:'Hang up. Call the number on the back of your card.'},
+{k:'sms',f:'At home, your phone suddenly says SOS only',t:'Minutes later, an email: "Your Gmail recovery phone number was changed." Probably just a tower glitch?',a:'scam',why:['Losing signal plus account changes is a SIM swap','Someone moved your number to their phone','Every text code now goes to them'],fix:'Call your carrier from another phone right away. Ask for a port-out PIN on your account.'},
+{k:'app',f:'Payment app',t:'"Oops! I sent you $400 by mistake. Can you send it back please?" The $400 shows as received.',a:'scam',why:['The incoming money is often from a stolen card','It gets pulled back later, and yours is gone'],fix:'Do not send it back yourself. Ask the app to reverse it.'},
+{k:'app',f:'Google prompt on your phone',t:'"Are you trying to sign in on a Mac in Bradenton?" You just logged in on your own laptop 10 seconds ago.',a:'safe',why:['You started the login','The device and place match you'],fix:'Tap yes. If you ever get one you did not start, tap no and change your password.'},
+{k:'sms',f:'Sticker on a parking meter',t:'"Pay faster! Scan this QR code to pay for parking." The QR sticker sits over the meter\'s printed instructions.',a:'scam',why:['Stickers on top of official signs','Leads to a fake payment page'],fix:'Use the city\'s official parking app, or pay at the meter.'},
+{k:'mail',f:'Email from a credit card company',t:'"Welcome! Your new Platinum card ships in 5 to 7 days." You never applied for a new card.',a:'scam',why:['Someone opened credit in your name','Your Social Security number and birthday are probably already out there','The first new account is rarely the only one'],fix:'Call the card company on the number from its real website and report fraud. Freeze your credit at Equifax, Experian and TransUnion, then file a report at IdentityTheft.gov.'}]},
+genz:{name:'Gen Z',sub:'Discord, gaming and creator life',items:[
+{k:'game',f:'Discord DM from a friend',t:'"yo free Nitro for a year, just log in here 👉 <a>discord-gifts.gg/claim</a>"',a:'scam',why:['Your friend\'s account was probably hijacked','The link copies the Discord login','Free premium is the oldest bait'],fix:'Do not click. Message your friend another way so they know.'},
+{k:'mail',f:'Email: "Brand partnership"',t:'Love your content! Paid collab, $1,500. Contract attached: <b>Brand_Deal_Contract.zip</b>',a:'scam',why:['A zipped "contract" is often malware','It steals saved passwords and session cookies','Too good, too fast'],fix:'Never open zipped files from strangers. Real brands send a PDF or a signing link.'},
+{k:'app',f:'Instagram DM from "Meta Support"',t:'Your account violates copyright and will be deleted in 24 hours. Appeal here: <a>meta-appeal-center.com</a>',a:'scam',why:['Meta does not DM you about violations','A 24-hour countdown','Not a meta.com address'],fix:'Check Settings, then Account Status, inside the app.'},
+{k:'game',f:'Skin trading site',t:'A trade site opens a "Sign in through Steam" window. The window has no address bar you can click.',a:'scam',why:['Fake pop-up window drawn by the page','Steals your login and your inventory'],fix:'Only sign in on steamcommunity.com in a real tab you typed.'},
+{k:'sms',f:'Text from Snapchat',t:'Your Snapchat code is 482911. You just tapped "send code" yourself.',a:'safe',why:['You asked for it seconds ago','Nobody is asking you to share it'],fix:'Use it. Never read a code to anyone, ever.'}]},
+biz:{name:'Front desk',sub:'For dental and medical offices',items:[
+{k:'mail',f:'Email from a regular supplier',t:'We have changed banks. Please update our payment details before paying invoice #4471 this week.',a:'scam',why:['The number one way offices lose money','The email account may be hacked, or a look-alike'],fix:'Call the supplier on the number you already have on file. Never the one in the email.'},
+{k:'call',f:'Call from "Microsoft IT"',t:'"Your office license expires today. I need you to install a remote support tool so I can renew it."',a:'scam',why:['Microsoft does not cold-call','Remote access hands over every patient record'],fix:'Hang up and call your own IT provider.'},
+{k:'mail',f:'Email from the doctor\'s personal Gmail',t:'In back-to-back meetings. Please buy five $200 Apple gift cards for staff and text me the codes. Keep it a surprise.',a:'scam',why:['Gift cards plus secrecy','Personal email, not the office one','The doctor is "unreachable"'],fix:'Walk over or call the doctor directly.'},
+{k:'call',f:'Patient on the phone',t:'A patient asks to confirm her appointment time. You check her name and date of birth the normal way, and they match.',a:'safe',why:['They called you about their own visit','You followed your normal check'],fix:'Fine. Your normal check is what keeps this safe.'},
+{k:'call',f:'Voicemail that sounds exactly like the owner',t:'"Hey, it\'s me. Approve that wire to the new lab today, it\'s urgent. I\'m boarding a flight."',a:'scam',why:['AI can clone a voice from one video','Urgent money plus no way to reach them'],fix:'Money changes need a call back on a known number, every time.'}]}
+};
+const $=id=>document.getElementById(id);
+const v=$('view'),side=$('side');
+let mode,i,score,picks;
+const N=()=>MODES[mode].items.length,SK=()=>SVC[mode][i];
+const PHONE='<a class="hot" href="tel:+19412064709">941-206-4709</a>';
+function fixPanel(k){
+  const f=k&&SERVICES[k];
+  return `<div class="panel" style="margin-top:16px">${f?`<div class="fixnow"><h3>${f.name}: we fix this</h3><p>${f.line}</p><p>Call or text ${PHONE}</p></div>`:''}<h2>Hacked, compromised or scammed?</h2><p>Our team takes care of it. A real person handles every account, identity and money step.</p><ul class="svc">${Object.entries(SERVICES).filter(([x])=>x!==k).map(([,s])=>`<li><b>${s.name}</b><span>${s.line}</span></li>`).join('')}</ul><a class="cta" href="tel:+19412064709">Call or text 941-206-4709</a><a class="ghost" href="${BOOK}" target="_blank" rel="noopener">Book a complimentary hack check</a></div>`;
+}
+function help(){
+  $('count').textContent='';$('bar').style.width='0';
+  v.innerHTML=`<div class="msg"><div class="from"><span class="ico" style="background:#c8202d">!</span>Got Hacked? We Fix</div><div class="body"><b>Hacked or scammed right now?</b> Stop. Do not pay anyone and do not share any codes. Call or text us, and a member of our team will walk you through the next steps.</div></div><div class="btns"><a class="btn flag" href="tel:+19412064709">Call now</a><a class="btn trust" href="sms:+19412064709">Text us</a></div><button class="btn next" id="back">Back to the game</button>`;
+  $('back').onclick=home;side.innerHTML=fixPanel();$('back').focus();
+}
+const esc=s=>s;
+const card=(it)=>{const [l,c]=ICON[it.k];return `<div class="msg"><div class="from"><span class="ico" style="background:${c}">${l}</span>${it.f}</div><div class="body">${it.t}</div></div>`};
+function home(){
+  $('score').textContent='Score 0';$('count').textContent='';$('bar').style.width='0';
+  v.innerHTML=`<div class="msg"><div class="from"><span class="ico" style="background:#c8202d">?</span>Got Hacked? We Fix</div><div class="body"><b>Pick your player.</b> Real-world messages, one at a time. One wrong tap is all a hacker needs.</div></div><div class="modes">${Object.entries(MODES).map(([k,m])=>`<button class="mode" data-m="${k}"><span class="ico" style="background:#2a1a42">${m.name[0]}</span><span><b>${m.name}</b><small>${m.sub}</small></span></button>`).join('')}<button class="mode sos" id="sos"><span class="ico" style="background:#4a0f1a">!</span><span><b>Hacked or scammed right now?</b><small>See what our team fixes</small></span></button></div>`;
+  v.querySelectorAll('.mode[data-m]').forEach(b=>b.onclick=()=>start(b.dataset.m));$('sos').onclick=help;
+  side.innerHTML=`<div class="panel"><h2>How it works</h2><p>Each message is based on a scam hitting real people right now.</p><ul class="tips"><li>Tap <b>Trust it</b> if it is safe.</li><li>Tap <b>Red flag</b> if it is an attack.</li><li>See the tells, learn the fix, get your risk score.</li></ul><p class="note" style="margin-top:14px">Send it to the family group chat. See who taps the wrong button.</p></div>${fixPanel()}`;
+}
+function start(m){mode=m;i=0;score=0;picks=[];ask();}
+function ask(){
+  const it=MODES[mode].items[i];
+  $('count').textContent=`${i+1} of ${N()}`;$('bar').style.width=(i/N()*100)+'%';
+  v.innerHTML=card(it)+`<div class="q">Trust it, or red flag?</div><div class="btns"><button class="btn trust" data-a="safe">Trust it</button><button class="btn flag" data-a="scam">Red flag</button></div>`;
+  v.querySelectorAll('.btn').forEach(b=>b.onclick=()=>answer(b.dataset.a));
+}
+function answer(a){
+  const it=MODES[mode].items[i],ok=a===it.a;if(ok)score++;picks.push(ok);
+  $('score').textContent='Score '+score;$('bar').style.width=((i+1)/N()*100)+'%';
+  const head=ok?(it.a==='scam'?'Caught it.':'Right, that one is safe.'):(it.a==='scam'?'You just got hacked.':'That one was actually safe.');
+  v.innerHTML=card(it)+`<div class="verdict ${ok?'v-good':'v-bad'}"><h3>${head}</h3><ul>${it.why.map(w=>`<li>${w}</li>`).join('')}</ul><p><b>Do this:</b> ${it.fix}</p>${SK()?`<p class="svcline">${ok?'If one of these ever gets you':'If this happens to you for real'}, we can help. <b>${SERVICES[SK()].name}</b> is one of the things our team handles. <a href="tel:+19412064709">Call or text 941-206-4709</a></p>`:''}</div><button class="btn next" id="nx">${i<N()-1?'Next message':'See my risk score'}</button>`;
+  if(SK())side.innerHTML=fixPanel(SK());
+  $('nx').onclick=()=>{i++;i<N()?ask():end();};$('nx').focus();
+}
+function end(){
+  const lvl=score===N()?['LOW','You are hard to fool. Keep the family code word going.']:score>=N()-1?['MEDIUM','One slip is all an attacker needs.']:['HIGH','A real scammer would have gotten in. Let\'s fix that.'];
+  v.innerHTML=`<div class="msg" style="text-align:center"><div class="from" style="justify-content:center">Your result: ${MODES[mode].name}</div><div class="big">${score}/${N()}</div><div class="risk" style="color:${score===N()?'#1f7a56':'#c41f2c'}">Hack risk: ${lvl[0]}</div><div class="body" style="margin-top:8px">${lvl[1]}</div></div><div class="btns"><button class="btn trust" id="again">Play again</button><button class="btn flag" id="other">Try another</button></div>`;
+  $('again').onclick=()=>start(mode);$('other').onclick=home;
+  side.innerHTML=`<div class="panel"><h2>Get your complimentary family hack check</h2><p>15 minutes. We check if your emails and passwords are in known breaches and lock down your phone carrier.</p><a class="cta" href="${BOOK}" target="_blank" rel="noopener">Book my complimentary check</a><a class="ghost" href="tel:+19412064709">Call 941-206-4709</a><a class="ghost" href="sms:+19412064709">Text 941-206-4709</a><button class="ghost" id="share">Challenge my family</button><div class="note" id="sh" aria-live="polite"></div></div>${fixPanel()}`;
+  $('share').onclick=async()=>{const t=`I scored ${score}/${N()} on "Can You Spot the Hack?" Hack risk: ${lvl[0]}. Bet you can't beat me. https://www.redrosetechnologies.com/games/spot-the-hack.html`;try{await navigator.clipboard.writeText(t);$('sh').textContent='Copied. Paste it in the family chat.'}catch(e){$('sh').textContent=t}};
+}
+const tick=()=>{const d=new Date();$('clock').textContent=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/,'')};tick();setInterval(tick,30000);
+home();
+}
+</script>
+<script>
+// Embedded on the site's 404 page: match its light theme and report the game's height,
+// so the frame grows with the content instead of scrolling inside itself.
+if (window.parent !== window) {
+  document.documentElement.dataset.theme = 'light';
+  const sendHeight = () => window.parent.postMessage({ type: 'spot-the-hack:height', h: Math.ceil(document.documentElement.scrollHeight) }, location.origin);
+  new ResizeObserver(sendHeight).observe(document.body);
+  addEventListener('load', sendHeight);
+  sendHeight();
+}
+</script>
+</body>
+</html>
