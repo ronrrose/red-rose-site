@@ -4,14 +4,14 @@ import fixture from "./fixtures/scan-result.json";
 
 /**
  * Rose Standard Gate 1: zero serious or critical axe violations, and no
- * sideways scroll, on every key template at 1440 and 390. The kit's list
- * included /accessibility, which this site does not have yet.
+ * sideways scroll, on every key template at 1440 and 390, including the
+ * accessibility statement the kit's list asks for.
  *
  * The scan and report APIs are intercepted with a fixed result, so the
  * results, lead form and quiz states are tested without touching the network.
  */
 
-const PAGES = ["/", "/managed-it", "/studio", "/ai-clinics", "/credits", "/about", "/contact", "/privacy", "/dental", "/free-security-check", "/security-reviews"];
+const PAGES = ["/", "/managed-it", "/studio", "/ai-clinics", "/credits", "/accessibility", "/about", "/contact", "/privacy", "/dental", "/free-security-check", "/security-reviews"];
 
 /**
  * Below-the-fold sections fade in on scroll (components/Reveal.tsx) and sit
