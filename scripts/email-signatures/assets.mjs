@@ -145,7 +145,7 @@ const banner = (name, photo, pos, kicker, head, sub, cta) =>
     { jpg: true },
   );
 
-banner("banner-shield.jpg", "assets/img/photo-shield-hero-a-960.jpg", "55% 50%", "Red Rose Shield", "Managed IT and security for medical and dental practices", "Priced after a free IT checkup", "See Shield plans");
+banner("banner-shield.jpg", "assets/img/photo-shield-hero-a-960.jpg", "55% 50%", "Red Rose Shield", "Managed IT and security for medical and dental practices", "Priced after a complimentary IT checkup", "See Shield plans");
 banner("banner-labs.jpg", "assets/img/photo-labs-band-960.jpg", "70% 50%", "Red Rose Labs", "Four assistants, side by side, live", "Claude, ChatGPT, Gemini and Copilot on your own work", "Book a live AI demo");
 banner("banner-studio.jpg", "assets/img/photo-estate-band-960.jpg", "60% 60%", "Red Rose Studio", "Websites, search listings and marketing for practices", "Connected with your IT and security services", "Talk to Red Rose Studio");
 
@@ -175,7 +175,7 @@ shoot(
 <div class="k t">From a client</div>
 <div class="d" style="font-size:17px;line-height:22px;font-weight:700;color:#fff;margin-top:6px;max-width:470px;">&ldquo;Ron looked at what we were spending and found $75,000 a year in savings.&rdquo;</div>
 <div class="t" style="font-size:11.5px;line-height:16px;color:${color.cardMuted};margin-top:6px;">Dr. Yudancy Gangi, DMD, Gangi Dental Care, Bradenton. One client's reported result.</div>
-<div class="c t" style="margin-top:9px;">Book a free IT checkup&nbsp;&rarr;</div>
+<div class="c t" style="margin-top:9px;">Book a complimentary IT checkup&nbsp;&rarr;</div>
 <img class="crest" src="${img("img/shield-crest-h112.png")}" style="height:56px;top:47px;right:24px;"></div>`,
     bannerCss,
   ),

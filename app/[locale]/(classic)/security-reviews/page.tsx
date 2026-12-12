@@ -109,7 +109,7 @@ export default function SecurityReviewsPage() {
           <p className="mt-5 text-sm text-secondary">
             Not ready to talk?{" "}
             <Link href="/free-security-check" className={textLink}>
-              Run the free 2-minute security check
+              Run the complimentary 2-minute security check
             </Link>
           </p>
         </div>
@@ -185,7 +185,7 @@ export default function SecurityReviewsPage() {
             id="packages-heading"
             eyebrow="Packages"
             title="Three ways to start"
-            intro="Every package is scoped and priced after a free review call, because it depends on what you need checked."
+            intro="Every package is scoped and priced after a complimentary review call, because it depends on what you need checked."
           />
           <ul className="grid gap-6 md:grid-cols-3">
             {PACKAGES.map((p) => (
@@ -234,7 +234,7 @@ export default function SecurityReviewsPage() {
               Find the gaps before someone else does
             </h2>
             <p className="mx-auto mb-8 max-w-2xl text-lg text-secondary [text-wrap:pretty]">
-              Start with a free review call. We will talk through what you run, agree what is in scope and send you a plan.
+              Start with a complimentary review call. We will talk through what you run, agree what is in scope and send you a plan.
             </p>
             <BookButton />
             <p className="mt-5 text-sm text-secondary">

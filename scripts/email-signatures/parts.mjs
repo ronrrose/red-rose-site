@@ -125,7 +125,7 @@ export function bookingButtonRon(onDark = false) {
   return button(company.booking, "Book a 30-min strategy call", onDark ? { bg: color.white, fg: color.ink } : {});
 }
 export function bookingButtonTeam(onDark = false) {
-  return button(tagged("/contact", "book-checkup"), "Book a free IT checkup", onDark ? { bg: color.white, fg: color.ink } : {});
+  return button(tagged("/contact", "book-checkup"), "Book a complimentary IT checkup", onDark ? { bg: color.white, fg: color.ink } : {});
 }
 function booking(sender, onDark = false) {
   return slot(
@@ -464,7 +464,7 @@ export function signatureInfoReply() {
       `${link(company.phoneHref, company.phone, `color:${ink};`)}${SEP}`,
     )} ${nowrap(`${link(`mailto:${company.info}`, company.info, `color:${ink};`)}${SEP}`)} ${nowrap(link(tagged("/", "info-reply-web"), company.web, `color:${ink};`))}<br>${nowrap(
       `${company.hoursShort}${SEP}`,
-    )} ${nowrap(link(tagged("/contact", "info-reply-checkup"), "Book a free IT checkup&nbsp;&rarr;", `color:${color.red};font-weight:700;`))}</td></tr>`,
+    )} ${nowrap(link(tagged("/contact", "info-reply-checkup"), "Book a complimentary IT checkup&nbsp;&rarr;", `color:${color.red};font-weight:700;`))}</td></tr>`,
     "max-width:600px;",
   );
 }

@@ -95,9 +95,9 @@ export type ReportInput = {
 
 export async function buildReportPdf(input: ReportInput): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
-  doc.setTitle(toWinAnsi(`Free Practice Security Check: ${input.scan.host}`));
+  doc.setTitle(toWinAnsi(`Complimentary Practice Security Check: ${input.scan.host}`));
   doc.setAuthor("Red Rose Technologies LLC");
-  doc.setCreator("Red Rose Technologies Free Practice Security Check");
+  doc.setCreator("Red Rose Technologies Complimentary Practice Security Check");
   doc.setProducer("pdf-lib");
   const ctx: Ctx = {
     doc,
@@ -109,7 +109,7 @@ export async function buildReportPdf(input: ReportInput): Promise<Uint8Array> {
   const { scan } = input;
 
   text(ctx, "Red Rose Technologies", { size: 11, bold: true, color: BRAND, gap: 2 });
-  text(ctx, "Free Practice Security Check", { size: 20, bold: true, gap: 6 });
+  text(ctx, "Complimentary Practice Security Check", { size: 20, bold: true, gap: 6 });
   text(ctx, `Website: ${scan.host}`, { size: 11, gap: 0 });
   text(ctx, `Practice: ${input.practice}`, { size: 11, gap: 0 });
   text(ctx, `Prepared for: ${input.preparedFor}`, { size: 11, gap: 0 });
@@ -161,7 +161,7 @@ export async function buildReportPdf(input: ReportInput): Promise<Uint8Array> {
 
   rule(ctx);
   text(ctx, "Next step", { size: 14, bold: true, gap: 6 });
-  text(ctx, `Book a free 30-minute review of your results: ${BOOKING_URL}`, { gap: 2 });
+  text(ctx, `Book a complimentary 30-minute review of your results: ${BOOKING_URL}`, { gap: 2 });
   text(ctx, `Or call us at ${PHONE_DISPLAY}.`, { gap: 6 });
   for (const o of OFFERS) {
     text(ctx, o.name, { size: 10.5, bold: true, gap: 0 });

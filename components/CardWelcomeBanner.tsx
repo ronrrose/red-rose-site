@@ -47,7 +47,7 @@ export default function CardWelcomeBanner() {
       <div className="flex items-start gap-3 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-bg)] px-4 py-3 sm:items-center">
         <Handshake className="mt-0.5 h-5 w-5 shrink-0 text-accent sm:mt-0" aria-hidden="true" />
         <p className="text-sm font-medium text-ink">
-          Great to meet you. Book your free IT checkup below, or call{" "}
+          Great to meet you. Book your complimentary IT checkup below, or call{" "}
           <a href={PHONE_HREF} className="text-accent font-semibold hover:underline whitespace-nowrap">
             {PHONE_DISPLAY}
           </a>

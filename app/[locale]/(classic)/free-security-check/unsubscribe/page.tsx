@@ -17,7 +17,7 @@ export default function UnsubscribePage({ searchParams }: { searchParams: { t?: 
           Unsubscribe from security check emails
         </h1>
         <p className="mb-8 text-base text-secondary">
-          This stops the follow-up emails about your Free Practice Security Check. Your report stays in your inbox.
+          This stops the follow-up emails about your Complimentary Practice Security Check. Your report stays in your inbox.
         </p>
         <UnsubscribeButton token={typeof searchParams.t === "string" ? searchParams.t.slice(0, 2000) : ""} />
       </div>

@@ -92,7 +92,7 @@ export const previews = [
     title: "New email to a client or prospect (option B, the brand card)",
     who: "Every new email from anyone at Red Rose to an outside address",
     to: "Dana Whitfield <dana@example.com>",
-    subject: "Your free IT checkup",
+    subject: "Your complimentary IT checkup",
     stack: [body(["Hi Dana,", "Thanks for the time today. I've attached the checkup summary and the two quotes we talked about.", "Thank you,"]), signatureCard(ron), disclaimerBlock()],
   },
   {
@@ -100,7 +100,7 @@ export const previews = [
     title: "Option A: the light alternative",
     who: "Kept in the set for client demos and for anyone who prefers a light signature",
     to: "Dana Whitfield <dana@example.com>",
-    subject: "Your free IT checkup",
+    subject: "Your complimentary IT checkup",
     stack: [body(["Hi Dana,", "Thanks for the time today. I've attached the checkup summary and the two quotes we talked about.", "Thank you,"]), signatureLight(ron), bannerBlock(banners[0]), disclaimerBlock()],
   },
   {
@@ -108,7 +108,7 @@ export const previews = [
     title: "From info@: the company card",
     who: "New email sent from info@, with the crest and the team in place of a person",
     to: "Dana Whitfield <dana@example.com>",
-    subject: "Your free IT checkup",
+    subject: "Your complimentary IT checkup",
     stack: [body(["Hi Dana,", "Thanks for reaching out. Your checkup is booked for Thursday at 10, and the summary is attached.", "Thank you,"]), signatureInfoCard(true), disclaimerBlock()],
   },
   {
@@ -116,7 +116,7 @@ export const previews = [
     title: "Reply from info@",
     who: "Every reply or forward sent from info@",
     to: "Dana Whitfield <dana@example.com>",
-    subject: "RE: Your free IT checkup",
+    subject: "RE: Your complimentary IT checkup",
     stack: [body(["Dana, Thursday at 10 works. A member from our team will bring the network map.", "Thank you,"]), signatureInfoReply(), disclaimerBlock()],
   },
   {
@@ -124,7 +124,7 @@ export const previews = [
     title: "Replies and forwards",
     who: "Every reply or forward, so long threads stay short",
     to: "Dana Whitfield <dana@example.com>",
-    subject: "RE: Your free IT checkup",
+    subject: "RE: Your complimentary IT checkup",
     stack: [body(["Dana, Thursday at 10 works. I'll bring the network map.", "Thank you,"]), signatureReply(ron), disclaimerBlock()],
   },
   {

@@ -15,13 +15,13 @@ import { RESULT_DISCLAIMER } from "@/lib/security-check/types";
 
 export async function generateMetadata({ params }: { params: { locale: Locale } }): Promise<Metadata> {
   return {
-    title: "Free Practice Security Check",
+    title: "Complimentary Practice Security Check",
     description:
-      "A free 2-minute security check for dental and medical practices: a passive scan of your website's public signals and a 10-question Shadow AI risk quiz, with a score and plain-English fixes.",
+      "A complimentary 2-minute security check for dental and medical practices: a passive scan of your website's public signals and a 10-question Shadow AI risk quiz, with a score and plain-English fixes.",
     openGraph: pageOpenGraph({
-      title: "Free Practice Security Check for Dental and Medical Practices",
+      title: "Complimentary Practice Security Check for Dental and Medical Practices",
       description:
-        "Score your practice website's public security signals and your staff's Shadow AI risk in about two minutes. Free, passive, and no patient data.",
+        "Score your practice website's public security signals and your staff's Shadow AI risk in about two minutes. Complimentary, passive, and no patient data.",
     }),
     alternates: localeAlternates("/free-security-check", params.locale),
   };
@@ -66,7 +66,7 @@ export default function FreeSecurityCheckPage() {
         <div className="container-site relative z-10 text-center">
           <span className="mb-8 inline-flex items-center gap-2 rounded-full border border-line bg-panel px-4 py-2 text-sm font-semibold text-accent">
             <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-            Free practice security check
+            Complimentary practice security check
           </span>
           <h1 id="check-title" className="mx-auto mb-6 max-w-4xl text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-6xl [text-wrap:balance]">
             It&apos;s not real until you&apos;re the victim.{" "}
@@ -75,7 +75,7 @@ export default function FreeSecurityCheckPage() {
             </span>
           </h1>
           <p className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-secondary md:text-xl [text-wrap:pretty]">
-            Free 2-minute security check for dental and medical practices. AI is moving fast. Attackers are moving faster.
+            Complimentary 2-minute security check for dental and medical practices. AI is moving fast. Attackers are moving faster.
           </p>
           <ScanForm />
         </div>
@@ -157,7 +157,7 @@ export default function FreeSecurityCheckPage() {
           <ReviewCta
             headingLevel="h2"
             heading="Want a second set of eyes?"
-            body="Book a free 30-minute review. We will go through your results with you, or look at your website and email setup together if you have not run the check yet."
+            body="Book a complimentary 30-minute review. We will go through your results with you, or look at your website and email setup together if you have not run the check yet."
           />
         </div>
       </section>

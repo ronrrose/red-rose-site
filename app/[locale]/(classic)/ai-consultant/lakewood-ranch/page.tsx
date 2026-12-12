@@ -251,7 +251,7 @@ export default function AiConsultantLakewoodRanchPage() {
       />
 
       <CTABanner
-        heading="Start with a free IT checkup"
+        heading="Start with a complimentary IT checkup"
         subtitle="We look at your setup, tell you what is working and what is not, and give you an honest plan. No contracts and no hidden fees."
       />
 

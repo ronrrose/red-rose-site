@@ -5,7 +5,7 @@ import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site-config";
 export default function Unavailable() {
   return (
     <div role="status" className="mt-4 rounded-xl border border-line bg-raised p-4 text-left">
-      <p className="text-sm font-semibold text-ink">The free check is temporarily unavailable.</p>
+      <p className="text-sm font-semibold text-ink">The complimentary check is temporarily unavailable.</p>
       <p className="mt-1 text-sm text-secondary">Call us and we will run it with you over the phone.</p>
       <a
         href={PHONE_HREF}

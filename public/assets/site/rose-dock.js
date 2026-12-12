@@ -62,7 +62,7 @@
         '<span class="rose-dock__tag">Rose, AI-generated host</span>' +
         '<p data-dock-line></p>' +
         '<div class="rose-dock__acts" data-dock-actions hidden>' +
-          '<a class="rose-dock__btn rose-dock__btn--primary" href="/contact">Book a free IT checkup</a>' +
+          '<a class="rose-dock__btn rose-dock__btn--primary" href="/contact">Book a complimentary IT checkup</a>' +
           '<a class="rose-dock__btn rose-dock__btn--secondary" href="/?rose=play">Hear my tour</a>' +
         '</div>' +
       '</div>' +
@@ -86,7 +86,7 @@
       if (!still() && matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) show("I'm Rose, Red Rose Technologies' AI-generated host. Tap me any time.", false, 6000);
     }, 1200);
     me.addEventListener('click', function () {
-      if (say.hidden || da.hidden) show('Want a free IT checkup, or my 28-second tour of the house first?', true);
+      if (say.hidden || da.hidden) show('Want a complimentary IT checkup, or my 28-second tour of the house first?', true);
       else { say.hidden = true; me.setAttribute('aria-expanded', 'false'); }
     });
     dock.querySelector('[data-dock-close]').addEventListener('click', function () { hidden = true; dock.classList.remove('is-on'); });

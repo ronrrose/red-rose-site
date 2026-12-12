@@ -11,11 +11,11 @@ export async function generateMetadata({
   return {
     title: "Contact / Book a Call",
     description:
-      "Talk to our team about your IT, AI, or security needs. Free assessment. Serving Lakewood Ranch, Bradenton, Sarasota, and Tampa Bay.",
+      "Talk to our team about your IT, AI, or security needs. Complimentary assessment. Serving Lakewood Ranch, Bradenton, Sarasota, and Tampa Bay.",
     openGraph: pageOpenGraph({
-      title: "Contact Red Rose Technologies: Book a Free IT Assessment",
+      title: "Contact Red Rose Technologies: Book a Complimentary IT Assessment",
       description:
-        "Schedule a 30-minute call or send a message. Free, no-pressure IT assessment for your business.",
+        "Schedule a 30-minute call or send a message. Complimentary, no-pressure IT assessment for your business.",
     }),
     alternates: localeAlternates("/contact", params.locale),
   };
