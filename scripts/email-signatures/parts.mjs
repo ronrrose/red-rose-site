@@ -107,12 +107,14 @@ function link(href, text, style) {
   return `<a href="${esc(href)}" style="text-decoration:none;${style}">${text}</a>`;
 }
 
-// A button that keeps its fill in Outlook for Windows (the cell carries the colour).
+// A button that keeps its fill in Outlook for Windows (the cell carries the colour). A label given
+// as two lines breaks at that point and nowhere else, so a long label stays inside a narrow column.
 export function button(href, label, { bg = color.red, fg = color.white, border = bg } = {}) {
+  const text = Array.isArray(label) ? label.map(esc).join("<br>") : esc(label);
   return table(
     `<tr><td bgcolor="${bg}" style="background:${bg};border:1px solid ${border};border-radius:6px;padding:9px 16px;mso-padding-alt:9px 16px;">${link(
       href,
-      `${esc(label)}&nbsp;&rarr;`,
+      `${text}&nbsp;&rarr;`,
       `${T}${RESET}font-size:13px;line-height:16px;font-weight:700;color:${fg};display:inline-block;white-space:nowrap;`,
     )}</td></tr>`,
     "border-collapse:separate;",
@@ -125,7 +127,9 @@ export function bookingButtonRon(onDark = false) {
   return button(company.booking, "Book a 30-min strategy call", onDark ? { bg: color.white, fg: color.ink } : {});
 }
 export function bookingButtonTeam(onDark = false) {
-  return button(tagged("/contact", "book-checkup"), "Book a complimentary IT checkup", onDark ? { bg: color.white, fg: color.ink } : {});
+  // two lines: "Book a complimentary IT checkup" on one line (228px) is wider than the card's
+  // 193px action column and pushed it under the other two (Ron, 2026-12-12)
+  return button(tagged("/contact", "book-checkup"), ["Book a complimentary", "IT checkup"], onDark ? { bg: color.white, fg: color.ink } : {});
 }
 function booking(sender, onDark = false) {
   return slot(
