@@ -8,6 +8,7 @@ import {
   type Faq,
 } from "@/lib/faq-data";
 import { SITE_URL } from "@/lib/site-config";
+import { KEYWORD_PAGES } from "@/lib/keyword-pages";
 
 /**
  * /llms-full.txt: public/llms.txt (the short map) followed by the full FAQ
@@ -32,6 +33,7 @@ export function llmsFullTxt(): string {
       faqs("Dental IT in Lakewood Ranch", `${SITE_URL}/dental-it/lakewood-ranch`, dentalLakewoodRanchFaqs),
       "",
       faqs("AI consultant in Lakewood Ranch", `${SITE_URL}/ai-consultant/lakewood-ranch`, aiConsultantLakewoodRanchFaqs),
+      ...KEYWORD_PAGES.flatMap((p) => ["", faqs(p.label, `${SITE_URL}${p.path}`, p.faqs)]),
     ].join("\n"),
     [
       "## Managed IT by city",

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { cities } from "@/lib/city-data";
 import { SITE_URL } from "@/lib/site-config";
+import { KEYWORD_PAGES } from "@/lib/keyword-pages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_URL;
@@ -36,6 +37,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...cityPages];
+  const keywordPages: MetadataRoute.Sitemap = KEYWORD_PAGES.map((page) => ({
+    url: `${base}${page.path}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [...staticPages, ...cityPages, ...keywordPages];
 }
 
