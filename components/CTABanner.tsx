@@ -17,7 +17,7 @@ interface CTABannerProps {
 
 export default function CTABanner({
   heading = "Let's fix your IT",
-  subtitle = "We'll take a look at your setup, tell you what's working and what's not, and give you an honest plan. Free. No strings.",
+  subtitle = "We'll take a look at your setup, tell you what's working and what's not, and give you an honest plan. Complimentary. No strings.",
   primaryLabel = PRIMARY_CTA_LABEL,
   primaryHref = "/contact",
   secondaryLabel = "Call us",
@@ -25,7 +25,7 @@ export default function CTABanner({
   bullets = [
     "No Contracts",
     "No Hidden Fees",
-    "Free Dark Web Scan",
+    "Complimentary Dark Web Scan",
   ],
 }: CTABannerProps) {
   return (

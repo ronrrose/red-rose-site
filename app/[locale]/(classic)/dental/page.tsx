@@ -15,7 +15,7 @@ import { RESULT_DISCLAIMER } from "@/lib/security-check/types";
 /*
  * Every claim on this page is already published elsewhere on the site or in
  * lib/red-rose-knowledge.ts. No client names, no statistics, no prices
- * beyond Ron's rule that managed IT is quoted after the free checkup.
+ * beyond Ron's rule that managed IT is quoted after the complimentary checkup.
  */
 
 export async function generateMetadata({ params }: { params: { locale: Locale } }): Promise<Metadata> {
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: { locale: Locale } 
     openGraph: pageOpenGraph({
       title: "HIPAA-Focused IT and Security for Dental Practices",
       description:
-        "Managed IT, security and HIPAA compliance support for dental offices, plus a free practice security check and Shadow AI risk check.",
+        "Managed IT, security and HIPAA compliance support for dental offices, plus a complimentary practice security check and Shadow AI risk check.",
     }),
     alternates: localeAlternates("/dental", params.locale),
   };
@@ -55,10 +55,10 @@ const FAQS = [
       "It depends on the tool and what goes into it. Free consumer versions usually come without a business associate agreement, so patient information should never go into them. A written AI use policy that names approved tools is the place to start.",
   },
   {
-    question: "What does the free practice security check look at?",
+    question: "What does the complimentary practice security check look at?",
     answer: `Five public signals from your website and email records, plus a 10-question Shadow AI quiz. It is passive and takes about two minutes. ${RESULT_DISCLAIMER}`,
   },
-  { question: "How is managed IT priced?", answer: "Managed IT is quoted after a free IT checkup, because it depends on the size and setup of the practice. There are no contracts and no hidden fees." },
+  { question: "How is managed IT priced?", answer: "Managed IT is quoted after a complimentary IT checkup, because it depends on the size and setup of the practice. There are no contracts and no hidden fees." },
   { question: "Do you work with medical practices too?", answer: "Yes. We also support medical practices and occupational medicine clinics, as well as legal, financial and nonprofit offices." },
   { question: "Where are you based?", answer: "Lakewood Ranch, Florida. We serve practices across Manatee County, Sarasota County and greater Tampa Bay." },
 ];
@@ -91,14 +91,14 @@ export default function DentalPage() {
           </p>
           <div className="mb-4 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link href="/free-security-check" className={btnPrimary}>
-              Run the free security check
+              Run the complimentary security check
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
             <Link href="/contact" className={btnSecondary}>
               {PRIMARY_CTA_LABEL}
             </Link>
           </div>
-          <p className="text-sm text-faded">Free, passive, about two minutes. No patient data.</p>
+          <p className="text-sm text-faded">Complimentary, passive, about two minutes. No patient data.</p>
         </div>
       </section>
 
@@ -145,7 +145,7 @@ export default function DentalPage() {
 
       <section className="section-padding border-t border-line" aria-labelledby="check-cta-heading">
         <div className="container-site max-w-4xl text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-accent">Free practice security check</p>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-accent">Complimentary practice security check</p>
           <h2 id="check-cta-heading" className="mb-6 text-3xl font-bold text-ink md:text-5xl [text-wrap:balance]">
             See what your website shows an attacker
           </h2>
@@ -154,7 +154,7 @@ export default function DentalPage() {
             fixes. It takes about two minutes.
           </p>
           <Link href="/free-security-check" className={btnPrimary}>
-            Run the free security check
+            Run the complimentary security check
             <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </Link>
           <p className="mx-auto mt-4 max-w-2xl text-sm text-faded">{RESULT_DISCLAIMER}</p>
@@ -171,8 +171,8 @@ export default function DentalPage() {
 
       <CTABanner
         heading="Ready to see where your practice stands?"
-        subtitle="Start with the free security check, or book a free IT checkup and we will look at the whole office with you."
-        primaryLabel="Run the free security check"
+        subtitle="Start with the complimentary security check, or book a complimentary IT checkup and we will look at the whole office with you."
+        primaryLabel="Run the complimentary security check"
         primaryHref="/free-security-check"
         secondaryLabel={PRIMARY_CTA_LABEL}
         secondaryHref="/contact"

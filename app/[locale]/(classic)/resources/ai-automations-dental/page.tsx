@@ -109,7 +109,7 @@ export default function AIDentalArticle() {
 
         <div className="mt-12 p-8 glass-card rounded-2xl text-center">
           <h3 className="text-xl font-bold text-ink mb-3">Want help setting these up?</h3>
-          <p className="text-faded text-sm mb-6">Book a free 30-minute call and we&apos;ll walk through which automations make sense for your practice.</p>
+          <p className="text-faded text-sm mb-6">Book a complimentary 30-minute call and we&apos;ll walk through which automations make sense for your practice.</p>
           <Link href="/contact" className="inline-flex px-8 py-3 bg-brand-700 hover:bg-brand-800 text-white rounded-xl font-semibold transition-all shadow-lg shadow-brand-700/25">
             Talk to us
           </Link>

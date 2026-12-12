@@ -55,7 +55,7 @@ export const banners = [
   {
     key: "shield",
     file: "banner-shield.jpg",
-    alt: "Red Rose Shield. Managed IT and security for medical and dental practices. Priced after a free IT checkup. See Shield plans.",
+    alt: "Red Rose Shield. Managed IT and security for medical and dental practices. Priced after a complimentary IT checkup. See Shield plans.",
     path: "/managed-it",
   },
   {
@@ -79,7 +79,7 @@ export const banners = [
   {
     key: "quote",
     file: "banner-quote.jpg",
-    alt: "Ron looked at what we were spending and found $75,000 a year in savings. Dr. Yudancy Gangi, DMD, Gangi Dental Care, Bradenton. One client's reported result. Book a free IT checkup.",
+    alt: "Ron looked at what we were spending and found $75,000 a year in savings. Dr. Yudancy Gangi, DMD, Gangi Dental Care, Bradenton. One client's reported result. Book a complimentary IT checkup.",
     path: "/contact",
   },
 ];

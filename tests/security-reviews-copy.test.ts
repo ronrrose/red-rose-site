@@ -79,7 +79,7 @@ describe("security reviews copy", () => {
     for (const s of pageCopy) expect({ s, startingAt: /starting at|from \$/i.test(s) }).toEqual({ s, startingAt: false });
     const schema = JSON.stringify(securityReviewsSchema());
     expect(schema).not.toMatch(/"price|priceSpecification|priceRange|\$\s?\d/);
-    expect(PRICING_LINE).toBe("Priced after a free review");
+    expect(PRICING_LINE).toBe("Priced after a complimentary review");
     const services = securityReviewsSchema()["@graph"].filter((n) => n["@type"] === "Service");
     expect(services.map((s) => s.name)).toEqual(["Pre-launch review", "Monthly monitoring", "Full HIPAA security assessment"]);
     for (const s of services) expect((s as { offers: { description: string } }).offers.description).toBe(PRICING_LINE);
@@ -144,9 +144,9 @@ describe("security reviews copy", () => {
     );
     // Q5 says yes to nonprofits and claims nothing about grants.
     expect(FAQS[4].answer).not.toMatch(/grant/i);
-    // Q4 sets the timeline after the free review call.
+    // Q4 sets the timeline after the complimentary review call.
     expect(FAQS[3].answer).toMatch(/depends on the scope/);
-    expect(FAQS[3].answer).toMatch(/after the free review call/);
+    expect(FAQS[3].answer).toMatch(/after the complimentary review call/);
   });
 
   it("books through Ron's Roam link and has the title Ron asked for", () => {
@@ -206,6 +206,6 @@ describe("site-wide positioning", () => {
     const k = readFileSync("lib/red-rose-knowledge.ts", "utf8").replace(/\s+/g, " ");
     expect(k).toContain("AI-Assisted Security Reviews");
     expect(k).toContain(CVP);
-    expect(k).toContain("Each is priced after a free review.");
+    expect(k).toContain("Each is priced after a complimentary review.");
   });
 });

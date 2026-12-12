@@ -17,7 +17,7 @@ import Reveal from "@/components/Reveal";
 import { PHONE_DISPLAY, PHONE_HREF, PRIMARY_CTA_LABEL } from "@/lib/site-config";
 
 /* Tiers: what each includes. No published prices (Ava and the FAQ say the same).
-   Each practice gets a price after its free IT checkup. ────────────────────────────────────────── */
+   Each practice gets a price after its complimentary IT checkup. ────────────────────────────────────────── */
 const tiers = [
   {
     name: "Core Shield",
@@ -227,7 +227,7 @@ export default function CityLandingContent({ city }: { city: CityData }) {
                   {tier.name}
                 </h3>
                 <p className="mb-4 text-sm font-semibold text-accent">
-                  Priced for your practice after a free IT checkup
+                  Priced for your practice after a complimentary IT checkup
                 </p>
                 <p className="text-faded text-sm mb-6 leading-relaxed">
                   {tier.description}
@@ -257,7 +257,7 @@ export default function CityLandingContent({ city }: { city: CityData }) {
             ))}
           </div>
           <p className="text-center text-faded text-sm mt-8">
-            Book a free IT checkup and we will put together a plan built around how your practice runs.
+            Book a complimentary IT checkup and we will put together a plan built around how your practice runs.
           </p>
         </div>
       </section>
@@ -357,7 +357,7 @@ export default function CityLandingContent({ city }: { city: CityData }) {
       {/* ── CTA ──────────────────────────────────────────── */}
       <CTABanner
         heading={`Ready to fix IT for your ${city.name} practice?`}
-        subtitle="We'll run a free checkup on your network, show you where the gaps are, and give you an honest plan. No pitch, no pressure."
+        subtitle="We'll run a complimentary checkup on your network, show you where the gaps are, and give you an honest plan. No pitch, no pressure."
         primaryLabel={PRIMARY_CTA_LABEL}
       />
     </>

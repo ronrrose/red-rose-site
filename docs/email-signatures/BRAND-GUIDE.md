@@ -20,9 +20,9 @@ EMAIL_FONTS_DIR=/path/to/red-hat-woff2 node scripts/email-signatures/assets.mjs
 |---|---|---|
 | `10-new-external-light` | Option A, the light alternative (kept for client demos) | Photo, name, title, credential, contact rows, booking button, Meet Rose, the three connected services, trust line |
 | `11-new-external-card` | New emails to outside addresses (option B, chosen 2026-12-10; wide and dynamic layout 2026-12-11) | An oxblood card up to 760px wide that reads across on a laptop and stacks on a phone: the 176px photo; name, title, credential, phone, email and web; then the booking button with the "Save my contact" QR beside its caption. Below, "Three connected services to support you" with Meet Rose beside the heading and the three services side by side (no prices since 2026-12-11), so no banner is needed |
-| `15-info-new` | New emails sent from info@ | The brand card with the crest and "Client team" in place of a person, info@, the hours, the free IT checkup button, Meet Rose, the three connected services (Shield's price included) and a "Save our contact" QR |
+| `15-info-new` | New emails sent from info@ | The brand card with the crest and "Client team" in place of a person, info@, the hours, the complimentary IT checkup button, Meet Rose, the three connected services (Shield's price included) and a "Save our contact" QR |
 | `20-replies-and-forwards` | Every reply and forward | Two lines: who, how to reach us, book a call |
-| `25-info-replies` | Replies and forwards sent from info@ | Crest, "Client team", main line, info@, site, hours, book a free IT checkup |
+| `25-info-replies` | Replies and forwards sent from info@ | Crest, "Client team", main line, info@, site, hours, book a complimentary IT checkup |
 | `30-internal` | Mail between people at Red Rose | Name, title, email, Roam office, Team star badge when it is your month |
 | `40-shield-help-desk` | Shield team replies to clients | Reply signature plus a one-click "How did we do?" survey |
 | `50` to `54` banners | Scheduled, one at a time | Shield, Labs, Studio, Meet Rose, client quote |
@@ -146,7 +146,8 @@ Copy comes from the live site, word for word. Do not write new claims in a signa
 - "A member from our team will reach out to you shortly." Never "Ron will call you back".
 - "Verified in Anthropic's Cyber Verification Program (Defense Access)", exactly.
 - "Microsoft Partner (ID 6963034)".
-- Prices: none for now (Ron took the Shield price down 2026-12-11). Shield reads "Priced after a free IT checkup" where a line is needed.
+- Prices: none for now (Ron took the Shield price down 2026-12-11). Shield reads "Priced after a complimentary IT checkup" where a line is needed.
+- Offers say "complimentary", never "free" (Ron, 2026-12-12: the audience is high-end, and "free" reads like a promotion). "Free" stays only where it is not our offer (free AI tools, "feel free to call").
 - Rose is always "our AI-generated host". Never imply she is a person.
 - The client quote is Dr. Gangi's words exactly, with "One client's reported result".
 - No em dashes or en dashes. Commas, colons and full stops do the work.

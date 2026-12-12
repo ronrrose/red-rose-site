@@ -63,9 +63,9 @@ export const BOOKING_URL =
   process.env.NEXT_PUBLIC_BOOKING_URL ?? "https://ro.am/ronrose/meeting";
 
 /* ── Calls to action ──────────────────────────────────────────────────────
- * Must match the printed card: "Book a free IT checkup".
+ * Must match the printed card: "Book a complimentary IT checkup".
  */
-export const PRIMARY_CTA_LABEL = "Book a free IT checkup";
+export const PRIMARY_CTA_LABEL = "Book a complimentary IT checkup";
 
 /* ── Canonical origin ─────────────────────────────────────────────────────
  * www is canonical: the apex 308-redirects to www at the host level, so every

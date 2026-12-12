@@ -46,7 +46,7 @@ export function unavailableInProduction(store: SecurityCheckStore) {
   return json(
     {
       unavailable: true,
-      error: `The free check is temporarily unavailable. Call us at ${PHONE_DISPLAY} and we will run it with you.`,
+      error: `The complimentary check is temporarily unavailable. Call us at ${PHONE_DISPLAY} and we will run it with you.`,
     },
     503
   );
