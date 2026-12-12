@@ -30,7 +30,6 @@ export default function Reveal({ children, className, delay = 0 }: RevealProps) 
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (document.documentElement.classList.contains("a11y-reduce-motion")) return;
     if (el.getBoundingClientRect().top < window.innerHeight) return;
 
     el.classList.add("reveal-pending");

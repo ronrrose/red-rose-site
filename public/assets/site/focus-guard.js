@@ -1,7 +1,6 @@
 /*
  * Focus guard (WCAG 2.2, 2.4.11 Focus Not Obscured), on every page.
- * The header is fixed at the top, and Rose (bottom right) and the accessibility button (bottom left) are fixed
- * at the bottom. When the keyboard moves focus to a control that one of them would cover, the page scrolls just
+ * The header is fixed at the top and Rose is fixed at the bottom right. When the keyboard moves focus to a control that one of them would cover, the page scrolls just
  * enough to show it. If Rose's card covers it and the page cannot scroll further, her card closes.
  * Added 2026-12-09 after the accessibility review of the local build.
  */
@@ -22,7 +21,7 @@
   }
   function coverers(el) {
     var list = [];
-    document.querySelectorAll('[data-rose-dock].is-on .rose-dock__me, [data-rose-dock].is-on .rose-dock__say:not([hidden]), #a11y-widget .a11y-fab').forEach(function (w) {
+    document.querySelectorAll('[data-rose-dock].is-on .rose-dock__me, [data-rose-dock].is-on .rose-dock__say:not([hidden])').forEach(function (w) {
       if (!w.contains(el) && !el.contains(w)) list.push(w);
     });
     return list;
@@ -31,7 +30,7 @@
   document.addEventListener('focusin', function (e) {
     var el = e.target;
     if (!el || el === document.body || !el.getBoundingClientRect) return;
-    if (el.closest && el.closest('[data-rose-dock], #a11y-widget')) return;
+    if (el.closest && el.closest('[data-rose-dock]')) return;
     requestAnimationFrame(function () {
       var r = el.getBoundingClientRect();
       if (!r.width && !r.height) return;
