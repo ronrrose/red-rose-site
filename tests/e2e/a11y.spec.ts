@@ -45,7 +45,7 @@ for (const path of PAGES) {
   });
 }
 
-test("free security check: results, lead form and quiz pass axe", async ({ page }) => {
+test("complimentary security check: results, lead form and quiz pass axe", async ({ page }) => {
   await page.route("**/api/security-check/scan", (r) =>
     r.fulfill({ contentType: "application/json", body: JSON.stringify({ scanId: "test", result: fixture, signature: null, cached: false, followups: false }) })
   );
@@ -53,17 +53,17 @@ test("free security check: results, lead form and quiz pass axe", async ({ page 
 
   // The checkbox is required.
   await page.getByLabel("Your practice's website").fill("weak-practice.com");
-  await page.getByRole("button", { name: "Run the free check" }).click();
+  await page.getByRole("button", { name: "Run the complimentary check" }).click();
   await expect(page.getByText("Tick the box to confirm you own or manage this domain and authorize the check.", { exact: true })).toBeVisible();
 
   await page.getByLabel(/I own or manage this domain/).check();
-  await page.getByRole("button", { name: "Run the free check" }).click();
+  await page.getByRole("button", { name: "Run the complimentary check" }).click();
   await expect(page.getByRole("heading", { name: "What to fix first" })).toBeVisible();
-  await expect(page.getByText("This free check covers public signals only. It is not a full security assessment or a HIPAA compliance determination.", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("This complimentary check covers public signals only. It is not a full security assessment or a HIPAA compliance determination.", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Reviewed by Red Rose Technologies, verified in Anthropic's Cyber Verification Program (Defense Access)", { exact: true })).toBeVisible();
   // No price is published anywhere in the result.
   expect(await page.locator("main").innerText()).not.toMatch(/\$\s?\d/);
-  await expect(page.getByRole("link", { name: /Book a free 30-minute review of your results/ }).first()).toHaveAttribute("href", "https://ro.am/ronrose/meeting");
+  await expect(page.getByRole("link", { name: /Book a complimentary 30-minute review of your results/ }).first()).toHaveAttribute("href", "https://ro.am/ronrose/meeting");
 
   // One review offer inside the results, one standing block at the bottom with its own wording.
   await expect(page.getByText("Go through the results with us. We will tell you what to fix first and what can wait.", { exact: true })).toHaveCount(1);
@@ -84,19 +84,19 @@ test("free security check: results, lead form and quiz pass axe", async ({ page 
   expect(await sideways(page)).toBe(0);
 });
 
-test("free security check: closed state is a calm call-us panel, not an error", async ({ page }) => {
+test("complimentary security check: closed state is a calm call-us panel, not an error", async ({ page }) => {
   await page.route("**/api/security-check/scan", (r) =>
     r.fulfill({
       status: 503,
       contentType: "application/json",
-      body: JSON.stringify({ unavailable: true, error: "The free check is temporarily unavailable. Call us at (941) 206-4709 and we will run it with you." }),
+      body: JSON.stringify({ unavailable: true, error: "The complimentary check is temporarily unavailable. Call us at (941) 206-4709 and we will run it with you." }),
     })
   );
   await page.goto("/free-security-check");
   await page.getByLabel("Your practice's website").fill("smiledental.com");
   await page.getByLabel(/I own or manage this domain/).check();
-  await page.getByRole("button", { name: "Run the free check" }).click();
-  await expect(page.getByText("The free check is temporarily unavailable.", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Run the complimentary check" }).click();
+  await expect(page.getByText("The complimentary check is temporarily unavailable.", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Call (941) 206-4709" })).toHaveAttribute("href", "tel:+19412064709");
   expect(await axe(page)).toEqual([]);
 });

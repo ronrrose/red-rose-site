@@ -100,7 +100,7 @@ export default function ChatWidget() {
             m.id === replyId
               ? {
                   ...m,
-                  content: `${message} Call ${PHONE_DISPLAY} or book a free IT checkup and you will get a straight answer.`,
+                  content: `${message} Call ${PHONE_DISPLAY} or book a complimentary IT checkup and you will get a straight answer.`,
                 }
               : m
           )

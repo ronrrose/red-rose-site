@@ -93,7 +93,7 @@ export function reportEmail(input: ReportEmailInput) {
   const subject = `Your security check for ${scan.host}: ${scan.score}/100`;
   const html = `${WRAP_OPEN}
     <p>Hi ${esc(first)},</p>
-    <p>Here is the free security check for <strong>${esc(scan.host)}</strong>, the website for ${esc(input.practice)}. The full report is attached as a PDF.</p>
+    <p>Here is the complimentary security check for <strong>${esc(scan.host)}</strong>, the website for ${esc(input.practice)}. The full report is attached as a PDF.</p>
     <p style="font-size:20px;font-weight:700;margin:16px 0 4px;">${scan.score} out of 100, grade ${scan.grade}</p>
     <p style="margin:0 0 16px;font-size:13px;color:#555;">${esc(RESULT_DISCLAIMER)}</p>
     ${findingsHtml(scan)}
@@ -105,7 +105,7 @@ export function reportEmail(input: ReportEmailInput) {
   const text = [
     `Hi ${first},`,
     "",
-    `Here is the free security check for ${scan.host}, the website for ${input.practice}. The full report is attached as a PDF.`,
+    `Here is the complimentary security check for ${scan.host}, the website for ${input.practice}. The full report is attached as a PDF.`,
     "",
     `${scan.score} out of 100, grade ${scan.grade}`,
     RESULT_DISCLAIMER,
@@ -198,7 +198,7 @@ export function leadAlertEmail(input: LeadAlertInput) {
       }).join("")}</ul>`
     : "<p>Quiz not taken.</p>";
   const html = `${WRAP_OPEN}
-    <h2 style="margin:0 0 12px;">New Free Practice Security Check lead</h2>
+    <h2 style="margin:0 0 12px;">New Complimentary Practice Security Check lead</h2>
     ${rows([
       ["Name", lead.name],
       ["Practice", lead.practice],
@@ -308,8 +308,8 @@ export function followupEmail(input: FollowupInput) {
       ${top.detail ? `<p style="margin:0 0 8px;color:#555;">What we saw: ${esc(top.detail)}</p>` : ""}
       <p><strong>Why it matters to a dental office:</strong> ${esc(top.why)}</p>
       <p><strong>The fix:</strong> ${esc(top.fix)}</p>
-      <p>If you would like a hand, that is what the free review is for.</p>`;
-    bodyText = `Hi ${first},\n\nYour security check flagged this as the first thing to fix:\n\n${top.title}\n${top.detail ? `What we saw: ${top.detail}\n` : ""}Why it matters to a dental office: ${top.why}\nThe fix: ${top.fix}\n\nIf you would like a hand, that is what the free review is for.`;
+      <p>If you would like a hand, that is what the complimentary review is for.</p>`;
+    bodyText = `Hi ${first},\n\nYour security check flagged this as the first thing to fix:\n\n${top.title}\n${top.detail ? `What we saw: ${top.detail}\n` : ""}Why it matters to a dental office: ${top.why}\nThe fix: ${top.fix}\n\nIf you would like a hand, that is what the complimentary review is for.`;
   } else if (input.day === 3) {
     subject = "Your security check, three days on";
     bodyHtml = `<p>Hi ${esc(first)},</p><p>Your check came back without problems in the public signals we look at. The next layer down, inside the office network, is where a full review looks.</p>`;
@@ -317,17 +317,17 @@ export function followupEmail(input: FollowupInput) {
   } else {
     subject = "Want to go through your results together?";
     const on = input.scan ? ` on ${input.scan.host}` : "";
-    bodyHtml = `<p>Hi ${esc(first)},</p><p>A week ago you ran the Free Practice Security Check${esc(on)}. If you would like to walk through the results and what to do first, book a free 30-minute review. No obligation.</p>`;
-    bodyText = `Hi ${first},\n\nA week ago you ran the Free Practice Security Check${on}. If you would like to walk through the results and what to do first, book a free 30-minute review. No obligation.`;
+    bodyHtml = `<p>Hi ${esc(first)},</p><p>A week ago you ran the Complimentary Practice Security Check${esc(on)}. If you would like to walk through the results and what to do first, book a complimentary 30-minute review. No obligation.</p>`;
+    bodyText = `Hi ${first},\n\nA week ago you ran the Complimentary Practice Security Check${on}. If you would like to walk through the results and what to do first, book a complimentary 30-minute review. No obligation.`;
   }
 
   const html = `${WRAP_OPEN}${bodyHtml}${ctaHtml()}
     <hr style="border:none;border-top:1px solid #ddd;margin:24px 0 12px;">
-    <p style="font-size:12px;color:#555;margin:0 0 4px;">This is a marketing email from Red Rose Technologies LLC. You are receiving it because you asked for a Free Practice Security Check report.</p>
+    <p style="font-size:12px;color:#555;margin:0 0 4px;">This is a marketing email from Red Rose Technologies LLC. You are receiving it because you asked for a Complimentary Practice Security Check report.</p>
     <p style="font-size:12px;color:#555;margin:0 0 4px;">${esc(input.postalAddress)}</p>
     <p style="font-size:12px;margin:0;"><a href="${esc(input.unsubscribeUrl)}">Unsubscribe from these emails</a></p>
   ${WRAP_CLOSE}`;
-  const text = `${bodyText}\n\n${REVIEW_CTA_LABEL}: ${BOOKING_URL}\n\n--\nThis is a marketing email from Red Rose Technologies LLC. You are receiving it because you asked for a Free Practice Security Check report.\n${input.postalAddress}\nUnsubscribe: ${input.unsubscribeUrl}`;
+  const text = `${bodyText}\n\n${REVIEW_CTA_LABEL}: ${BOOKING_URL}\n\n--\nThis is a marketing email from Red Rose Technologies LLC. You are receiving it because you asked for a Complimentary Practice Security Check report.\n${input.postalAddress}\nUnsubscribe: ${input.unsubscribeUrl}`;
   return { subject, html, text };
 }
 

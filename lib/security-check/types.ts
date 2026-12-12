@@ -1,5 +1,5 @@
 /**
- * Shared shapes for the Free Practice Security Check. Safe to import from
+ * Shared shapes for the Complimentary Practice Security Check. Safe to import from
  * client components: no Node APIs here.
  */
 
@@ -101,7 +101,7 @@ export const CHECK_WEIGHTS: Record<CheckId, number> = {
 
 /** The disclaimer every result carries, word for word from the brief. */
 export const RESULT_DISCLAIMER =
-  "This free check covers public signals only. It is not a full security assessment or a HIPAA compliance determination.";
+  "This complimentary check covers public signals only. It is not a full security assessment or a HIPAA compliance determination.";
 
 /** Badge wording, exact. Never "certified", "accredited" or "partner", and no logo. */
 export const REVIEW_BADGE =

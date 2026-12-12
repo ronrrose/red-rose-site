@@ -149,7 +149,7 @@ Create these in the editor (Placeholder menu, Conditional), then they resolve pe
 | Placeholder | Condition | Value |
 |---|---|---|
 | `{Booking button}` | Sender is Ron Rose | `snippets/booking-button-ron.html` (Roam, 30-min strategy call) |
-| | Everyone else (default) | `snippets/booking-button-team.html` (site contact page, free IT checkup) |
+| | Everyone else (default) | `snippets/booking-button-team.html` (site contact page, complimentary IT checkup) |
 | `{Booking button on dark}` | Same as above | The `-dark` versions, for the brand card |
 | `{Team star badge}` | Sender is a member of `Team Star` | `snippets/team-star.html` |
 | | Default | Empty, with Remove if blank |

@@ -10,7 +10,7 @@ import {
  * FAQPage answers to match the page word for word).
  *
  * Rules this copy follows (Ron's brief, Nov 24):
- * - No prices, no "starting at": every package is "Priced after a free review".
+ * - No prices, no "starting at": every package is "Priced after a complimentary review".
  * - No invented durations or statistics, and no client names.
  * - The Anthropic program is only ever "Verified in Anthropic's Cyber
  *   Verification Program (Defense Access)". Never certified, accredited or partner.
@@ -66,7 +66,7 @@ export const DELIVERABLES = [
   { title: "An optional monthly monitoring plan", text: "A scan every month, so new issues come to light between reviews." },
 ] as const;
 
-export const PRICING_LINE = "Priced after a free review";
+export const PRICING_LINE = "Priced after a complimentary review";
 
 export const PACKAGES = [
   {
@@ -115,12 +115,12 @@ export const FAQS = [
   {
     question: "How long does a security review take?",
     answer:
-      "It depends on the scope: how many websites, apps, accounts and integrations are involved. We set the timeline with you after the free review call, once we know what is in scope.",
+      "It depends on the scope: how many websites, apps, accounts and integrations are involved. We set the timeline with you after the complimentary review call, once we know what is in scope.",
   },
   {
     question: "Do you work with nonprofits and grant-funded organizations?",
     answer:
-      "Yes, we work with nonprofits. On the free review call we talk through what you need reviewed and shape the work around it.",
+      "Yes, we work with nonprofits. On the complimentary review call we talk through what you need reviewed and shape the work around it.",
   },
   {
     question: "What happens after you find a vulnerability?",

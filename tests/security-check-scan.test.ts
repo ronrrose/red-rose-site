@@ -122,7 +122,7 @@ describe("report PDF and emails", () => {
     expect(e.html).not.toContain("<img");
     expect(e.html).not.toContain("<b>x</b>");
     expect(e.html).toContain("&lt;b&gt;x&lt;/b&gt;");
-    expect(e.html).toContain("This free check covers public signals only.");
+    expect(e.html).toContain("This complimentary check covers public signals only.");
   });
 
   it("keeps follow-ups off until the switch, a postal address and the dedicated secret are all set", () => {

@@ -74,7 +74,7 @@ describe("redesigned pages: copy rules", () => {
     // The savings estimator's own output is the only dollar figure on Labs, and it is worked out from the visitor's inputs.
     expect(labs.replace(/<span class="calc__num" data-calc-dollars>[^<]*<\/span>/, "").match(/\$\s?\d/g)).toBeNull();
     expect(Array.from(new Set(home.match(/\$[\d,]+/g)))).toEqual(["$75,000"]);
-    expect(shield.match(/Priced after a free IT checkup/g)?.length).toBe(3); // nav, Essentials, Professional
+    expect(shield.match(/Priced after a complimentary IT checkup/g)?.length).toBe(3); // nav, Essentials, Professional
   });
 
   it("labels Rose as AI-generated wherever she appears", () => {
@@ -440,4 +440,17 @@ describe("the rose is the shield (Ron, 2026-12-10)", () => {
       expect(existsSync(`public/img/shield-crest-${f}`)).toBe(true);
     }
   });
+});
+
+describe("offers say complimentary, not free (Ron, 2026-12-12)", () => {
+  // "Free" stays only where it is not our offer: free AI tools, "feel free to call", free of viruses, the
+  // RGO program description and the web addresses (/free-security-check). Rose's video captions keep
+  // "free" until her line is re-recorded, because captions must match what she says.
+  const offer = /\bfree (it checkup|security check|practice security|dark web|network assessment|review|retest|30-minute|assessment|check\b)|\bbook a free\b/i;
+  const files = [
+    ...readdirSync("content/rose").map((f) => `content/rose/${f}`),
+    "lib/site-config.ts", "messages/en.json", "public/llms.txt", "public/assets/site/rose-dock.js",
+    "components/Footer.tsx", "components/CTABanner.tsx", "lib/security-check/offers.ts", "lib/security-check/emails.ts",
+  ];
+  for (const f of files) it(`${f} offers nothing as "free"`, () => expect(read(f)).not.toMatch(offer));
 });

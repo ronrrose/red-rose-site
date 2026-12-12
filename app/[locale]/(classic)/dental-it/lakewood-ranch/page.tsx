@@ -58,7 +58,7 @@ const included = [
   "Cybersecurity",
   "Proactive support",
   "No contracts and no hidden fees",
-  "A free dark web scan",
+  "A complimentary dark web scan",
 ];
 
 const tiers = [
@@ -240,7 +240,7 @@ export default function DentalItLakewoodRanchPage() {
       />
 
       <CTABanner
-        heading="Start with a free IT checkup"
+        heading="Start with a complimentary IT checkup"
         subtitle="We look at your practice's setup, tell you what is working and what is not, and give you an honest plan."
       />
 

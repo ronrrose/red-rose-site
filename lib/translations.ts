@@ -20,7 +20,7 @@ export const translations: Record<string, Record<string, string>> = {
     "nav.resources": "Resources",
     "nav.contact": "Contact",
     "nav.getAssessment": "Get Assessment",
-    "nav.getFreeAssessment": "Get Free Assessment",
+    "nav.getFreeAssessment": "Get Complimentary Assessment",
   },
   es: {
     "nav.home": "Inicio",

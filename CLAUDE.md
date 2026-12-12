@@ -35,7 +35,8 @@ easy to run locally and deploy.
 
 From the Rose Standard starter kit. Ron's own rules for this site still win
 where they are stricter (never invent facts, prices or credentials; no em
-dashes; sentence case; production deploys need Ron's own words).
+dashes; sentence case; production deploys need Ron's own words; offers are
+"complimentary", never "free", since 2026-12-12).
 
 ## Never ship
 - Core copy that only renders in the browser. Marketing text must be in the server HTML.
