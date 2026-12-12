@@ -39,11 +39,15 @@ describe("/work: copy rules", () => {
   });
 
   it("never claims we built a site we only look after", () => {
+    // None today: Ron built BRHPC and HIVPC from scratch and looks after them (2026-12-12).
     const care = WORK_SITES.filter((s) => s.role === "care");
-    expect(care.map((s) => s.slug).sort()).toEqual(["brhpc", "hivpc"]);
+    expect(care.map((s) => s.slug)).toEqual([]);
     for (const s of care) {
       expect({ slug: s.slug, claim: /\bbuil[dt]|from scratch|redesign|replaced|\bnew site\b|\bmade\b|in house/i.test(text(s)) }).toEqual({ slug: s.slug, claim: false });
-      expect({ slug: s.slug, facts: s.facts }).toEqual({ slug: s.slug, facts: ["Monthly updates, backups and monitoring", "Duda"] });
+    }
+    for (const slug of ["brhpc", "hivpc"]) {
+      const s = WORK_SITES.find((w) => w.slug === slug)!;
+      expect({ slug, role: s.role, facts: s.facts }).toEqual({ slug, role: "built", facts: ["Built from scratch", "Monthly updates, backups and monitoring", "Duda"] });
     }
     // The page's own words must hold for both kinds of site.
     const page = read("app/[locale]/(rose)/work/page.tsx").replace(/\s+/g, " ");
