@@ -1,4 +1,4 @@
-"""Turn the four mockup pages into site partials (page CSS + body markup + page scripts).
+"""Turn the mockup pages into site partials (page CSS + body markup + page scripts).
 
 Usage: python3 -I scripts/port_rose_mockup.py <mockup_dir> content/rose
 
@@ -11,7 +11,7 @@ import pathlib
 
 src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
-PAGES = {"index.html": "home.html", "shield.html": "managed-it.html", "credits.html": "credits.html", "studio.html": "studio.html", "labs.html": "labs.html"}
+PAGES = {"index.html": "home.html", "shield.html": "managed-it.html", "credits.html": "credits.html", "studio.html": "studio.html", "labs.html": "labs.html", "accessibility.html": "accessibility.html"}
 
 
 def port(html: str) -> str:
