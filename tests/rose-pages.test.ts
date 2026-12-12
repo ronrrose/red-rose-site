@@ -300,23 +300,20 @@ describe("a deploy reaches phones on their next visit", () => {
   });
 });
 
-describe("the accessibility button and Rose on every page", () => {
-  // Ron, 2026-12-09: the accessibility button was only on the classic pages and Rose only on the redesigned ones.
+describe("no accessibility overlay, and Rose on every page", () => {
+  // Ron, 2026-12-12: the accessibility button (an overlay widget) is gone from every page. The Rose Standard
+  // rules overlays out: the pages themselves meet WCAG 2.2 AA, and the statement at /accessibility says how.
   const roseLayout = read("app/[locale]/(rose)/layout.tsx");
   const classicLayout = read("app/[locale]/(classic)/layout.tsx");
-  const a11y = read("public/assets/site/a11y.js");
   const dock = read("public/assets/site/rose-dock.js");
-  const widget = read("components/AccessibilityWidget.tsx");
 
-  it("loads the accessibility button on the redesigned pages", () => expect(roseLayout).toContain('"/assets/site/a11y.js"'));
-  it("keeps the classic pages' accessibility button and adds Rose there", () => {
-    expect(classicLayout).toContain("<AccessibilityWidget />");
-    expect(classicLayout).toContain('src="/assets/site/rose-dock.js"');
+  it("loads no overlay widget on either layout", () => {
+    expect(roseLayout).not.toContain("a11y.js");
+    expect(classicLayout).not.toContain("AccessibilityWidget");
+    expect(existsSync("public/assets/site/a11y.js")).toBe(false);
+    expect(existsSync("components/AccessibilityWidget.tsx")).toBe(false);
   });
-  it("shares saved settings between the two buttons", () => {
-    expect(widget).toContain('localStorage.getItem("a11y-settings")');
-    expect(a11y).toContain("const KEY = 'a11y-settings';");
-  });
+  it("keeps Rose on the classic pages", () => expect(classicLayout).toContain('src="/assets/site/rose-dock.js"'));
   it("labels Rose as AI-generated on the classic pages", () => expect(dock).toContain("Rose, AI-generated host"));
 });
 

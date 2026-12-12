@@ -9,7 +9,6 @@ import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { I18nProvider } from "@/lib/i18n-context";
 import JsonLd from "@/components/JsonLd";
-import AccessibilityWidget from "@/components/AccessibilityWidget";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import HardNavToRedesign from "@/components/rose/HardNavToRedesign";
 import Script from "next/script";
@@ -52,12 +51,11 @@ export default async function LocaleLayout({
               <Breadcrumbs />
               <main id="main-content">{children}</main>
               <Footer />
-              <AccessibilityWidget />
               <JsonLd />
               <HardNavToRedesign />
               {/* Rose in the corner, as on the redesigned pages (public/assets/site/rose-dock.js). */}
               <Script src="/assets/site/rose-dock.js" strategy="afterInteractive" />
-              {/* Keeps keyboard focus clear of the fixed header, Rose and the accessibility button. */}
+              {/* Keeps keyboard focus clear of the fixed header and Rose. */}
               <Script src="/assets/site/focus-guard.js" strategy="afterInteractive" />
             </I18nProvider>
           </NextIntlClientProvider>
