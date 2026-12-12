@@ -73,7 +73,7 @@ export const dentalLakewoodRanchFaqs: Faq[] = [
   {
     question: "What does dental IT support cost in Lakewood Ranch?",
     answer:
-      "Red Rose Technologies does not publish prices. What it costs depends on the size and setup of the practice. Call (941) 206-4709 or book a free IT checkup and someone from our team will go through your setup first.",
+      "Red Rose Technologies does not publish prices. What it costs depends on the size and setup of the practice. Call (941) 206-4709 or book a free IT checkup and a member from our team will go through your setup first.",
   },
 ];
 
@@ -97,7 +97,7 @@ export const aiConsultantLakewoodRanchFaqs: Faq[] = [
   {
     question: "What does AI consulting cost in Lakewood Ranch?",
     answer:
-      "Red Rose Technologies does not publish prices. What it costs depends on the size and setup of your business, so we talk it through first. You can book a free IT checkup or call (941) 206-4709 and someone from our team will go over your setup.",
+      "Red Rose Technologies does not publish prices. What it costs depends on the size and setup of your business, so we talk it through first. You can book a free IT checkup or call (941) 206-4709 and a member from our team will go over your setup.",
   },
   {
     question: "Can you work with a HIPAA-regulated practice?",

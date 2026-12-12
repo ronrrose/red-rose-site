@@ -11,8 +11,8 @@ import { I18nProvider } from "@/lib/i18n-context";
 import JsonLd from "@/components/JsonLd";
 import AccessibilityWidget from "@/components/AccessibilityWidget";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import ChatWidget from "@/components/ChatWidget";
 import HardNavToRedesign from "@/components/rose/HardNavToRedesign";
+import Script from "next/script";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -53,9 +53,12 @@ export default async function LocaleLayout({
               <main id="main-content">{children}</main>
               <Footer />
               <AccessibilityWidget />
-              <ChatWidget />
               <JsonLd />
               <HardNavToRedesign />
+              {/* Rose in the corner, as on the redesigned pages (public/assets/site/rose-dock.js). */}
+              <Script src="/assets/site/rose-dock.js" strategy="afterInteractive" />
+              {/* Keeps keyboard focus clear of the fixed header, Rose and the accessibility button. */}
+              <Script src="/assets/site/focus-guard.js" strategy="afterInteractive" />
             </I18nProvider>
           </NextIntlClientProvider>
         </ThemeProvider>

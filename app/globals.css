@@ -35,7 +35,7 @@
 
   --card-bg: rgba(245, 245, 245, 0.85);
   --card-border: rgba(0, 0, 0, 0.06);
-  --nav-bg: rgba(255, 255, 255, 0.85);
+  --nav-bg: rgba(255, 255, 255, 0.96);
   --nav-border: rgba(0, 0, 0, 0.06);
   --accent-bg: rgba(139, 26, 26, 0.07);
   --accent-border: rgba(139, 26, 26, 0.14);
@@ -58,7 +58,7 @@
 
   --card-bg: rgba(26, 26, 26, 0.6);
   --card-border: rgba(255, 255, 255, 0.08);
-  --nav-bg: rgba(15, 15, 15, 0.85);
+  --nav-bg: rgba(15, 15, 15, 0.96);
   --nav-border: rgba(255, 255, 255, 0.05);
   --accent-bg: rgba(239, 68, 68, 0.1);
   --accent-border: rgba(239, 68, 68, 0.2);

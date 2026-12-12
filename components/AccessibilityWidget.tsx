@@ -63,6 +63,9 @@ export default function AccessibilityWidget() {
   const [mounted, setMounted] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  // Closing by Escape or the X puts focus back on the button that opened the panel (WCAG 2.4.3).
+  const closeAndReturn = useCallback(() => { setOpen(false); toggleRef.current?.focus(); }, []);
   const synthRef = useRef<SpeechSynthesis | null>(null);
 
   // Load saved settings on mount
@@ -107,11 +110,11 @@ export default function AccessibilityWidget() {
   useEffect(() => {
     if (!open) return;
     const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") closeAndReturn();
     };
     document.addEventListener("keydown", handler);
     return () => document.removeEventListener("keydown", handler);
-  }, [open]);
+  }, [open, closeAndReturn]);
 
   // Close on click outside
   useEffect(() => {
@@ -202,6 +205,7 @@ export default function AccessibilityWidget() {
     <div ref={panelRef} id="a11y-widget">
       {/* Toggle Button — small blue circle */}
       <button
+        ref={toggleRef}
         onClick={() => setOpen(!open)}
         aria-label={open ? "Close accessibility options" : "Open accessibility options"}
         aria-expanded={open}
@@ -222,7 +226,7 @@ export default function AccessibilityWidget() {
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-ink font-bold text-base">Accessibility</h2>
             <button
-              onClick={() => setOpen(false)}
+              onClick={closeAndReturn}
               aria-label="Close accessibility options"
               className="p-1.5 rounded-lg text-faded hover:text-ink hover:bg-raised/80 transition-colors"
             >

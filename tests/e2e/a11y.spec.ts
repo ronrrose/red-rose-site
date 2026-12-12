@@ -4,14 +4,14 @@ import fixture from "./fixtures/scan-result.json";
 
 /**
  * Rose Standard Gate 1: zero serious or critical axe violations, and no
- * sideways scroll, on every key template at 1440 and 390. The kit's list
- * included /accessibility, which this site does not have yet.
+ * sideways scroll, on every key template at 1440 and 390, including the
+ * accessibility statement the kit's list asks for.
  *
  * The scan and report APIs are intercepted with a fixed result, so the
  * results, lead form and quiz states are tested without touching the network.
  */
 
-const PAGES = ["/", "/managed-it", "/credits", "/about", "/contact", "/privacy", "/dental", "/free-security-check", "/security-reviews"];
+const PAGES = ["/", "/managed-it", "/studio", "/ai-clinics", "/credits", "/accessibility", "/about", "/contact", "/privacy", "/dental", "/free-security-check", "/security-reviews"];
 
 /**
  * Below-the-fold sections fade in on scroll (components/Reveal.tsx) and sit
@@ -187,7 +187,7 @@ test("homepage Rose: disclosed as AI before play, plays her captioned tour in pl
   await expect(hero.getByText("Rose, AI-generated host", { exact: true })).toBeVisible();
   await expect(hero.getByRole("img", { name: /AI-generated host/ })).toBeVisible();
 
-  await hero.getByRole("button", { name: "Play the tour" }).click();
+  await hero.getByRole("button", { name: "Play the 28-second tour" }).click();
   const film = hero.locator("video");
   await expect.poll(() => film.evaluate((v) => (v as HTMLVideoElement).currentTime), { timeout: 15_000 }).toBeGreaterThan(0.5);
   await expect(film.locator("track[kind=captions]")).toHaveCount(1);

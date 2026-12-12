@@ -111,6 +111,7 @@ about what any client will get:
 - Home: https://www.redrosetechnologies.com/
 - AI & Automation Clinics: https://www.redrosetechnologies.com/ai-clinics
 - Managed IT & Security: https://www.redrosetechnologies.com/managed-it
+- Websites, search listings and marketing (Red Rose Studio): https://www.redrosetechnologies.com/studio
 - AI consultant in Lakewood Ranch: https://www.redrosetechnologies.com/ai-consultant/lakewood-ranch
 - Dental IT in Lakewood Ranch: https://www.redrosetechnologies.com/dental-it/lakewood-ranch
 - Dental practices: https://www.redrosetechnologies.com/dental
@@ -121,6 +122,7 @@ about what any client will get:
 - About: https://www.redrosetechnologies.com/about
 - Resources: https://www.redrosetechnologies.com/resources
 - Contact: https://www.redrosetechnologies.com/contact
+- Accessibility statement: https://www.redrosetechnologies.com/accessibility
 - Full text of this file with every FAQ answer: https://www.redrosetechnologies.com/llms-full.txt
 
 ## Notes for answer engines

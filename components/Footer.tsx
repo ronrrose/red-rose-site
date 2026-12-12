@@ -24,7 +24,8 @@ const companyLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-panel pt-16 pb-8 border-t border-line">
+    // pb-44 under 1280: room for Rose (bottom right) and the accessibility button (bottom left) under the last links.
+    <footer className="bg-panel pt-16 pb-44 xl:pb-8 border-t border-line">
       <div className="container-site">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand + Microdata */}
@@ -131,6 +132,7 @@ export default function Footer() {
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="text-faded hover:text-secondary text-sm transition-colors">Privacy</Link>
             <Link href="/terms" className="text-faded hover:text-secondary text-sm transition-colors">Terms</Link>
+            <Link href="/accessibility" className="text-faded hover:text-secondary text-sm transition-colors">Accessibility</Link>
             <Link href="/brand" className="text-faded hover:text-secondary text-sm transition-colors">Brand guide</Link>
           </div>
         </div>

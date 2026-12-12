@@ -105,9 +105,25 @@ export default function ContactContent() {
       utm: readUtmParams(),
     };
 
-    if (!data.firstName || !data.lastName || !data.email) {
+    // Mark each missing or malformed required field, name them in the message, and move focus to the first one
+    // (WCAG 3.3.1, 3.3.3; accessibility review, 2026-12-09).
+    const checks: [string, string, boolean][] = [
+      ["firstName", "first name", data.firstName !== ""],
+      ["lastName", "last name", data.lastName !== ""],
+      ["email", "a valid email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)],
+    ];
+    const bad: HTMLInputElement[] = [];
+    const missing: string[] = [];
+    for (const [name, label, ok] of checks) {
+      const field = form.elements.namedItem(name) as HTMLInputElement;
+      field.setAttribute("aria-invalid", String(!ok));
+      if (ok) field.removeAttribute("aria-describedby");
+      else { field.setAttribute("aria-describedby", "contact-form-error"); bad.push(field); missing.push(label); }
+    }
+    if (bad.length) {
       setStatus("error");
-      setErrorMsg("Please fill in all required fields.");
+      setErrorMsg(`Please add your ${missing.join(", ").replace(/, ([^,]*)$/, " and $1")}.`);
+      bad[0].focus();
       return;
     }
 
@@ -191,7 +207,7 @@ export default function ContactContent() {
                   <div className="text-center py-12">
                     <CheckCircle className="w-14 h-14 text-green-500 mx-auto mb-4" />
                     <h3 className="text-xl font-bold text-ink mb-2">Message sent</h3>
-                    <p className="text-faded text-sm mb-6">Check your inbox for a confirmation. Someone from our team will get back to you within one business day.</p>
+                    <p className="text-faded text-sm mb-6">Check your inbox for a confirmation. A member from our team will reach out to you within one business day.</p>
                     <button
                       onClick={() => setStatus("idle")}
                       className="px-6 py-2.5 rounded-xl border border-line text-secondary font-medium hover:bg-raised/50 transition-colors text-sm"
@@ -263,7 +279,7 @@ export default function ContactContent() {
                     </div>
 
                     {status === "error" && (
-                      <div className="flex items-center gap-2 text-red-500 text-sm" role="alert">
+                      <div id="contact-form-error" className="flex items-center gap-2 text-red-500 text-sm" role="alert">
                         <AlertCircle className="w-4 h-4 shrink-0" />
                         {errorMsg}
                       </div>

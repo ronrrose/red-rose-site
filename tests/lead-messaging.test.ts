@@ -13,7 +13,7 @@ import {
 describe("confirmationMessage", () => {
   it("is the exact approved wording", () => {
     expect(confirmationMessage("Jane Doe")).toBe(
-      "Hi Jane, this is Red Rose Technologies. We got your request and someone from our team will call you. Reply STOP to opt out."
+      "Hi Jane, this is Red Rose Technologies. We got your request and a member from our team will reach out to you shortly. Reply STOP to opt out."
     );
   });
 

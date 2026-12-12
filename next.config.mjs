@@ -19,6 +19,13 @@ const nextConfig = {
     return [
       { source: "/:lang(es|fr|pt)", destination: "/", permanent: true },
       { source: "/:lang(es|fr|pt)/:path*", destination: "/:path*", permanent: true },
+      // Short addresses for print, cards and email: the team names lead to their pages.
+      // Not permanent, so Shield and Labs can move to these addresses later without
+      // browsers holding on to a cached redirect.
+      // Vercel matches paths case-sensitively, so each address takes any mix of
+      // capitals (/shield, /Shield, /SHIELD and so on), as people type them from print.
+      { source: "/:short([sS][hH][iI][eE][lL][dD])", destination: "/managed-it", permanent: false },
+      { source: "/:short([lL][aA][bB][sS])", destination: "/ai-clinics", permanent: false },
     ];
   },
 };

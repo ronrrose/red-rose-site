@@ -144,7 +144,7 @@ export default function AboutContent() {
           <div className="max-w-3xl mx-auto glass-card rounded-2xl p-8 md:p-12">
             <div className="flex flex-col md:flex-row gap-8 items-center md:items-start">
               <Image
-                src="/ron-rose.jpg"
+                src="/img/ron-rose-red-640.jpg"
                 alt="Ron Rose, Founder of Red Rose Technologies"
                 width={96}
                 height={96}

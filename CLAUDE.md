@@ -49,7 +49,7 @@ dashes; sentence case; production deploys need Ron's own words).
   actions), alt text, edited captions, a reduced-motion version of every animation.
 - Design tokens only. Every text/background pair at 4.5:1 or better (3:1 for large text and UI).
 - Server rendering (Next.js), next/image, next/font. Budgets: LCP 2.5 s, INP 200 ms, CLS 0.1.
-- Footer: Privacy and Terms (an Accessibility statement page does not exist yet).
+- Footer: Privacy, Terms and the Accessibility statement (/accessibility).
 - Forms: server validation, bot protection, rate limit, versioned consent text logged with timestamp.
   Health data only to vendors under a BAA.
 - Security headers stay enforced. The Content-Security-Policy in vercel.json is enforced, not

@@ -11,7 +11,7 @@ export async function generateMetadata({
   return {
     title: "About / Why Red Rose",
     description:
-      "Red Rose Technologies: local IT, AI, and automation run by Ron Rose. Google AI certified, CompTIA credentialed. Lakewood Ranch, FL.",
+      "Red Rose Technologies: a local team for IT, AI and automation, led by Ron Rose. Google AI certified, CompTIA credentialed. Lakewood Ranch, FL.",
     openGraph: pageOpenGraph({
       title: "About Red Rose Technologies: Built by an Operator, for Operators",
       description:
