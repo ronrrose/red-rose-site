@@ -25,6 +25,13 @@ const nameMap: Record<string, string> = {
   terms: "Terms of service",
   "ai-automations-dental": "AI automations for dental offices",
   "smb-cybersecurity-checklist": "SMB cybersecurity checklist",
+  // Keyword landing pages (labels match lib/keyword-pages.ts)
+  "it-risk-assessment": "IT risk assessment",
+  "cybersecurity-small-business": "Cybersecurity for small business",
+  "email-hacked-forensic-audit": "Email hacked and forensic audit",
+  "business-process-audit": "Business process audit",
+  "computer-repair": "Computer repair",
+  "ftc-safeguards-rule-wisp": "WISP and FTC Safeguards Rule",
   // City slugs, so "st-petersburg" reads "St. Petersburg", not "St-petersburg"
   ...Object.fromEntries(cities.map((c) => [c.slug, c.name])),
 };
