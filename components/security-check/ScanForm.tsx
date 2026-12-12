@@ -131,7 +131,7 @@ export default function ScanForm() {
           </>
         ) : (
           <>
-            Run the free check
+            Run the complimentary check
             <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </>
         )}

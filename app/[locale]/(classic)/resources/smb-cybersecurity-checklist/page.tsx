@@ -69,7 +69,7 @@ export default function CybersecurityChecklistArticle() {
     },
     {
       title: "Run a vulnerability scan",
-      body: "You don't know what you don't know. A vulnerability scan checks your network, devices, and public-facing systems for known weaknesses: open ports, outdated software, misconfigured firewalls. We offer a free network assessment that covers this. It takes 30 minutes and gives you a clear picture of where you're exposed.",
+      body: "You don't know what you don't know. A vulnerability scan checks your network, devices, and public-facing systems for known weaknesses: open ports, outdated software, misconfigured firewalls. We offer a complimentary network assessment that covers this. It takes 30 minutes and gives you a clear picture of where you're exposed.",
     },
   ];
 
@@ -109,15 +109,15 @@ export default function CybersecurityChecklistArticle() {
             This checklist covers the fundamentals. If you&apos;re in healthcare or dental, you also need to layer on HIPAA-specific controls: risk assessments, Business Associate Agreements, audit logging, and more. If you&apos;re a law firm, bar association data protection rules add another layer.
           </p>
           <p>
-            The fastest way to find out where you stand is a free network assessment. We&apos;ll scan your systems, identify vulnerabilities, and give you a prioritized list of what to fix first, with no commitment required. <Link href="/contact" className="text-accent hover:text-brand-600 font-semibold transition-colors">Talk to us</Link> and let&apos;s get you locked down.
+            The fastest way to find out where you stand is a complimentary network assessment. We&apos;ll scan your systems, identify vulnerabilities, and give you a prioritized list of what to fix first, with no commitment required. <Link href="/contact" className="text-accent hover:text-brand-600 font-semibold transition-colors">Talk to us</Link> and let&apos;s get you locked down.
           </p>
         </div>
 
         <div className="mt-12 p-8 glass-card rounded-2xl text-center">
-          <h3 className="text-xl font-bold text-ink mb-3">Free dark web scan + network assessment</h3>
+          <h3 className="text-xl font-bold text-ink mb-3">Complimentary dark web scan + network assessment</h3>
           <p className="text-faded text-sm mb-6">Find out if your business data has been exposed and where your network is vulnerable. Takes 30 minutes.</p>
           <Link href="/contact?ref=dark-web-scan" className="inline-flex px-8 py-3 bg-brand-700 hover:bg-brand-800 text-white rounded-xl font-semibold transition-all shadow-lg shadow-brand-700/25">
-            Get your free scan
+            Get your complimentary scan
           </Link>
         </div>
       </div>

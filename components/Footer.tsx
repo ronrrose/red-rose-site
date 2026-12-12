@@ -9,7 +9,7 @@ const serviceLinks = [
   { label: "AI & Automation Clinics", href: "/ai-clinics" },
   { label: "Managed IT & security",   href: "/managed-it" },
   { label: "Dental IT support",       href: "/dental" },
-  { label: "Free security check",     href: "/free-security-check" },
+  { label: "Complimentary security check",     href: "/free-security-check" },
   { label: "HIPAA compliance",        href: "/security-reviews" },
   { label: "Cybersecurity",           href: "/security-reviews" },
   { label: "Penetration testing",     href: "/penetration-testing" },
@@ -24,7 +24,7 @@ const companyLinks = [
 
 export default function Footer() {
   return (
-    // pb-44 under 1280: room for Rose (bottom right) and the accessibility button (bottom left) under the last links.
+    // pb-44 under 1280: room for Rose (bottom right) under the last links.
     <footer className="bg-panel pt-16 pb-44 xl:pb-8 border-t border-line">
       <div className="container-site">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
@@ -117,7 +117,7 @@ export default function Footer() {
               href="/contact?ref=dark-web-scan"
               className="block mt-4 p-4 rounded-xl border border-accent/20 bg-[var(--accent-bg)] hover:bg-accent/10 transition-colors"
             >
-              <p className="text-accent font-semibold text-sm">Free dark web scan</p>
+              <p className="text-accent font-semibold text-sm">Complimentary dark web scan</p>
               <p className="text-faded text-xs mt-1">Check if your business data has been exposed.</p>
             </Link>
           </div>

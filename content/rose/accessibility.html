@@ -105,7 +105,7 @@
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Start here</p>
-              <a href="/#checkup">Free IT checkup<span>We review what you run</span></a>
+              <a href="/#checkup">Complimentary IT checkup<span>We review what you run</span></a>
               <a href="/#ron">Who answers<span>Our team, led by Ron Rose</span></a>
             </div>
           </div>
@@ -116,7 +116,7 @@
       <div class="nav__item"><a class="nav__link" href="/#ron">About</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="/#checkup">Book a free IT checkup</a>
+      <a class="btn btn--primary" href="/#checkup"><span>Book a <span class="nav__long">complimentary IT </span>checkup</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -156,8 +156,8 @@
   <div class="wrap">
     <div class="closing__cta close--photo">
       <div class="section-head--split">
-        <div><h2 id="close-h">Book a free IT checkup</h2><p class="t-lead">For medical, dental and law practices around Lakewood Ranch.</p></div>
-        <a class="btn btn--primary" href="/#checkup">Book a free IT checkup<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <div><h2 id="close-h">Book a complimentary IT checkup</h2><p class="t-lead">For medical, dental and law practices around Lakewood Ranch.</p></div>
+        <a class="btn btn--primary" href="/#checkup">Book a complimentary IT checkup<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <div class="close__media" style="--pos: 50% 50%"><picture><source type="image/avif" srcset="/assets/img/photo-tower-640.avif 640w, /assets/img/photo-tower-960.avif 960w, /assets/img/photo-tower-1280.avif 1280w, /assets/img/photo-tower-1920.avif 1920w, /assets/img/photo-tower-2560.avif 2560w" sizes="(max-width: 1023px) 100vw, 1280px"><img src="/assets/img/photo-tower-1280.jpg" srcset="/assets/img/photo-tower-640.jpg 640w, /assets/img/photo-tower-960.jpg 960w, /assets/img/photo-tower-1280.jpg 1280w, /assets/img/photo-tower-1920.jpg 1920w, /assets/img/photo-tower-2560.jpg 2560w" sizes="(max-width: 1023px) 100vw, 1280px" width="1280" height="532" alt="An office floor lit at night behind a glass facade" loading="lazy" decoding="async" data-source="unsplash" data-subject="an office at night"></picture></div>
     </div>
@@ -171,7 +171,7 @@
         </div>
         <div class="span-3 start-7 footer__col">
           <h3>Services</h3>
-          <ul><li><a href="/managed-it">Managed IT and security</a></li><li><a href="/studio">Websites and marketing</a></li><li><a href="/dental">Dental IT</a></li><li><a href="/security-reviews">Security reviews</a></li><li><a href="/free-security-check">Free security check</a></li><li><a href="/ai-clinics">AI and automation</a></li></ul>
+          <ul><li><a href="/managed-it">Managed IT and security</a></li><li><a href="/studio">Websites and marketing</a></li><li><a href="/dental">Dental IT</a></li><li><a href="/security-reviews">Security reviews</a></li><li><a href="/free-security-check">Complimentary security check</a></li><li><a href="/ai-clinics">AI and automation</a></li></ul>
         </div>
         <div class="span-3 start-10 footer__col">
           <h3>Red Rose Technologies</h3>
@@ -191,7 +191,7 @@
     <span class="rose-dock__tag">Rose, AI-generated host</span>
     <p data-dock-line></p>
     <div class="rose__actions" data-dock-actions hidden>
-      <a class="btn btn--primary" href="/#checkup">Book a free IT checkup</a>
+      <a class="btn btn--primary" href="/#checkup">Book a complimentary IT checkup</a>
       <a class="btn btn--secondary" href="/?rose=play">Hear my tour</a>
     </div>
   </div>
@@ -206,7 +206,7 @@
     const show = text => { dl.textContent = text; da.hidden = false; say.hidden = false; me.setAttribute('aria-expanded', 'true'); };
     const hide = () => { say.hidden = true; me.setAttribute('aria-expanded', 'false'); };
     setTimeout(() => dock.classList.add('is-on'), 1200);
-    me.addEventListener('click', () => say.hidden ? show('Want a free IT checkup, or my 28-second tour first?') : hide());
+    me.addEventListener('click', () => say.hidden ? show('Want a complimentary IT checkup, or my 28-second tour first?') : hide());
     dock.querySelector('[data-dock-close]').addEventListener('click', () => { hide(); dock.classList.remove('is-on'); });
     // Escape closes her card and puts focus back on her (WCAG 2.1.1, QA 2026-12-09)
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !say.hidden) { say.hidden = true; me.setAttribute('aria-expanded', 'false'); if (dock.contains(document.activeElement)) me.focus(); } });

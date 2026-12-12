@@ -1,5 +1,5 @@
 /*
-  The free IT checkup form on the redesigned pages (form[data-checkup-form]).
+  The complimentary IT checkup form on the redesigned pages (form[data-checkup-form]).
 
   system.js checks the fields and shows their errors; this sends a valid form to
   /api/contact as JSON, the same request and spam checks as the contact page

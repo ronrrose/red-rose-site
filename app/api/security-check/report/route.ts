@@ -103,7 +103,7 @@ export async function POST(req: NextRequest) {
         phone: body.phone || null,
         company: practice.value,
         role: body.role,
-        summary: `Free Practice Security Check for ${scan.host}: ${scan.score}/100 (${scan.grade}).${hasQuiz ? " Took the Shadow AI quiz." : ""}`,
+        summary: `Complimentary Practice Security Check for ${scan.host}: ${scan.score}/100 (${scan.grade}).${hasQuiz ? " Took the Shadow AI quiz." : ""}`,
         pageUrl: "/free-security-check",
         activityType: "form",
         consentSms: false,

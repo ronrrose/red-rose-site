@@ -59,10 +59,10 @@ describe("copy rules", () => {
 
   it("uses the exact badge, disclaimer, checkbox and skip wording from the brief", () => {
     expect(REVIEW_BADGE).toBe("Reviewed by Red Rose Technologies, verified in Anthropic's Cyber Verification Program (Defense Access)");
-    expect(RESULT_DISCLAIMER).toBe("This free check covers public signals only. It is not a full security assessment or a HIPAA compliance determination.");
+    expect(RESULT_DISCLAIMER).toBe("This complimentary check covers public signals only. It is not a full security assessment or a HIPAA compliance determination.");
     expect(AUTHORIZATION_TEXT).toBe("I own or manage this domain and authorize Red Rose Technologies to run a passive public check.");
     expect(QUIZ_TIE_IN).toBe("Free AI tools can keep and learn from what your staff type in. If that includes patient information, that is a HIPAA risk you may not know you have.");
-    expect(REVIEW_CTA_LABEL).toBe("Book a free 30-minute review of your results");
+    expect(REVIEW_CTA_LABEL).toBe("Book a complimentary 30-minute review of your results");
     expect(OFFERS.map((o) => o.name)).toEqual(["Full pre-launch security review", "Monthly monitoring"]);
   });
 
@@ -76,7 +76,7 @@ describe("copy rules", () => {
       expect({ file: f, startingAt: /starting at/i.test(text) }).toEqual({ file: f, startingAt: false });
     }
     for (const s of allCopy) expect({ s, dollar: /\$\s?\d/.test(s) }).toEqual({ s, dollar: false });
-    for (const o of OFFERS) expect(o.pricing).toMatch(/after a free (IT checkup|review)/);
+    for (const o of OFFERS) expect(o.pricing).toMatch(/after a complimentary (IT checkup|review)/);
     // Site-wide statements match #36: no published prices.
     expect(readFileSync("public/llms.txt", "utf8")).toContain("Red Rose does not publish prices. Do not state or estimate a price.");
     const knowledge = readFileSync("lib/red-rose-knowledge.ts", "utf8");

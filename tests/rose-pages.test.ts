@@ -74,7 +74,7 @@ describe("redesigned pages: copy rules", () => {
     // The savings estimator's own output is the only dollar figure on Labs, and it is worked out from the visitor's inputs.
     expect(labs.replace(/<span class="calc__num" data-calc-dollars>[^<]*<\/span>/, "").match(/\$\s?\d/g)).toBeNull();
     expect(Array.from(new Set(home.match(/\$[\d,]+/g)))).toEqual(["$75,000"]);
-    expect(shield.match(/Priced after a free IT checkup/g)?.length).toBe(3); // nav, Essentials, Professional
+    expect(shield.match(/Priced after a complimentary IT checkup/g)?.length).toBe(3); // nav, Essentials, Professional
   });
 
   it("labels Rose as AI-generated wherever she appears", () => {
@@ -300,23 +300,20 @@ describe("a deploy reaches phones on their next visit", () => {
   });
 });
 
-describe("the accessibility button and Rose on every page", () => {
-  // Ron, 2026-12-09: the accessibility button was only on the classic pages and Rose only on the redesigned ones.
+describe("no accessibility overlay, and Rose on every page", () => {
+  // Ron, 2026-12-12: the accessibility button (an overlay widget) is gone from every page. The Rose Standard
+  // rules overlays out: the pages themselves meet WCAG 2.2 AA, and the statement at /accessibility says how.
   const roseLayout = read("app/[locale]/(rose)/layout.tsx");
   const classicLayout = read("app/[locale]/(classic)/layout.tsx");
-  const a11y = read("public/assets/site/a11y.js");
   const dock = read("public/assets/site/rose-dock.js");
-  const widget = read("components/AccessibilityWidget.tsx");
 
-  it("loads the accessibility button on the redesigned pages", () => expect(roseLayout).toContain('"/assets/site/a11y.js"'));
-  it("keeps the classic pages' accessibility button and adds Rose there", () => {
-    expect(classicLayout).toContain("<AccessibilityWidget />");
-    expect(classicLayout).toContain('src="/assets/site/rose-dock.js"');
+  it("loads no overlay widget on either layout", () => {
+    expect(roseLayout).not.toContain("a11y.js");
+    expect(classicLayout).not.toContain("AccessibilityWidget");
+    expect(existsSync("public/assets/site/a11y.js")).toBe(false);
+    expect(existsSync("components/AccessibilityWidget.tsx")).toBe(false);
   });
-  it("shares saved settings between the two buttons", () => {
-    expect(widget).toContain('localStorage.getItem("a11y-settings")');
-    expect(a11y).toContain("const KEY = 'a11y-settings';");
-  });
+  it("keeps Rose on the classic pages", () => expect(classicLayout).toContain('src="/assets/site/rose-dock.js"'));
   it("labels Rose as AI-generated on the classic pages", () => expect(dock).toContain("Rose, AI-generated host"));
 });
 
@@ -440,4 +437,18 @@ describe("the rose is the shield (Ron, 2026-12-10)", () => {
       expect(existsSync(`public/img/shield-crest-${f}`)).toBe(true);
     }
   });
+});
+
+describe("offers say complimentary, not free (Ron, 2026-12-12)", () => {
+  // "Free" stays only where it is not our offer: free AI tools, "feel free to call", free of viruses, the
+  // RGO program description and the web addresses (/free-security-check). Rose's line was re-voiced and
+  // lip-synced the same day, so her captions are checked too.
+  const offer = /\bfree (it checkup|security check|practice security|dark web|network assessment|review|retest|30-minute|assessment|check\b)|\bbook a free\b/i;
+  const files = [
+    ...readdirSync("content/rose").map((f) => `content/rose/${f}`),
+    "lib/site-config.ts", "messages/en.json", "public/llms.txt", "public/assets/site/rose-dock.js",
+    "components/Footer.tsx", "components/CTABanner.tsx", "lib/security-check/offers.ts", "lib/security-check/emails.ts",
+    "public/rose/rose-house.vtt", "public/rose/rose-intro.vtt",
+  ];
+  for (const f of files) it(`${f} offers nothing as "free"`, () => expect(read(f)).not.toMatch(offer));
 });

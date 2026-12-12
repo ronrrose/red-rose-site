@@ -173,7 +173,7 @@ export default function AboutContent() {
 
       <CTABanner
         heading="Want to have a real conversation?"
-        subtitle="Reach out for a free, no-pressure assessment. If we're a fit, great. If not, you'll still walk away with useful info."
+        subtitle="Reach out for a complimentary, no-pressure assessment. If we're a fit, great. If not, you'll still walk away with useful info."
         primaryLabel={PRIMARY_CTA_LABEL}
       />
     </>
