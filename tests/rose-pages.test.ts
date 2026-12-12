@@ -444,13 +444,14 @@ describe("the rose is the shield (Ron, 2026-12-10)", () => {
 
 describe("offers say complimentary, not free (Ron, 2026-12-12)", () => {
   // "Free" stays only where it is not our offer: free AI tools, "feel free to call", free of viruses, the
-  // RGO program description and the web addresses (/free-security-check). Rose's video captions keep
-  // "free" until her line is re-recorded, because captions must match what she says.
+  // RGO program description and the web addresses (/free-security-check). Rose's line was re-voiced and
+  // lip-synced the same day, so her captions are checked too.
   const offer = /\bfree (it checkup|security check|practice security|dark web|network assessment|review|retest|30-minute|assessment|check\b)|\bbook a free\b/i;
   const files = [
     ...readdirSync("content/rose").map((f) => `content/rose/${f}`),
     "lib/site-config.ts", "messages/en.json", "public/llms.txt", "public/assets/site/rose-dock.js",
     "components/Footer.tsx", "components/CTABanner.tsx", "lib/security-check/offers.ts", "lib/security-check/emails.ts",
+    "public/rose/rose-house.vtt", "public/rose/rose-intro.vtt",
   ];
   for (const f of files) it(`${f} offers nothing as "free"`, () => expect(read(f)).not.toMatch(offer));
 });

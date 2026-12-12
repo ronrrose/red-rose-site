@@ -363,7 +363,7 @@
     // Some iPhone browsers send a desktop or Android name, so an Apple engine with a touch screen counts as iOS too
     // (the Mac has no touch points).
     const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || ((/Apple/.test(navigator.vendor) || /Macintosh/.test(navigator.userAgent)) && navigator.maxTouchPoints > 1);
-    const SRC = ios ? '/rose/rose-cutout-hevc-ios.mp4?v=11' : webkit ? '/rose/rose-cutout-hevc.mp4?v=10' : '/rose/rose-cutout.webm?v=10';
+    const SRC = ios ? '/rose/rose-cutout-hevc-ios.mp4?v=12' : webkit ? '/rose/rose-cutout-hevc.mp4?v=12' : '/rose/rose-cutout.webm?v=12';
     if (ios) rose.classList.add('is-ios');
     const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     // keep focus on the controls when they are swapped (Play, Pause, Keep going), so keyboard users are not dropped to the page top
