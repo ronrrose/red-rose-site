@@ -24,7 +24,7 @@ const companyLinks = [
 
 export default function Footer() {
   return (
-    // pb-44 under 1280: room for Rose (bottom right) and the accessibility button (bottom left) under the last links.
+    // pb-44 under 1280: room for Rose (bottom right) under the last links.
     <footer className="bg-panel pt-16 pb-44 xl:pb-8 border-t border-line">
       <div className="container-site">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
