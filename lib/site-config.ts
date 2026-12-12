@@ -86,10 +86,18 @@ export const SITE_URL = "https://www.redrosetechnologies.com";
  * Removed 2026-11-12: linkedin.com/company/red-rose-technologies resolves,
  * but it is a different company (software testing with an offshore model),
  * not the LLC. Add the LLC's own LinkedIn page here once Ron confirms its URL.
- * No Google Business Profile, Facebook page, YouTube channel or X account was
- * found for the LLC either. Add each one here as it is created.
+ *
+ * Added 2026-12-12: the LLC's Google Business Profile ("Red Rose
+ * Technologies", Computer support and services, 8433 Enterprise Cir, phone
+ * (941) 206-4709, website redrosetechnologies.com). A bare search for the name
+ * showed the UK company's profile, so this link is what ties the name to us.
+ * linkedin.com/company/red-rose-technologies-llc and
+ * facebook.com/RedRoseTechnologies are still unconfirmed: add them once Ron
+ * says they are his.
  */
-export const PROFILE_URLS: string[] = [];
+export const GOOGLE_BUSINESS_PROFILE_URL = "https://maps.google.com/?cid=5775578853837261386";
+
+export const PROFILE_URLS: string[] = [GOOGLE_BUSINESS_PROFILE_URL];
 
 /* ── IndexNow ─────────────────────────────────────────────────────────────
  * Submitting a URL to IndexNow pushes it to Bing and Yandex within minutes

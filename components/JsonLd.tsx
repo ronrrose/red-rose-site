@@ -1,4 +1,5 @@
 import {
+  GOOGLE_BUSINESS_PROFILE_URL,
   POSTAL_ADDRESS_SCHEMA,
   PHONE_SCHEMA,
   PROFILE_URLS,
@@ -14,7 +15,12 @@ export default function JsonLd() {
         "@type": "LocalBusiness",
         "@id": `${SITE_URL}/#organization`,
         name: "Red Rose Technologies LLC",
+        legalName: "Red Rose Technologies LLC",
+        alternateName: "Red Rose Technologies",
         image: `${SITE_URL}/logo.png`,
+        logo: `${SITE_URL}/logo.png`,
+        foundingDate: "2019",
+        hasMap: GOOGLE_BUSINESS_PROFILE_URL,
         description: POSITIONING_DESCRIPTION,
         slogan: POSITIONING.tagline,
         url: SITE_URL,
