@@ -91,13 +91,13 @@ export const SITE_URL = "https://www.redrosetechnologies.com";
  * Technologies", Computer support and services, 8433 Enterprise Cir, phone
  * (941) 206-4709, website redrosetechnologies.com). A bare search for the name
  * showed the UK company's profile, so this link is what ties the name to us.
- * linkedin.com/company/red-rose-technologies-llc and
- * facebook.com/RedRoseTechnologies are still unconfirmed: add them once Ron
- * says they are his.
+ * Ron confirmed the LinkedIn and Facebook pages are his on 2026-12-12.
  */
 export const GOOGLE_BUSINESS_PROFILE_URL = "https://maps.google.com/?cid=5775578853837261386";
+export const LINKEDIN_URL = "https://www.linkedin.com/company/red-rose-technologies-llc";
+export const FACEBOOK_URL = "https://www.facebook.com/RedRoseTechnologies";
 
-export const PROFILE_URLS: string[] = [GOOGLE_BUSINESS_PROFILE_URL];
+export const PROFILE_URLS: string[] = [GOOGLE_BUSINESS_PROFILE_URL, LINKEDIN_URL, FACEBOOK_URL];
 
 /* ── IndexNow ─────────────────────────────────────────────────────────────
  * Submitting a URL to IndexNow pushes it to Bing and Yandex within minutes

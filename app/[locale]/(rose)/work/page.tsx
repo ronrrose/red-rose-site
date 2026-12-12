@@ -131,8 +131,8 @@ export default function WorkPage() {
               <h1 id="work-h">{TITLE}</h1>
               <p className="t-lead">
                 {count(WORK_SITES.length).replace(/^./, (c) => c.toUpperCase())} live sites: {count(clients.length)} for
-                clients and {count(own.length)} for brands Ron Rose founded. Each one says whether we built it or look
-                after it each month, and every link opens the real site.
+                clients and {count(own.length)} for brands Ron Rose founded. Each one says whether we built it, look
+                after it each month, or both, and every link opens the real site.
               </p>
               <div className="btn-row">
                 <a className="btn btn--primary" href="/contact">

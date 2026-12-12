@@ -40,8 +40,18 @@ describe("business identity schema", () => {
   });
 
   it("never claims the UK company or its listings as ours", () => {
-    const urls = (business().sameAs as string[]).join(" ");
-    expect(urls).not.toMatch(/cloudtango|company-information\.service\.gov\.uk|redrose\.io|linkedin\.com\/company\/red-rose-technologies$/);
+    const urls = business().sameAs as string[];
+    expect(urls.join(" ")).not.toMatch(/cloudtango|company-information\.service\.gov\.uk|redrose\.io/);
+    // linkedin.com/company/red-rose-technologies (no -llc) is a different company.
+    expect(urls.filter((u) => /linkedin\.com\/company\/red-rose-technologies\/?$/.test(u))).toEqual([]);
+  });
+
+  it("links the LinkedIn and Facebook pages Ron confirmed as ours (2026-12-12)", () => {
+    expect(business().sameAs).toEqual([
+      "https://maps.google.com/?cid=5775578853837261386",
+      "https://www.linkedin.com/company/red-rose-technologies-llc",
+      "https://www.facebook.com/RedRoseTechnologies",
+    ]);
   });
 });
 

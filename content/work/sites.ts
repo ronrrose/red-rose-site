@@ -87,23 +87,23 @@ export const WORK_SITES: WorkSite[] = [
     slug: "brhpc",
     name: "Broward Regional Health Planning Council",
     kind: "client",
-    role: "care",
+    role: "built",
     url: "https://www.brhpc.org/",
     host: "brhpc.org",
     summary:
       "The site for Broward County's regional health planning council, with its health programs, publications, data and careers.",
-    facts: ["Monthly updates, backups and monitoring", "Duda"],
+    facts: ["Built from scratch", "Monthly updates, backups and monitoring", "Duda"],
   },
   {
     slug: "hivpc",
     name: "Broward County HIV Health Services Planning Council",
     kind: "client",
-    role: "care",
+    role: "built",
     url: "https://www.browardhivpc.org/",
     host: "browardhivpc.org",
     summary:
       "The site for the Broward County board that plans HIV care and sets priorities for Ryan White Part A funds, with its calendar, committees and publications.",
-    facts: ["Monthly updates, backups and monitoring", "Duda"],
+    facts: ["Built from scratch", "Monthly updates, backups and monitoring", "Duda"],
   },
   {
     slug: "red-rose-technologies",
