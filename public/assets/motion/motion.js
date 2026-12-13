@@ -24,7 +24,11 @@
     system's pause button (one per panel, shared with ui.js). ui.js restarts its own fragments.
   - switches: a click on .m-switch flips aria-checked unless a handler before it called
     preventDefault().
-  Under prefers-reduced-motion: no entrance, no indicator travel, no tick, no loops, no restart.
+  - magnet: a primary button (.btn--primary, or any [data-m-magnet]) leans up to 6px toward a mouse or
+    trackpad pointer over it and settles back when the pointer leaves. Fine pointers only: touch, a pen
+    and the keyboard never move it. It sets the button's own `translate`, so the hover lift and the
+    press in motion.css (transform) still play on top.
+  Under prefers-reduced-motion: no entrance, no indicator travel, no tick, no loops, no restart, no magnet.
 */
 const html = document.documentElement;
 const reducedQ = matchMedia('(prefers-reduced-motion: reduce)');
@@ -388,6 +392,22 @@ function enter() {
   setTimeout(finish, 2400);   // whatever stalls (a hidden tab), the hero stands after 2.4 s
 }
 
+/* ---------------------------------------------------------------- magnet */
+function magnet() {
+  if (reduced() || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll('.btn--primary, [data-m-magnet]').forEach(b => {
+    if (b.dataset.mMagnet === 'on') return;
+    b.dataset.mMagnet = 'on';
+    b.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = b.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      b.style.translate = `${(x * 12).toFixed(1)}px ${(y * 6).toFixed(1)}px`;
+    });
+    b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+  });
+}
+
 /* ---------------------------------------------------------------- start */
 export function init() {
   if (html.dataset.motion === 'off') { html.classList.add('m-enter-done'); return; }
@@ -397,6 +417,7 @@ export function init() {
   try { tabs(); } catch (e) { console.warn('motion.js: tabs', e); }
   try { counts(); } catch (e) { console.warn('motion.js: counts', e); }
   try { loops(); } catch (e) { console.warn('motion.js: loops', e); }
+  try { magnet(); } catch (e) { console.warn('motion.js: magnet', e); }
 }
 /** call again after the page adds markup (a tab list, a stat, a loop) */
 export const refresh = init;
