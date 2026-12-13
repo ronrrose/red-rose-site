@@ -179,7 +179,7 @@ export default function BrandPage() {
         <div className="glass-card mb-14 rounded-2xl p-6">
           <p className="mb-2 text-3xl font-extrabold tracking-tight text-ink">Inter</p>
           <p className="text-sm leading-relaxed text-secondary">
-            Headings in Extra Bold, body text in Regular. Inter is free from{" "}
+            Headings in Extra Bold, body text in Regular. Inter is available from{" "}
             <a
               href="https://fonts.google.com/specimen/Inter"
               target="_blank"
