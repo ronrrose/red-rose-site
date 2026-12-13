@@ -31,7 +31,7 @@ export const translations: Record<string, Record<string, string>> = {
     "nav.resources": "Recursos",
     "nav.contact": "Contacto",
     "nav.getAssessment": "Evaluaci\u00f3n",
-    "nav.getFreeAssessment": "Evaluaci\u00f3n Gratuita",
+    "nav.getFreeAssessment": "Evaluaci\u00f3n de Cortes\u00eda",
   },
   pt: {
     "nav.home": "In\u00edcio",
@@ -42,7 +42,7 @@ export const translations: Record<string, Record<string, string>> = {
     "nav.resources": "Recursos",
     "nav.contact": "Contato",
     "nav.getAssessment": "Avalia\u00e7\u00e3o",
-    "nav.getFreeAssessment": "Avalia\u00e7\u00e3o Gratuita",
+    "nav.getFreeAssessment": "Avalia\u00e7\u00e3o de Cortesia",
   },
   fr: {
     "nav.home": "Accueil",
@@ -53,6 +53,6 @@ export const translations: Record<string, Record<string, string>> = {
     "nav.resources": "Ressources",
     "nav.contact": "Contact",
     "nav.getAssessment": "\u00c9valuation",
-    "nav.getFreeAssessment": "\u00c9valuation Gratuite",
+    "nav.getFreeAssessment": "\u00c9valuation Offerte",
   },
 };
