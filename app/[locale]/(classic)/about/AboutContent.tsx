@@ -6,6 +6,7 @@ import { POSITIONING } from "@/lib/positioning";
 import CTABanner from "@/components/CTABanner";
 import { ShieldCheck, Users, Lightbulb, HeartHandshake, Award } from "lucide-react";
 import { PRIMARY_CTA_LABEL } from "@/lib/site-config";
+import RuledList from "@/components/RuledList";
 
 const differentiators = [
   {
@@ -97,17 +98,10 @@ export default function AboutContent() {
               Four things we don&apos;t bend on
             </h2>
           </div>
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {differentiators.map((d) => (
-              <div key={d.title} className="glass-card p-8 rounded-2xl">
-                <div className="w-12 h-12 bg-[var(--accent-bg)] border border-[var(--accent-border)] rounded-xl flex items-center justify-center mb-5 text-accent">
-                  <d.icon className="w-6 h-6" aria-hidden="true" />
-                </div>
-                <h3 className="text-lg font-bold text-ink mb-2">{d.title}</h3>
-                <p className="text-faded text-sm leading-relaxed">{d.description}</p>
-              </div>
-            ))}
-          </div>
+          <RuledList
+            className="max-w-4xl mx-auto"
+            items={differentiators.map(({ icon, title, description }) => ({ icon, title, text: description }))}
+          />
         </div>
       </section>
 

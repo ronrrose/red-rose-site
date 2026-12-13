@@ -6,10 +6,6 @@ import {
   Code2,
   Cloud,
   PhoneCall,
-  ListOrdered,
-  ClipboardList,
-  RefreshCw,
-  CalendarClock,
   Briefcase,
   BadgeCheck,
   ShieldCheck,
@@ -21,6 +17,7 @@ import type { Locale } from "@/i18n/config";
 import DotPattern from "@/components/magicui/dot-pattern";
 import TrustStrip from "@/components/TrustStrip";
 import FaqList from "@/components/FaqList";
+import RuledList from "@/components/RuledList";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site-config";
 import { POSITIONING } from "@/lib/positioning";
 import {
@@ -56,7 +53,6 @@ export async function generateMetadata({ params }: { params: { locale: Locale } 
 }
 
 const AREA_ICONS = [Globe, Code2, Cloud, PhoneCall];
-const DELIVERABLE_ICONS = [ListOrdered, ClipboardList, RefreshCw, CalendarClock];
 const WHY_ICONS = [Briefcase, BadgeCheck, ShieldCheck, MapPin];
 
 const btnPrimary =
@@ -118,31 +114,21 @@ export default function SecurityReviewsPage() {
       <section className="section-padding border-t border-line" aria-labelledby="review-heading">
         <div className="container-site">
           <SectionHeading id="review-heading" eyebrow="What we review" title="Four areas, one review" />
-          <ul className="grid gap-6 md:grid-cols-2">
-            {REVIEW_AREAS.map(({ title, text }, i) => {
-              const Icon = AREA_ICONS[i];
-              return (
-                <li key={title} className="glass-card rounded-2xl p-6">
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-bg)] text-accent">
-                    <Icon className="h-6 w-6" aria-hidden="true" />
-                  </div>
-                  <h3 className="mb-2 text-lg font-semibold text-ink">{title}</h3>
-                  <p className="text-sm leading-relaxed text-secondary">{text}</p>
-                </li>
-              );
-            })}
-          </ul>
+          <RuledList
+            className="mx-auto max-w-5xl"
+            items={REVIEW_AREAS.map(({ title, text }, i) => ({ icon: AREA_ICONS[i], title, text }))}
+          />
         </div>
       </section>
 
       <section className="section-padding border-t border-line bg-panel" aria-labelledby="data-heading">
         <div className="container-site max-w-4xl">
-          <div className="glass-card flex flex-col gap-6 rounded-2xl p-6 md:flex-row md:items-start md:p-10">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-bg)] text-accent">
-              <Lock className="h-7 w-7" aria-hidden="true" />
-            </div>
+          <div className="glass-card rounded-2xl p-6 md:p-10">
             <div>
-              <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-accent">Patient data</p>
+              <p className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-accent">
+                <Lock className="h-4 w-4" aria-hidden="true" />
+                Patient data
+              </p>
               <h2 id="data-heading" className="mb-5 text-2xl font-bold text-ink md:text-4xl [text-wrap:balance]">
                 How patient data stays safe
               </h2>
@@ -162,19 +148,16 @@ export default function SecurityReviewsPage() {
       <section className="section-padding border-t border-line" aria-labelledby="get-heading">
         <div className="container-site">
           <SectionHeading id="get-heading" eyebrow="What you get" title="Findings you can act on" />
-          <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {DELIVERABLES.map(({ title, text }, i) => {
-              const Icon = DELIVERABLE_ICONS[i];
-              return (
-                <li key={title} className="glass-card rounded-2xl p-6">
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-bg)] text-accent">
-                    <Icon className="h-6 w-6" aria-hidden="true" />
-                  </div>
-                  <h3 className="mb-2 text-lg font-semibold text-ink">{title}</h3>
-                  <p className="text-sm leading-relaxed text-secondary">{text}</p>
-                </li>
-              );
-            })}
+          <ol className="grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-4">
+            {DELIVERABLES.map(({ title, text }, i) => (
+              <li key={title} className="border-t border-line pt-6">
+                <span className="mb-5 block text-5xl font-bold leading-none tabular-nums text-accent" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mb-2 text-lg font-semibold text-ink">{title}</h3>
+                <p className="text-base leading-relaxed text-secondary [text-wrap:pretty]">{text}</p>
+              </li>
+            ))}
           </ol>
         </div>
       </section>
@@ -187,12 +170,18 @@ export default function SecurityReviewsPage() {
             title="Three ways to start"
             intro="Every package is scoped and priced after a complimentary review call, because it depends on what you need checked."
           />
-          <ul className="grid gap-6 md:grid-cols-3">
-            {PACKAGES.map((p) => (
-              <li key={p.name} className="glass-card flex flex-col rounded-2xl p-6 md:p-8">
-                <h3 className="mb-3 text-xl font-bold text-ink">{p.name}</h3>
-                <p className="mb-6 flex-1 text-sm leading-relaxed text-secondary">{p.covers}</p>
-                <p className="text-sm font-semibold text-accent">{PRICING_LINE}</p>
+          <ul className="mx-auto max-w-5xl border-t border-line">
+            {PACKAGES.map((p, i) => (
+              <li
+                key={p.name}
+                className="grid gap-2 border-b border-line py-7 md:grid-cols-[2.5rem_minmax(0,14rem)_minmax(0,1fr)_auto] md:gap-8"
+              >
+                <span className="text-sm font-semibold tabular-nums text-accent" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="text-xl font-bold text-ink">{p.name}</h3>
+                <p className="text-base leading-relaxed text-secondary [text-wrap:pretty]">{p.covers}</p>
+                <p className="text-sm font-semibold text-accent md:pt-1 md:text-right">{PRICING_LINE}</p>
               </li>
             ))}
           </ul>
@@ -202,11 +191,11 @@ export default function SecurityReviewsPage() {
       <section className="section-padding border-t border-line" aria-labelledby="why-heading">
         <div className="container-site">
           <SectionHeading id="why-heading" eyebrow="Why Red Rose" title="Who is doing the review" />
-          <ul className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-2">
+          <ul className="mx-auto grid max-w-5xl gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {WHY_RED_ROSE.map((claim, i) => {
               const Icon = WHY_ICONS[i];
               return (
-                <li key={claim} className="glass-card flex items-start gap-4 rounded-2xl p-6">
+                <li key={claim} className="flex items-start gap-3">
                   <Icon className="mt-0.5 h-6 w-6 shrink-0 text-accent" aria-hidden="true" />
                   <div>
                     <p className="text-base font-semibold text-ink">{claim}</p>

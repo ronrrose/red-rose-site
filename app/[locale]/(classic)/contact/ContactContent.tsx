@@ -184,15 +184,15 @@ export default function ContactContent() {
                 <h3 className="text-lg font-bold text-ink mb-6">Or just reach out</h3>
                 <ul className="space-y-5">
                   <li className="flex items-center gap-4 text-secondary">
-                    <div className="w-10 h-10 rounded-lg bg-[var(--accent-bg)] border border-[var(--accent-border)] flex items-center justify-center text-accent shrink-0"><Phone className="w-5 h-5" aria-hidden="true" /></div>
+                    <Phone className="w-5 h-5 shrink-0 text-accent" aria-hidden="true" />
                     <div><a href={PHONE_HREF} className="text-ink font-semibold text-sm hover:text-accent transition-colors">{PHONE_DISPLAY}</a><p className="text-faded text-xs">Mon through Fri, 8am to 6pm EST</p></div>
                   </li>
                   <li className="flex items-center gap-4 text-secondary">
-                    <div className="w-10 h-10 rounded-lg bg-[var(--accent-bg)] border border-[var(--accent-border)] flex items-center justify-center text-accent shrink-0"><Mail className="w-5 h-5" aria-hidden="true" /></div>
+                    <Mail className="w-5 h-5 shrink-0 text-accent" aria-hidden="true" />
                     <div><p className="text-ink font-semibold text-sm break-all">info@redrosetechnologies.com</p><p className="text-faded text-xs">Usually responds within a couple hours</p></div>
                   </li>
                   <li className="flex items-center gap-4 text-secondary">
-                    <div className="w-10 h-10 rounded-lg bg-[var(--accent-bg)] border border-[var(--accent-border)] flex items-center justify-center text-accent shrink-0"><MapPin className="w-5 h-5" aria-hidden="true" /></div>
+                    <MapPin className="w-5 h-5 shrink-0 text-accent" aria-hidden="true" />
                     <div><p className="text-ink font-semibold text-sm">Lakewood Ranch, FL</p><p className="text-faded text-xs">Serving Manatee &amp; Sarasota Counties</p></div>
                   </li>
                 </ul>

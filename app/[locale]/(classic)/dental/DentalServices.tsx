@@ -4,8 +4,9 @@ import FeatureGrid from "@/components/FeatureGrid";
 import { ServerCog, Stethoscope, ClipboardCheck, Crosshair, Bot, Cloud } from "lucide-react";
 
 /*
- * A client file because FeatureGrid is a client component and the icons are
- * components, which cannot cross the server/client boundary as props.
+ * Kept as its own file so the icon components and the list that uses them stay
+ * together. Icons are components, which cannot cross the server/client
+ * boundary as props.
  */
 const SERVICES = [
   { icon: ServerCog, title: "Managed IT and security", description: "24/7 network monitoring, patching, backup and proactive support for the whole office, from the front desk to the operatories." },
