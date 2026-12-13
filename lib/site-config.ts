@@ -19,24 +19,29 @@ export const PHONE_SCHEMA = "+1-941-206-4709";
 export const PHONE_PLACEHOLDER = "(941) 555-0123";
 
 /* ── Address ──────────────────────────────────────────────────────────────
- * The Lakewood Ranch office (Ron's workspace at Suite 100). The Google Business
- * Profile uses the same address, kept hidden there as a service-area business;
+ * The office address exactly as the Google Business Profile lists it:
+ * "8433 Enterprise Cir, Bradenton, FL 34202" (no suite; the postal city for
+ * 34202 is Bradenton). The profile keeps it hidden as a service-area business;
  * the site shows it so Google sees one consistent name, address and phone.
+ * Lakewood Ranch stays the city we name in marketing copy (HOME_CITY below).
  * Consumers: footer microdata, LocalBusiness and /security-reviews JSON-LD,
  * Ava's briefing, and the security check's follow-up email footer.
  * Set both to null to fall back to a city-only address.
  */
-export const STREET_ADDRESS: string | null = "8433 Enterprise Circle, Suite 100";
+export const STREET_ADDRESS: string | null = "8433 Enterprise Cir";
 export const POSTAL_CODE: string | null = "34202";
 
-export const ADDRESS_LOCALITY = "Lakewood Ranch";
+export const ADDRESS_LOCALITY = "Bradenton";
 export const ADDRESS_REGION = "FL";
 export const ADDRESS_COUNTRY = "US";
 
-/** "8433 Enterprise Circle, Suite 100, Lakewood Ranch, FL 34202", or city and state only. */
+/** "8433 Enterprise Cir, Bradenton, FL 34202", or city and state only. */
 export const FULL_ADDRESS = [STREET_ADDRESS, `${ADDRESS_LOCALITY}, ${ADDRESS_REGION}${POSTAL_CODE ? ` ${POSTAL_CODE}` : ""}`]
   .filter(Boolean)
   .join(", ");
+
+/** The city named in marketing copy and page kickers. Not the postal city. */
+export const HOME_CITY = "Lakewood Ranch";
 
 /** schema.org PostalAddress for every JSON-LD block, so they never disagree. */
 export const POSTAL_ADDRESS_SCHEMA = {
