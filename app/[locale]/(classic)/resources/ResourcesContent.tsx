@@ -2,13 +2,12 @@
 
 import Hero from "@/components/Hero";
 import CTABanner from "@/components/CTABanner";
-import { ArrowRight, BookOpen, Shield, Bot } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { PRIMARY_CTA_LABEL } from "@/lib/site-config";
 
 const articles = [
   {
-    icon: Bot,
     category: "AI & Automation",
     title: "5 AI automations every dental office should set up this week",
     excerpt: "Stop copy-pasting patient reminders, appointment confirmations, and intake forms. These five no-code automations take under an hour to set up.",
@@ -16,7 +15,6 @@ const articles = [
     href: "/resources/ai-automations-dental",
   },
   {
-    icon: Shield,
     category: "Cybersecurity",
     title: "The SMB cybersecurity checklist: 12 things to do before you get hacked",
     excerpt: "Most small businesses think they're too small to get targeted. They're not. Here's a plain-English checklist to lock things down.",
@@ -24,7 +22,6 @@ const articles = [
     href: "/resources/smb-cybersecurity-checklist",
   },
   {
-    icon: BookOpen,
     category: "Compliance",
     title: "HIPAA in 2026: what changed and what you need to do now",
     excerpt: "New enforcement priorities, updated breach rules, and telehealth-specific requirements. Here's what your practice needs to act on.",
@@ -45,44 +42,42 @@ export default function ResourcesContent() {
 
       <section className="section-padding border-t border-line">
         <div className="container-site">
-          <div className="grid md:grid-cols-3 gap-8">
-            {articles.map((article) => {
-              const cardClass = "glass-card rounded-2xl overflow-hidden group hover:bg-raised/50 transition-colors flex flex-col";
-              const inner = (
-                <>
-                  <div className="h-48 bg-raised flex items-center justify-center">
-                    <article.icon className="w-16 h-16 text-accent/30" aria-hidden="true" />
-                  </div>
-                  <div className="p-8 flex flex-col flex-1">
-                    <div className="flex items-center gap-3 mb-4">
-                      <span className="text-xs font-bold text-accent uppercase tracking-wider">{article.category}</span>
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--accent-bg)] text-accent border border-[var(--accent-border)]">{article.tag}</span>
-                    </div>
-                    <h3 className="text-lg font-bold text-ink mb-3 leading-snug">{article.title}</h3>
-                    <p className="text-faded text-sm leading-relaxed mb-6 flex-1">{article.excerpt}</p>
+          <ul className="mx-auto max-w-5xl border-t border-line">
+            {articles.map((article) => (
+              <li
+                key={article.title}
+                className={`relative grid gap-3 border-b border-line px-4 py-8 md:grid-cols-[11rem_minmax(0,1fr)_auto] md:gap-10 ${
+                  article.href ? "group rounded-xl transition-colors hover:bg-raised/60 has-[a:focus-visible]:outline has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent" : ""
+                }`}
+              >
+                <p className="text-xs font-bold uppercase tracking-wider text-accent md:pt-1.5">
+                  {article.category}
+                  <span className="mt-1 block font-semibold normal-case tracking-normal text-faded">{article.tag}</span>
+                </p>
+                <div>
+                  <h2 className="text-xl font-bold leading-snug text-ink md:text-2xl [text-wrap:balance]">
                     {article.href ? (
-                      <span className="inline-flex items-center gap-1.5 text-accent text-sm font-semibold group-hover:gap-2.5 transition-all">
-                        Read Article <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                      </span>
+                      <Link href={article.href} className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none">
+                        {article.title}
+                      </Link>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 text-faded text-sm font-semibold cursor-default">
-                        Coming soon
-                      </span>
+                      article.title
                     )}
-                  </div>
-                </>
-              );
-              return article.href ? (
-                <Link key={article.title} href={article.href} className={cardClass}>
-                  {inner}
-                </Link>
-              ) : (
-                <div key={article.title} className={cardClass}>
-                  {inner}
+                  </h2>
+                  <p className="mt-3 max-w-2xl text-base leading-relaxed text-secondary [text-wrap:pretty]">{article.excerpt}</p>
                 </div>
-              );
-            })}
-          </div>
+                <p className="text-sm font-semibold md:pt-2 md:text-right">
+                  {article.href ? (
+                    <span className="inline-flex items-center gap-1.5 text-accent transition-all group-hover:gap-2.5" aria-hidden="true">
+                      Read the {article.tag.toLowerCase()} <ArrowRight className="h-4 w-4" />
+                    </span>
+                  ) : (
+                    <span className="text-faded">Coming soon</span>
+                  )}
+                </p>
+              </li>
+            ))}
+          </ul>
           <div className="text-center mt-16">
             <p className="text-faded text-lg">More on the way. Want to know when they drop?{" "}<Link href="/contact" className="text-accent hover:text-brand-600 font-semibold transition-colors">Get on the list &rarr;</Link></p>
           </div>

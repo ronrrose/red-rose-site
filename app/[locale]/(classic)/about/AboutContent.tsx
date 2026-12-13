@@ -4,7 +4,7 @@ import Image from "next/image";
 import Hero from "@/components/Hero";
 import { POSITIONING } from "@/lib/positioning";
 import CTABanner from "@/components/CTABanner";
-import { ShieldCheck, Users, Lightbulb, HeartHandshake, Award } from "lucide-react";
+import { ShieldCheck, Users, Lightbulb, HeartHandshake } from "lucide-react";
 import { PRIMARY_CTA_LABEL } from "@/lib/site-config";
 import RuledList from "@/components/RuledList";
 
@@ -112,23 +112,25 @@ export default function AboutContent() {
             <p className="text-accent font-semibold tracking-wide uppercase text-sm mb-3">Credentials</p>
             <h2 className="text-3xl md:text-5xl font-bold text-ink">We did the homework</h2>
           </div>
-          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <ul className="max-w-5xl mx-auto border-t border-line">
             {credentials.map((c) => (
-              <div key={c.label} className="glass-card p-6 rounded-2xl flex items-start gap-4">
-                <Award className="w-8 h-8 text-accent shrink-0 mt-1" aria-hidden="true" />
-                <div>
-                  <h3 className="text-ink font-bold mb-1">{c.label}</h3>
-                  <p className="text-faded text-sm leading-relaxed mb-1">{c.detail}</p>
-                  <p className="text-faded text-xs">
-                    Issued by {c.issuer}
-                    {c.verifyUrl && (
-                      <> &middot; <a href={c.verifyUrl} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-brand-600 transition-colors">Verify on Credly<span className="sr-only"> (opens in a new tab)</span></a></>
-                    )}
-                  </p>
-                </div>
-              </div>
+              <li
+                key={c.label}
+                className="grid gap-2 border-b border-line py-6 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)_minmax(0,13rem)] md:gap-10"
+              >
+                <h3 className="text-lg font-bold text-ink">{c.label}</h3>
+                <p className="text-base leading-relaxed text-secondary [text-wrap:pretty]">{c.detail}</p>
+                <p className="text-sm text-faded md:text-right">
+                  Issued by {c.issuer}
+                  {c.verifyUrl && (
+                    <span className="block">
+                      <a href={c.verifyUrl} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-brand-600 transition-colors">Verify on Credly<span className="sr-only"> (opens in a new tab)</span></a>
+                    </span>
+                  )}
+                </p>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
