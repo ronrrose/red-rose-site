@@ -46,6 +46,11 @@ export const metadata: Metadata = {
     card: "summary_large_image",
   },
   metadataBase: new URL(SITE_URL),
+  // Google Search Console ownership (URL-prefix property for the www origin,
+  // rrose@redrosetechnologies.com). Removing it un-verifies the property.
+  verification: {
+    google: "HN0vkNqRYnEtxYca-5GP-gkkR7F3x7zhUsvj88zzBEs",
+  },
   alternates: {
     canonical: SITE_URL,
   },
