@@ -55,29 +55,10 @@ export default function JsonLd() {
           name: "Ron Rose",
           jobTitle: "Founder & CTO",
         },
-        review: [
-          {
-            "@type": "Review",
-            author: { "@type": "Person", name: "Dr. Yudancy Gangi, DMD" },
-            reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-            reviewBody:
-              "Ron looked at what we were spending and found $75,000 a year in savings. He moved us from Eaglesoft servers to Curve Dental in the cloud, switched our phones from Adit to Mango Voice, and got us off ADP onto Gusto for payroll.",
-          },
-          {
-            "@type": "Review",
-            author: { "@type": "Person", name: "Jonathan Hill" },
-            reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-            reviewBody:
-              "We've worked with Ron since 2011. He built out our enterprise network for over 115 staff members, and it's still running strong today.",
-          },
-          {
-            "@type": "Review",
-            author: { "@type": "Person", name: "James Torres, Esq." },
-            reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-            reviewBody:
-              "Our last IT company took three days to return calls. Ron picks up the phone. His team caught a vulnerability on our network before it turned into a nightmare.",
-          },
-        ],
+        // No review or rating markup here: Google does not show review
+        // snippets for reviews a business publishes about itself, and Search
+        // Console flagged the three testimonials as invalid items. The quotes
+        // stay visible on the page.
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "IT Services",

@@ -4,7 +4,7 @@ import FAQSection from "@/components/FAQSection";
 import CTABanner from "@/components/CTABanner";
 import type { KeywordPage } from "@/lib/keyword-pages";
 import {
-  ADDRESS_LOCALITY,
+  HOME_CITY,
   ADDRESS_REGION,
   PHONE_DISPLAY,
   PHONE_HREF,
@@ -49,7 +49,7 @@ export default function KeywordLandingPage({ page }: { page: KeywordPage }) {
         <div className="container-site relative z-10">
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-line bg-panel text-accent text-sm font-semibold mb-8">
             <MapPin className="w-4 h-4" aria-hidden="true" />
-            {page.kicker} · {ADDRESS_LOCALITY}, {ADDRESS_REGION}
+            {page.kicker} · {HOME_CITY}, {ADDRESS_REGION}
           </span>
 
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-ink leading-[1.08] mb-8 max-w-4xl">
