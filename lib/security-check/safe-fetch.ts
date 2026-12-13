@@ -28,7 +28,7 @@ import { isBlockedAddress } from "@/lib/security-check/ip";
  */
 
 export const SCANNER_USER_AGENT =
-  "RedRoseSecurityCheck/1.0 (+https://www.redrosetechnologies.com/free-security-check)";
+  "RedRoseSecurityCheck/1.0 (+https://www.redrosetechnologies.com/complimentary-security-check)";
 
 export const MAX_REDIRECTS = 3;
 export const DEFAULT_TIMEOUT_MS = 8000;

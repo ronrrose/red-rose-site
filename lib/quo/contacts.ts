@@ -55,7 +55,7 @@ export type UpsertContactInput = {
   phoneE164?: string | null;
   email?: string | null;
   sourceUrl?: string | null;
-  /** Free-text note body holding the structured lead detail. */
+  /** Open-text note body holding the structured lead detail. */
   note?: string | null;
 };
 

@@ -50,7 +50,7 @@ export async function GET(req: Request): Promise<Response> {
       name: lead.name,
       scan: scan?.result ?? null,
       postalAddress: config.postalAddress,
-      unsubscribeUrl: `${SITE_URL}/free-security-check/unsubscribe?t=${encodeURIComponent(token)}`,
+      unsubscribeUrl: `${SITE_URL}/complimentary-security-check/unsubscribe?t=${encodeURIComponent(token)}`,
       oneClickUrl: `${SITE_URL}/api/security-check/unsubscribe?t=${encodeURIComponent(token)}`,
     });
     if (ok) {

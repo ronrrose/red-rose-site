@@ -980,7 +980,7 @@ html[data-tone="dark"] .footer--dark {
          <a class="link" href="https://www.openstreetmap.org/search?query=..">Get directions</a></div>
        <div class="visit__col"><dl class="hours" data-tz="Europe/Berlin"><dt>Mon to Fri</dt><dd>8 to 18</dd></dl></div>
      </div>
-     <ul class="visit__rows"><li><span>Access</span><span>Step-free at the front door</span></li></ul>
+     <ul class="visit__rows"><li><span>Access</span><span>Level entry at the front door</span></li></ul>
    </div></div></section> */
 .visit { display: grid; gap: var(--s-5); color: var(--ink); }
 .visit__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; }
@@ -1038,7 +1038,7 @@ footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
 /* the 640px button (product, service, place) stays within half the .wrap, so it never stands over half of it off its
    right line: on a place's 1200px column it is 600 (SR-6) */
 @media (min-width: 640px) { .closing__cta.close--type > .btn--xl:not(.btn--wide) { width: min(50%, 640px); } }
-/* the name across the .wrap: sized in layout.js-free CSS from the container (8 letters fill 1280) */
+/* the name across the .wrap: sized in CSS alone (no layout.js) from the container (8 letters fill 1280) */
 .close__word { margin-top: auto; font: var(--display-weight) clamp(64px, 14.5vw, 216px)/.86 var(--font-display); letter-spacing: -0.045em;
                white-space: nowrap; overflow: clip; color: var(--ink); }
 .closing__links { display: grid; gap: var(--s-7); }

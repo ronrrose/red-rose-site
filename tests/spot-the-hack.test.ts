@@ -56,10 +56,10 @@ describe("the game page", () => {
     }
   });
 
-  it('says "complimentary" for offers; "free" appears only inside the fake Discord scam', () => {
+  it('says "complimentary" and never the word "free", not even in the fake scams (Ron, 2026-12-13)', () => {
     expect(game).toContain("Book my complimentary check");
-    const hits = (game.match(/\bfree \w+/gi) ?? []).map((h) => h.toLowerCase());
-    expect(hits).toEqual(["free nitro", "free premium"]); // the scam's bait and its explanation
+    expect(game).not.toMatch(/\bfree\b/i);
+    expect(game).toContain("yo Nitro for a year on me"); // the Discord scam keeps its bait without the word
   });
 
   it("has no em dashes, no prototype label and no unregistered domain", () => {

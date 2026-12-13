@@ -29,10 +29,9 @@ describe("/work: copy rules", () => {
   });
 
   it('says "complimentary" for offers, never "free"', () => {
-    // The one kept "free" is RGO's own description of its program (Ron, 2026-12-12), not our offer.
-    const kept = /\bfree stock market program\b/gi;
+    // No exceptions since 2026-12-13: RGO's program is "complimentary" too.
     for (const f of FILES) {
-      const hits = read(f).replace(kept, "").match(/\bfree\b[^\n]{0,40}/gi);
+      const hits = read(f).match(/\bfree\b[^\n]{0,40}/gi);
       expect({ f, hits }).toEqual({ f, hits: null });
     }
     expect(WORK_SITES.find((s) => s.slug === "gs-fitness")?.summary).toMatch(/complimentary 15-minute workout/);

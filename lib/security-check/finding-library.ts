@@ -30,7 +30,7 @@ export const FINDING_LIBRARY: Record<FindingId, FindingCopy> = {
     check: "https",
     title: "Your website does not load securely",
     why: "Browsers mark a site without HTTPS as not secure, and anything a patient types into it, like a name or phone number, travels without encryption. That is the first thing a cautious patient notices.",
-    fix: "Ask your web host to turn on a free HTTPS certificate and send every visit to the https:// address.",
+    fix: "Ask your web host to turn on an HTTPS certificate (most hosts include one at no added cost) and send every visit to the https:// address.",
   },
   https_cert_invalid: {
     check: "https",

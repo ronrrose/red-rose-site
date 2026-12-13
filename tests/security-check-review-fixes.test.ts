@@ -259,9 +259,20 @@ describe("10 and cache: config files", () => {
     const v = JSON.parse(readFileSync("vercel.json", "utf8")) as { headers: Array<{ source: string; headers: Array<{ key: string; value: string }> }> };
     const pub = v.headers.find((h) => h.headers.some((x) => x.value.startsWith("public")))!;
     const rx = new RegExp(`^${pub.source}$`);
-    expect(rx.test("/free-security-check/unsubscribe")).toBe(false);
-    expect(rx.test("/free-security-check")).toBe(true);
-    const priv = v.headers.find((h) => h.source === "/free-security-check/unsubscribe")!;
+    expect(rx.test("/complimentary-security-check/unsubscribe")).toBe(false);
+    expect(rx.test("/complimentary-security-check")).toBe(true);
+    const priv = v.headers.find((h) => h.source === "/complimentary-security-check/unsubscribe")!;
     expect(priv.headers).toEqual([{ key: "Cache-Control", value: "private, no-store" }]);
+    // Unsubscribe links in emails sent before the move redirect from the old address: never cached either.
+    expect(rx.test("/free-security-check/unsubscribe")).toBe(false);
+    const old = v.headers.find((h) => h.source === "/free-security-check/unsubscribe")!;
+    expect(old.headers).toEqual([{ key: "Cache-Control", value: "private, no-store" }]);
+  });
+
+  it("the old /free-security-check address redirects permanently to the new one, query kept", async () => {
+    const cfg = (await import("../next.config.mjs")).default as { redirects: () => Promise<Array<{ source: string; destination: string; permanent: boolean }>> };
+    const r = await cfg.redirects();
+    expect(r).toContainEqual({ source: "/free-security-check", destination: "/complimentary-security-check", permanent: true });
+    expect(r).toContainEqual({ source: "/free-security-check/:path*", destination: "/complimentary-security-check/:path*", permanent: true });
   });
 });

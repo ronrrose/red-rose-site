@@ -30,7 +30,7 @@
       ]
     },
     {
-      "source": "/((?!api|contact|resources|free-security-check/unsubscribe).*)",
+      "source": "/((?!api|contact|resources|complimentary-security-check/unsubscribe|free-security-check/unsubscribe).*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -39,6 +39,15 @@
         {
           "key": "Vercel-CDN-Cache-Control",
           "value": "max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/complimentary-security-check/unsubscribe",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
         }
       ]
     },

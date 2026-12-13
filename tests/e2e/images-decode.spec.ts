@@ -17,7 +17,7 @@ const PAGES = [
   "/ai-clinics",
   "/security-reviews",
   "/dental",
-  "/free-security-check",
+  "/complimentary-security-check",
   "/contact",
   "/about",
   "/dental-it/lakewood-ranch",

@@ -30,7 +30,7 @@ describe.each(KEYWORD_PAGES.map((p) => [p.path, p] as const))("%s", (path, page)
   });
 
   it('offers nothing as "free"', () => {
-    expect(allText(page)).not.toMatch(/\bfree (it checkup|security check|practice security|dark web|network assessment|review|retest|30-minute|assessment|consult|audit|repair|check\b)|\bbook a free\b/i);
+    expect(allText(page)).not.toMatch(/\bfree\b/i); // no exceptions (Ron, 2026-12-13)
   });
 
   it("states no prices or guarantees", () => {

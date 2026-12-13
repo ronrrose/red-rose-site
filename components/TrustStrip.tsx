@@ -2,7 +2,7 @@
  * Credentials Ron asserts, worded exactly as he approved them. Text only: no
  * logos or badges of any kind, and never "certified", "accredited" or
  * "partner" for the Anthropic program. Shown below the homepage hero, on
- * /dental, /free-security-check and /security-reviews, and (compact) in the
+ * /dental, /complimentary-security-check and /security-reviews, and (compact) in the
  * footer.
  */
 export const TRUST_ITEMS = [

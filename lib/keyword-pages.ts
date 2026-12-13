@@ -13,7 +13,7 @@ import type { Faq } from "@/lib/faq-data";
  * Ron confirmed on 2026-12-12 (forensic audits after an email scam, with an
  * FBI IC3 filing and a police report, computer repair, and business process
  * audits). No prices, durations, statistics or promised outcomes. Offers are
- * "complimentary", never "free".
+ * "complimentary"; the word "free" is never used (Ron, 2026-12-13).
  */
 
 export interface KeywordLink {
@@ -204,7 +204,7 @@ export const cybersecuritySmallBusiness: KeywordPage = {
         "Ransomware that locks every file in the office",
         "Reused or stolen passwords on accounts with no multi-factor authentication",
         "Computers that missed their updates",
-        "Staff pasting client or patient details into free AI tools",
+        "Staff pasting client or patient details into consumer AI tools",
       ],
     },
     {
@@ -496,7 +496,7 @@ export const businessProcessAudit: KeywordPage = {
     {
       question: "What is AI automation for a small business?",
       answer:
-        "It means letting software handle repetitive work such as reminders, intake forms, follow-ups and data entry, so your team spends that time on clients or patients. Patient information should never go into free consumer AI tools, so we set it up with tools that fit your rules.",
+        "It means letting software handle repetitive work such as reminders, intake forms, follow-ups and data entry, so your team spends that time on clients or patients. Patient information should never go into consumer AI tools, so we set it up with tools that fit your rules.",
     },
     {
       question: "Do you only work with dental practices?",

@@ -136,7 +136,7 @@ export const WORK_SITES: WorkSite[] = [
     host: "risegrowown.org",
     more: [{ url: "https://class.risegrowown.org/", host: "class.risegrowown.org", label: "Open RGO Class" }],
     summary:
-      "A free stock market program for high school classrooms: the program site and RGO Class, the game students play in a browser.",
+      "A complimentary stock market program for high school classrooms: the program site and RGO Class, the game students play in a browser.",
     facts: ["Built and run in house", "Next.js on Cloudflare"],
   },
 ];

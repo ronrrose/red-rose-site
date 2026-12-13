@@ -12,8 +12,8 @@ import { TRUST_ITEMS } from "@/components/TrustStrip";
  */
 
 const FILES = [
-  "app/[locale]/(classic)/free-security-check/page.tsx",
-  "app/[locale]/(classic)/free-security-check/unsubscribe/page.tsx",
+  "app/[locale]/(classic)/complimentary-security-check/page.tsx",
+  "app/[locale]/(classic)/complimentary-security-check/unsubscribe/page.tsx",
   "app/[locale]/(classic)/dental/page.tsx",
   "app/[locale]/(classic)/dental/DentalServices.tsx",
   "components/TrustStrip.tsx",
@@ -61,7 +61,7 @@ describe("copy rules", () => {
     expect(REVIEW_BADGE).toBe("Reviewed by Red Rose Technologies, verified in Anthropic's Cyber Verification Program (Defense Access)");
     expect(RESULT_DISCLAIMER).toBe("This complimentary check covers public signals only. It is not a full security assessment or a HIPAA compliance determination.");
     expect(AUTHORIZATION_TEXT).toBe("I own or manage this domain and authorize Red Rose Technologies to run a passive public check.");
-    expect(QUIZ_TIE_IN).toBe("Free AI tools can keep and learn from what your staff type in. If that includes patient information, that is a HIPAA risk you may not know you have.");
+    expect(QUIZ_TIE_IN).toBe("Consumer AI tools can keep and learn from what your staff type in. If that includes patient information, that is a HIPAA risk you may not know you have.");
     expect(REVIEW_CTA_LABEL).toBe("Book a complimentary 30-minute review of your results");
     expect(OFFERS.map((o) => o.name)).toEqual(["Full pre-launch security review", "Monthly monitoring"]);
   });

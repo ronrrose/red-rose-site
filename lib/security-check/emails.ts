@@ -19,7 +19,7 @@ import { hasDedicatedSecret } from "@/lib/security-check/tokens";
  */
 
 export const FROM = "Red Rose Technologies <noreply@redrosetechnologies.com>";
-export const CHECK_URL = `${SITE_URL}/free-security-check`;
+export const CHECK_URL = `${SITE_URL}/complimentary-security-check`;
 
 /**
  * Where lead alerts go. Set SECURITY_CHECK_ALERT_TO in Vercel to the inbox

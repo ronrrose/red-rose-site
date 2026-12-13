@@ -43,7 +43,7 @@ export default function TermsPage() {
           <p>Information submitted through our contact form is used solely to respond to your inquiry. By submitting the form, you consent to receiving a confirmation email and follow-up communication related to your inquiry.</p>
 
           <h2 className="text-xl font-bold text-ink mt-8">6. Disclaimer of warranties</h2>
-          <p>This website is provided &ldquo;as is&rdquo; without warranties of any kind. We do not guarantee that the website will be uninterrupted, error-free, or free of viruses or other harmful components.</p>
+          <p>This website is provided &ldquo;as is&rdquo; without warranties of any kind. We do not guarantee that the website will be uninterrupted or without error, or that it is clear of viruses or other harmful components.</p>
 
           <h2 className="text-xl font-bold text-ink mt-8">7. Limitation of liability</h2>
           <p>Red Rose Technologies shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of this website or our services.</p>
