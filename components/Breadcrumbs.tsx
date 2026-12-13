@@ -25,6 +25,7 @@ const nameMap: Record<string, string> = {
   terms: "Terms of service",
   "ai-automations-dental": "AI automations for dental offices",
   "smb-cybersecurity-checklist": "SMB cybersecurity checklist",
+  referrals: "Referral program",
   // Keyword landing pages (labels match lib/keyword-pages.ts)
   "it-risk-assessment": "IT risk assessment",
   "cybersecurity-small-business": "Cybersecurity for small business",

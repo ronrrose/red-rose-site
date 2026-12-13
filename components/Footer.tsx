@@ -19,6 +19,7 @@ const companyLinks = [
   { label: "About",      href: "/about" },
   { label: "Industries", href: "/industries" },
   { label: "Resources",  href: "/resources" },
+  { label: "Referrals",  href: "/referrals" },
   { label: "Contact",    href: "/contact" },
 ];
 

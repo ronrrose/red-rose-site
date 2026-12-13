@@ -384,7 +384,7 @@ export async function POST(req: NextRequest) {
             We received your message and a member from our team will reach out to you within one business day.
           </p>
           <p style="font-size:15px;line-height:1.6;color:#333;">
-            If it's urgent, feel free to call us directly at <strong>${PHONE_DISPLAY}</strong>.
+            If it's urgent, please call us directly at <strong>${PHONE_DISPLAY}</strong>.
           </p>
           <hr style="border:none;border-top:1px solid #e5e5e5;margin:24px 0;" />
           <p style="font-size:12px;color:#999;">
