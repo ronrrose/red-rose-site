@@ -141,10 +141,13 @@ export const WORK_SITES: WorkSite[] = [
   },
 ];
 
-/** The before and after film of this site's own redesign (live December 7, 2026). */
+/**
+ * The before and after film of this site's own redesign (live December 7, 2026).
+ * Before: the old homepage, captured December 7. After: the live homepage, recorded December 13, 2026.
+ */
 export const BEFORE_AFTER = {
-  src: "/work/red-rose-technologies-before-after-1280x720.mp4",
-  poster: "/work/red-rose-technologies-before-after-poster-1280.webp",
+  src: "/work/red-rose-technologies-before-after-2026-12-13-1280x720.mp4",
+  poster: "/work/red-rose-technologies-before-after-2026-12-13-poster-1280.webp",
   width: 1280,
   height: 720,
   seconds: 36,
