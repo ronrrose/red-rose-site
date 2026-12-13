@@ -86,7 +86,7 @@
       if (!still() && matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) show("I'm Rose, Red Rose Technologies' AI-generated host. Tap me any time.", false, 6000);
     }, 1200);
     me.addEventListener('click', function () {
-      if (say.hidden || da.hidden) show('Want a complimentary IT checkup, or my 28-second tour of the house first?', true);
+      if (say.hidden || da.hidden) show('Want a complimentary IT checkup, or a 28-second tour first?', true);
       else { say.hidden = true; me.setAttribute('aria-expanded', 'false'); }
     });
     dock.querySelector('[data-dock-close]').addEventListener('click', function () { hidden = true; dock.classList.remove('is-on'); });
