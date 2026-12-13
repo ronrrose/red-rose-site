@@ -162,9 +162,7 @@ export default function IndustriesContent() {
         >
           <div className="container-site">
             <div className="flex items-center gap-4 mb-8">
-              <div className="w-14 h-14 rounded-xl bg-[var(--accent-bg)] border border-[var(--accent-border)] flex items-center justify-center text-accent">
-                <ind.icon className="w-7 h-7" aria-hidden="true" />
-              </div>
+              <ind.icon className="w-9 h-9 shrink-0 text-accent" strokeWidth={1.5} aria-hidden="true" />
               <div>
                 <p className="text-accent font-semibold text-sm">{ind.name}</p>
                 <h2 className="text-2xl md:text-3xl font-bold text-ink">{ind.headline}</h2>

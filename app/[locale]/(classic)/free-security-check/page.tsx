@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config";
 import DotPattern from "@/components/magicui/dot-pattern";
 import TrustStrip from "@/components/TrustStrip";
 import FaqList from "@/components/FaqList";
+import RuledList from "@/components/RuledList";
 import { SecurityCheckProvider } from "@/components/security-check/SecurityCheckState";
 import ScanForm from "@/components/security-check/ScanForm";
 import ResultsSection from "@/components/security-check/ResultsSection";
@@ -96,19 +97,7 @@ export default function FreeSecurityCheckPage() {
               Each one gets a pass, a warning or a fail. You get a score out of 100, a letter grade, and the top fixes in plain English.
             </p>
           </div>
-          <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {CHECKS.map(({ icon: Icon, title, text }, i) => (
-              <li key={title} className="glass-card rounded-2xl p-6">
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-bg)] text-accent">
-                  <Icon className="h-6 w-6" aria-hidden="true" />
-                </div>
-                <h3 className="mb-2 text-lg font-semibold text-ink">
-                  {i + 1}. {title}
-                </h3>
-                <p className="text-sm leading-relaxed text-secondary">{text}</p>
-              </li>
-            ))}
-          </ol>
+          <RuledList numbered className="mx-auto max-w-5xl" items={CHECKS.map(({ title, text }) => ({ title, text }))} />
           <div className="glass-card mx-auto mt-8 flex max-w-3xl items-start gap-4 rounded-2xl p-6">
             <Ban className="mt-1 h-6 w-6 shrink-0 text-accent" aria-hidden="true" />
             <p className="text-sm leading-relaxed text-secondary [text-wrap:pretty]">

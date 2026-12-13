@@ -1,7 +1,5 @@
-"use client";
-
-import Reveal from "@/components/Reveal";
 import { type LucideIcon } from "lucide-react";
+import RuledList from "@/components/RuledList";
 
 interface Feature {
   icon: LucideIcon;
@@ -17,39 +15,23 @@ interface FeatureGridProps {
   columns?: 2 | 3;
 }
 
-export default function FeatureGrid({
-  label,
-  heading,
-  subtitle,
-  items,
-  columns = 3,
-}: FeatureGridProps) {
+/**
+ * Section heading on the left, a ruled list of line-icon items on the right.
+ * Kept under its old name so existing pages need no change.
+ */
+export default function FeatureGrid({ label, heading, subtitle, items, columns = 3 }: FeatureGridProps) {
   return (
     <section className="section-padding border-t border-line">
-      <div className="container-site">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <p className="text-accent font-semibold tracking-wide uppercase text-sm mb-3">{label}</p>
-          <h2 className="text-3xl md:text-5xl font-bold text-ink">{heading}</h2>
-          {subtitle && (
-            <p className="text-secondary text-lg mt-5">{subtitle}</p>
-          )}
+      <div className="container-site grid gap-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-16">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-accent">{label}</p>
+          <h2 className="text-3xl font-bold text-ink md:text-4xl [text-wrap:balance]">{heading}</h2>
+          {subtitle && <p className="mt-5 text-lg text-secondary [text-wrap:pretty]">{subtitle}</p>}
         </div>
-
-        <div className={`grid md:grid-cols-${columns} gap-8 ${columns === 2 ? "max-w-4xl mx-auto" : ""}`}>
-          {items.map((item, idx) => (
-            <Reveal
-              key={item.title}
-              delay={idx * 100}
-              className="glass-card p-8 rounded-2xl"
-            >
-              <div className="w-12 h-12 bg-[var(--accent-bg)] border border-[var(--accent-border)] rounded-xl flex items-center justify-center mb-5 text-accent">
-                <item.icon className="w-6 h-6" aria-hidden="true" />
-              </div>
-              <h3 className="text-lg font-bold text-ink mb-2">{item.title}</h3>
-              <p className="text-faded text-sm leading-relaxed">{item.description}</p>
-            </Reveal>
-          ))}
-        </div>
+        <RuledList
+          items={items.map(({ icon, title, description }) => ({ icon, title, text: description }))}
+          columns={columns === 3 ? 2 : 1}
+        />
       </div>
     </section>
   );

@@ -126,10 +126,10 @@ export default function DentalPage() {
             </Link>
           </div>
           <div className="glass-card rounded-2xl p-6 md:p-8">
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-bg)] text-accent">
-              <BotOff className="h-6 w-6" aria-hidden="true" />
-            </div>
-            <h3 className="mb-4 text-xl font-semibold text-ink">What closes the gap</h3>
+            <h3 className="mb-4 flex items-center gap-3 text-xl font-semibold text-ink">
+              <BotOff className="h-6 w-6 shrink-0 text-accent" strokeWidth={1.75} aria-hidden="true" />
+              What closes the gap
+            </h3>
             <ul className="space-y-3 text-base text-secondary">
               {SHADOW_AI_FIXES.map((f) => (
                 <li key={f} className="flex gap-3">
