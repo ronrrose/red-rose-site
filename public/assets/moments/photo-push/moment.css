@@ -1,0 +1,5 @@
+/* photo-push: the frame clips the photograph while it is larger than its box; the scale itself comes from the
+   scroll (moment.js). Without script, under reduced motion and in a card the photograph stands at 1. */
+.mo-pp { overflow: clip; }
+.mo-pp :is(.frame__img, img, video) { will-change: scale; }
+@media (prefers-reduced-motion: reduce) { .mo-pp :is(.frame__img, img, video) { scale: 1; will-change: auto; } }
