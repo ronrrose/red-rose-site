@@ -208,7 +208,7 @@ export default function KeywordLandingPage({ page }: { page: KeywordPage }) {
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
-                href="/free-security-check"
+                href="/complimentary-security-check"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent hover:bg-raised text-ink rounded-xl font-bold transition-all border border-line"
               >
                 Complimentary security check

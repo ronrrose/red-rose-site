@@ -104,7 +104,7 @@ export async function POST(req: NextRequest) {
         company: practice.value,
         role: body.role,
         summary: `Complimentary Practice Security Check for ${scan.host}: ${scan.score}/100 (${scan.grade}).${hasQuiz ? " Took the Shadow AI quiz." : ""}`,
-        pageUrl: "/free-security-check",
+        pageUrl: "/complimentary-security-check",
         activityType: "form",
         consentSms: false,
       });

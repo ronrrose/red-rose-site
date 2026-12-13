@@ -40,7 +40,7 @@ export default function AIDentalArticle() {
             If your front desk is still manually calling patients to confirm appointments, typing out reminder texts, or chasing down intake forms on paper, you&apos;re leaving hours on the table every single week. The good news? Most of these problems can be solved in under an hour with tools you might already have access to.
           </p>
           <p>
-            Here are five automations we set up in nearly every dental practice we work with. No coding required. No expensive software. Just practical, working automations that free up your staff to focus on patients instead of admin.
+            Here are five automations we set up in nearly every dental practice we work with. No coding required. No expensive software. Just practical, working automations that return your staff&rsquo;s time to patients instead of admin.
           </p>
 
           <h2 className="text-2xl font-bold text-ink mt-10">1. Automated appointment reminders</h2>

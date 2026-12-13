@@ -47,7 +47,7 @@ function clientIp(req: Request): string {
  * Lets the page decide, without spending anything, whether to offer live mode.
  *
  * With ?check=1 it also confirms the setup end to end: that the key is valid
- * and an avatar of Ava exists in the account. Listing avatars is free, but it
+ * and an avatar of Ava exists in the account. Listing avatars costs nothing, but it
  * is a network call, so it only runs on request rather than on every page view.
  * Reports booleans and the avatar's name only, never any credential.
  */

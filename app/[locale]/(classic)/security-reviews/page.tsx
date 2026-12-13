@@ -104,7 +104,7 @@ export default function SecurityReviewsPage() {
           <BookButton />
           <p className="mt-5 text-sm text-secondary">
             Not ready to talk?{" "}
-            <Link href="/free-security-check" className={textLink}>
+            <Link href="/complimentary-security-check" className={textLink}>
               Run the complimentary 2-minute security check
             </Link>
           </p>

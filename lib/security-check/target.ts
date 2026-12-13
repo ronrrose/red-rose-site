@@ -159,7 +159,7 @@ export function registrableDomain(host: string): string {
 }
 
 /**
- * Free mailbox providers. An address there proves nothing about owning a
+ * Public webmail providers. An address there proves nothing about owning a
  * website, so it never makes a lead eligible for follow-up email, even for a
  * site hosted on a subdomain of the same provider.
  */
@@ -178,7 +178,7 @@ const FREE_MAIL_DOMAINS = new Set([
  * Exact match only: the email's domain must equal the site's name with any
  * leading "www." removed. A mailbox at a parent domain does not count for a
  * subdomain, because a shared parent (a university, a hosting company) is
- * not proof of running the site. Never for a free mailbox provider.
+ * not proof of running the site. Never for a public webmail provider.
  */
 export function emailMatchesDomain(email: string, siteHost: string): boolean {
   const at = email.lastIndexOf("@");

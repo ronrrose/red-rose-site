@@ -1,6 +1,6 @@
-# Free Practice Security Check: how it works and what Ron needs to set
+# Complimentary Practice Security Check: how it works and what Ron needs to set
 
-Page: `/free-security-check`. Linked from the homepage hero, `/dental` and the
+Page: `/complimentary-security-check`. Linked from the homepage hero, `/dental` and the
 footer. Add a link from `/security-reviews` when that page exists.
 
 ## What runs where
@@ -33,7 +33,7 @@ so the check uses that instead of adding Upstash. No new account or service.
    Expect `applied 0002_security_check.sql` (and `0001_init.sql` if the CRM
    was never migrated).
 
-Until both are done, **production is closed**: the page shows "The free check is
+Until both are done, **production is closed**: the page shows "The complimentary check is
 temporarily unavailable" with the phone number, because rate limits held in
 one server's memory do not protect anything. Previews stay open in memory mode
 (every scan's authorization record and every lead is emailed in full). To open
@@ -71,7 +71,7 @@ Read and approve, or edit:
 
 - every entry in `lib/security-check/finding-library.ts`
 - the quiz answer options, points and risk explanations in `lib/security-check/quiz.ts`
-- the `/dental` page and the `/free-security-check` page
+- the `/dental` page and the `/complimentary-security-check` page
 
 To redraft the finding library with Claude, run
 `ANTHROPIC_API_KEY=... node scripts/generate-finding-library.mjs > draft.json`.

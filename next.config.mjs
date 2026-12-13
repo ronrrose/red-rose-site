@@ -26,6 +26,11 @@ const nextConfig = {
       // capitals (/shield, /Shield, /SHIELD and so on), as people type them from print.
       { source: "/:short([sS][hH][iI][eE][lL][dD])", destination: "/managed-it", permanent: false },
       { source: "/:short([lL][aA][bB][sS])", destination: "/ai-clinics", permanent: false },
+      // We never say "free" (Ron, 2026-12-13). The security check moved from
+      // /free-security-check; printed QR codes, sent emails and their
+      // unsubscribe links (?t= is kept) still land on the new address.
+      { source: "/free-security-check", destination: "/complimentary-security-check", permanent: true },
+      { source: "/free-security-check/:path*", destination: "/complimentary-security-check/:path*", permanent: true },
     ];
   },
 };

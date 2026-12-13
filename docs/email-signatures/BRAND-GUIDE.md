@@ -147,7 +147,7 @@ Copy comes from the live site, word for word. Do not write new claims in a signa
 - "Verified in Anthropic's Cyber Verification Program (Defense Access)", exactly.
 - "Microsoft Partner (ID 6963034)".
 - Prices: none for now (Ron took the Shield price down 2026-12-11). Shield reads "Priced after a complimentary IT checkup" where a line is needed.
-- Offers say "complimentary", never "free" (Ron, 2026-12-12: the audience is high-end, and "free" reads like a promotion). "Free" stays only where it is not our offer (free AI tools, "feel free to call").
+- Offers say "complimentary" (Ron, 2026-12-12: the audience is high-end, and the other word reads like a promotion). Since 2026-12-13 the word "free" is never used anywhere, with no exceptions: Ron, "Free is low cost. We're talking to executives here." Reword idioms ("you are welcome to call", "consumer AI tools").
 - Rose is always "our AI-generated host". Never imply she is a person.
 - The client quote is Dr. Gangi's words exactly, with "One client's reported result".
 - No em dashes or en dashes. Commas, colons and full stops do the work.

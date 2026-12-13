@@ -2,7 +2,7 @@
  * Shadow AI Risk Check: ten questions, scored entirely in the browser.
  *
  * It asks about habits and settings, never about patients. No answer is a
- * name, a note or a record, and the free-text field the brief does not ask
+ * name, a note or a record, and the open-text field the brief does not ask
  * for is deliberately absent. Answers leave the browser only if the visitor
  * asks for the emailed report, and then only as part of that report.
  *
@@ -20,21 +20,21 @@ export type QuizQuestion = {
 };
 
 export const QUIZ_TIE_IN =
-  "Free AI tools can keep and learn from what your staff type in. If that includes patient information, that is a HIPAA risk you may not know you have.";
+  "Consumer AI tools can keep and learn from what your staff type in. If that includes patient information, that is a HIPAA risk you may not know you have.";
 
 export const QUIZ: QuizQuestion[] = [
   {
     id: "free_ai",
-    text: "Do any staff use free ChatGPT, Claude, Gemini or similar at work?",
+    text: "Do any staff use consumer versions of ChatGPT, Claude, Gemini or similar at work?",
     options: [
       { id: "yes", label: "Yes", points: 3 },
       { id: "unsure", label: "Not sure", points: 2 },
       { id: "no", label: "No", points: 0 },
     ],
     risk: {
-      title: "Staff use free AI tools at work",
+      title: "Staff use consumer AI tools at work",
       explanation:
-        "Free versions of AI tools are built for individuals, not medical offices. They usually come without a business associate agreement, and what staff type may be kept by the provider.",
+        "Consumer versions of AI tools are built for individuals, not medical offices. They usually come without a business associate agreement, and what staff type may be kept by the provider.",
     },
   },
   {

@@ -1,6 +1,6 @@
 /**
  * Name and practice name go into an email and a PDF that we send to an
- * address nobody has verified yet. They are the only free text in either, so
+ * address nobody has verified yet. They are the only open text in either, so
  * they are held to what a person's name or a practice's name looks like:
  * letters (any language), digits for the practice only, spaces and basic
  * punctuation. Anything that reads as a link, an email address or a phone

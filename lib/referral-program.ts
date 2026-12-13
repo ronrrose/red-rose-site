@@ -16,7 +16,7 @@ import type { KeywordPage } from "@/lib/keyword-pages";
  * - Reviews are never rewarded and are not part of this program (Google does
  *   not allow incentives for reviews).
  *
- * Offers are "complimentary", never "free". No em dashes.
+ * Offers are "complimentary"; the word "free" is never used. No em dashes.
  */
 export const REFERRAL_BOOKING_URL = "https://ro.am/ronrose/meeting";
 

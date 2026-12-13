@@ -184,7 +184,7 @@ const titleOf = card => [...card.querySelectorAll('h3, .card__title')].find(t =>
     44px clear for it); one button for the card;
   - a box marked [data-ui-pause-host]: its bottom-right corner, as the page chose;
   - a .panel or .frame outside a card: its bottom-right corner (keep that corner clear);
-  - a fragment with no panel round it: under its bottom-right corner, in 44px kept free below it.
+  - a fragment with no panel round it: under its bottom-right corner, in 44px kept clear below it.
 */
 export function pausable(box, ctl) {
   if (!box || reduced()) return () => {};

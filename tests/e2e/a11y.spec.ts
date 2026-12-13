@@ -11,7 +11,7 @@ import fixture from "./fixtures/scan-result.json";
  * results, lead form and quiz states are tested without touching the network.
  */
 
-const PAGES = ["/", "/managed-it", "/studio", "/ai-clinics", "/credits", "/accessibility", "/about", "/contact", "/privacy", "/dental", "/free-security-check", "/security-reviews"];
+const PAGES = ["/", "/managed-it", "/studio", "/ai-clinics", "/credits", "/accessibility", "/about", "/contact", "/privacy", "/dental", "/complimentary-security-check", "/security-reviews"];
 
 /**
  * Below-the-fold sections fade in on scroll (components/Reveal.tsx) and sit
@@ -49,7 +49,7 @@ test("complimentary security check: results, lead form and quiz pass axe", async
   await page.route("**/api/security-check/scan", (r) =>
     r.fulfill({ contentType: "application/json", body: JSON.stringify({ scanId: "test", result: fixture, signature: null, cached: false, followups: false }) })
   );
-  await page.goto("/free-security-check");
+  await page.goto("/complimentary-security-check");
 
   // The checkbox is required.
   await page.getByLabel("Your practice's website").fill("weak-practice.com");
@@ -92,7 +92,7 @@ test("complimentary security check: closed state is a calm call-us panel, not an
       body: JSON.stringify({ unavailable: true, error: "The complimentary check is temporarily unavailable. Call us at (941) 206-4709 and we will run it with you." }),
     })
   );
-  await page.goto("/free-security-check");
+  await page.goto("/complimentary-security-check");
   await page.getByLabel("Your practice's website").fill("smiledental.com");
   await page.getByLabel(/I own or manage this domain/).check();
   await page.getByRole("button", { name: "Run the complimentary check" }).click();

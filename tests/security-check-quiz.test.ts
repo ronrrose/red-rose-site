@@ -11,7 +11,7 @@ const worst = (q: (typeof QUIZ)[number]) => q.options.reduce((a, b) => (b.points
 describe("Shadow AI Risk Check scoring", () => {
   it("has the brief's ten questions, word for word", () => {
     expect(QUIZ.map((q) => q.text)).toEqual([
-      "Do any staff use free ChatGPT, Claude, Gemini or similar at work?",
+      "Do any staff use consumer versions of ChatGPT, Claude, Gemini or similar at work?",
       "Has anyone pasted patient names, notes or insurance info into an AI tool?",
       "Do you have a written AI use policy?",
       "Do you have a BAA with every AI or software vendor that touches patient data?",

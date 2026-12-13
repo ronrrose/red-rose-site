@@ -439,11 +439,11 @@ describe("the rose is the shield (Ron, 2026-12-10)", () => {
   });
 });
 
-describe("offers say complimentary, not free (Ron, 2026-12-12)", () => {
-  // "Free" stays only where it is not our offer: free AI tools, "feel free to call", free of viruses, the
-  // RGO program description and the web addresses (/free-security-check). Rose's line was re-voiced and
-  // lip-synced the same day, so her captions are checked too.
-  const offer = /\bfree (it checkup|security check|practice security|dark web|network assessment|review|retest|30-minute|assessment|check\b)|\bbook a free\b/i;
+describe("the word free never appears (Ron, 2026-12-12 and 2026-12-13)", () => {
+  // Offers say "complimentary" (12/12). Since 12/13 there are no exceptions, idioms and web addresses
+  // included: "We don't use free. Free is low cost. We're talking to executives here." Rose's line was
+  // re-voiced and lip-synced on 12/12, so her captions are checked too.
+  const offer = /\bfree\b/i;
   const files = [
     ...readdirSync("content/rose").map((f) => `content/rose/${f}`),
     "lib/site-config.ts", "messages/en.json", "public/llms.txt", "public/assets/site/rose-dock.js",

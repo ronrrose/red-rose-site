@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: { locale: Locale } 
       description:
         "Score your practice website's public security signals and your staff's Shadow AI risk in about two minutes. Complimentary, passive, and no patient data.",
     }),
-    alternates: localeAlternates("/free-security-check", params.locale),
+    alternates: localeAlternates("/complimentary-security-check", params.locale),
   };
 }
 
@@ -58,7 +58,7 @@ const FAQS = [
   },
 ];
 
-export default function FreeSecurityCheckPage() {
+export default function ComplimentarySecurityCheckPage() {
   return (
     <SecurityCheckProvider>
       <section className="relative overflow-hidden pb-16 pt-32 md:pb-24 md:pt-44" aria-labelledby="check-title">
@@ -115,7 +115,7 @@ export default function FreeSecurityCheckPage() {
           <div className="mx-auto mb-10 max-w-3xl text-center">
             <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-accent">Part 2: Shadow AI risk check</p>
             <h2 id="quiz-heading" className="text-3xl font-bold text-ink md:text-5xl [text-wrap:balance]">
-              Is patient data going into free AI tools?
+              Is patient data going into consumer AI tools?
             </h2>
             <p className="mt-5 text-lg text-secondary [text-wrap:pretty]">{QUIZ_TIE_IN}</p>
             <p className="mt-3 text-sm text-faded">Ten questions, about a minute. Your answers stay in your browser.</p>

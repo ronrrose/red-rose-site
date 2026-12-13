@@ -34,8 +34,8 @@ export async function generateMetadata({ params }: { params: { locale: Locale } 
 
 
 const SHADOW_AI_EXAMPLES = [
-  "A team member pastes an insurance denial into a free chatbot to draft the appeal.",
-  "Someone asks a free AI tool to tidy up clinical notes before they go in the chart.",
+  "A team member pastes an insurance denial into a consumer chatbot to draft the appeal.",
+  "Someone asks a consumer AI tool to tidy up clinical notes before they go in the chart.",
   "A browser extension that helps with writing can read the web-based screens it runs on.",
 ];
 
@@ -52,7 +52,7 @@ const FAQS = [
   {
     question: "Is it safe for staff to use ChatGPT or other AI tools at work?",
     answer:
-      "It depends on the tool and what goes into it. Free consumer versions usually come without a business associate agreement, so patient information should never go into them. A written AI use policy that names approved tools is the place to start.",
+      "It depends on the tool and what goes into it. Consumer versions usually come without a business associate agreement, so patient information should never go into them. A written AI use policy that names approved tools is the place to start.",
   },
   {
     question: "What does the complimentary practice security check look at?",
@@ -90,7 +90,7 @@ export default function DentalPage() {
             Sarasota and Tampa Bay, from one accountable team.
           </p>
           <div className="mb-4 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link href="/free-security-check" className={btnPrimary}>
+            <Link href="/complimentary-security-check" className={btnPrimary}>
               Run the complimentary security check
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
@@ -120,7 +120,7 @@ export default function DentalPage() {
                 <li key={e}>{e}</li>
               ))}
             </ul>
-            <Link href="/free-security-check#shadow-ai" className={btnPrimary}>
+            <Link href="/complimentary-security-check#shadow-ai" className={btnPrimary}>
               Take the Shadow AI risk check
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
@@ -153,7 +153,7 @@ export default function DentalPage() {
             A passive check of five public signals, from HTTPS to email spoofing protection, with a score and plain-English
             fixes. It takes about two minutes.
           </p>
-          <Link href="/free-security-check" className={btnPrimary}>
+          <Link href="/complimentary-security-check" className={btnPrimary}>
             Run the complimentary security check
             <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </Link>
@@ -173,7 +173,7 @@ export default function DentalPage() {
         heading="Ready to see where your practice stands?"
         subtitle="Start with the complimentary security check, or book a complimentary IT checkup and we will look at the whole office with you."
         primaryLabel="Run the complimentary security check"
-        primaryHref="/free-security-check"
+        primaryHref="/complimentary-security-check"
         secondaryLabel={PRIMARY_CTA_LABEL}
         secondaryHref="/contact"
         bullets={["No contracts", "No hidden fees", "No patient data needed"]}

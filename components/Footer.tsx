@@ -9,7 +9,7 @@ const serviceLinks = [
   { label: "AI & Automation Clinics", href: "/ai-clinics" },
   { label: "Managed IT & security",   href: "/managed-it" },
   { label: "Dental IT support",       href: "/dental" },
-  { label: "Complimentary security check",     href: "/free-security-check" },
+  { label: "Complimentary security check",     href: "/complimentary-security-check" },
   { label: "HIPAA compliance",        href: "/security-reviews" },
   { label: "Cybersecurity",           href: "/security-reviews" },
   { label: "Penetration testing",     href: "/penetration-testing" },
