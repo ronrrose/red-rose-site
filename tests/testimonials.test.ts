@@ -3,10 +3,13 @@ import { readFileSync } from "node:fs";
 
 /**
  * Dr. Yudancy Gangi's testimonial must read the same everywhere it appears:
- * on the homepage, on /dental-it/lakewood-ranch, and in the Review schema
- * Google reads. Her wording, as first published on March 8, 2026, names the
- * phone move (Adit to Mango Voice). A March 23 audit dropped it from the
- * schema and from the Lakewood Ranch page; restored Dec 8, 2026.
+ * on the homepage and on /dental-it/lakewood-ranch. Her wording, as first
+ * published on March 8, 2026, names the phone move (Adit to Mango Voice).
+ * A March 23 audit dropped it from the Lakewood Ranch page; restored Dec 8, 2026.
+ *
+ * The LocalBusiness schema carries no Review or AggregateRating markup (removed
+ * Dec 13, 2026): Google treats reviews a business publishes about itself as
+ * self-serving, and Search Console reported them as 3 invalid review snippets.
  */
 const GANGI =
   "Ron looked at what we were spending and found $75,000 a year in savings. He moved us from Eaglesoft servers to Curve Dental in the cloud, switched our phones from Adit to Mango Voice, and got us off ADP onto Gusto for payroll.";
@@ -25,9 +28,8 @@ describe("Gangi testimonial", () => {
     expect(flat(quote)).toBe(GANGI);
   });
 
-  it("Review schema uses the same words", () => {
+  it("LocalBusiness schema has no self-serving Review or AggregateRating", () => {
     const src = read("components/JsonLd.tsx");
-    const block = src.slice(src.indexOf("Dr. Yudancy Gangi, DMD"));
-    expect(block.match(/reviewBody:\s*"([^"]*)"/)?.[1]).toBe(GANGI);
+    expect(src).not.toMatch(/"Review"|"AggregateRating"|reviewRating|aggregateRating|reviewBody/);
   });
 });
