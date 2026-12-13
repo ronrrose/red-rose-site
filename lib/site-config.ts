@@ -91,11 +91,16 @@ export const SITE_URL = "https://www.redrosetechnologies.com";
  * Technologies", Computer support and services, 8433 Enterprise Cir, phone
  * (941) 206-4709, website redrosetechnologies.com). A bare search for the name
  * showed the UK company's profile, so this link is what ties the name to us.
- * Ron confirmed the LinkedIn and Facebook pages are his on 2026-12-12.
+ * Ron confirmed the LinkedIn page is his on 2026-12-12.
+ *
+ * Changed 2026-12-13: facebook.com/RedRoseTechnologies shows "Nebula
+ * Technology Solution, Pune" (nebulatechsol.co.in) to logged-out visitors, so
+ * it was not ours and told answer engines the wrong entity is us. Ron gave the
+ * LLC's correct Facebook page on 2026-12-13.
  */
 export const GOOGLE_BUSINESS_PROFILE_URL = "https://maps.google.com/?cid=5775578853837261386";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/red-rose-technologies-llc";
-export const FACEBOOK_URL = "https://www.facebook.com/RedRoseTechnologies";
+export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=100069184922451";
 
 export const PROFILE_URLS: string[] = [GOOGLE_BUSINESS_PROFILE_URL, LINKEDIN_URL, FACEBOOK_URL];
 
