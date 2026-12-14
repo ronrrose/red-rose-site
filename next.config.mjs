@@ -31,6 +31,9 @@ const nextConfig = {
       // unsubscribe links (?t= is kept) still land on the new address.
       { source: "/free-security-check", destination: "/complimentary-security-check", permanent: true },
       { source: "/free-security-check/:path*", destination: "/complimentary-security-check/:path*", permanent: true },
+      // Rose replaced Ava as the site's host (2026-12). The old "Talk to Ava" page is retired;
+      // anyone holding the old address meets Rose's introduction on the contact page.
+      { source: "/ava", destination: "/contact", permanent: true },
     ];
   },
 };

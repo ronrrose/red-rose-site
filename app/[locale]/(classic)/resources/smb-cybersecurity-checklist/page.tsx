@@ -37,7 +37,7 @@ export default function CybersecurityChecklistArticle() {
     },
     {
       title: "Back up your data (and test the backups)",
-      body: "Having backups isn't enough. You need to test them. We've walked into offices that had 'backups' running for years that were actually failing silently. Use the 3-2-1 rule: 3 copies of your data, on 2 different types of storage, with 1 copy offsite or in the cloud. Test a restore at least once per quarter.",
+      body: "Having backups isn't enough. You need to test them. We've walked into offices that had 'backups' running for years that were actually failing silently. Use the 3‑2‑1 rule: 3 copies of your data, on 2 different types of storage, with 1 copy offsite or in the cloud. Test a restore at least once per quarter.",
     },
     {
       title: "Train your staff on phishing",
@@ -113,10 +113,10 @@ export default function CybersecurityChecklistArticle() {
           </p>
         </div>
 
-        <div className="mt-12 p-8 glass-card rounded-2xl text-center">
+        <div className="mt-12 p-6 sm:p-8 glass-card rounded-2xl text-center">
           <h3 className="text-xl font-bold text-ink mb-3">Complimentary dark web scan + network assessment</h3>
           <p className="text-faded text-sm mb-6">Find out if your business data has been exposed and where your network is vulnerable. Takes 30 minutes.</p>
-          <Link href="/contact?ref=dark-web-scan" className="inline-flex px-8 py-3 bg-brand-700 hover:bg-brand-800 text-white rounded-xl font-semibold transition-all shadow-lg shadow-brand-700/25">
+          <Link href="/contact?ref=dark-web-scan" className="inline-flex px-6 sm:px-8 py-3 bg-brand-700 hover:bg-brand-800 text-white rounded-xl font-semibold transition-all shadow-lg shadow-brand-700/25">
             Get your complimentary scan
           </Link>
         </div>

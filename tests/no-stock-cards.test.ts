@@ -19,10 +19,16 @@ const files = [...tsxFiles("app"), ...tsxFiles("components")];
 
 // A fixed-size box (w-10 to w-16) filled with the pale accent tint: the icon tile.
 const ICON_TILE = /className="[^"]*\b(?:w|h)-1[0-6]\b[^"]*bg-\[var\(--accent-bg\)\]|className="[^"]*bg-\[var\(--accent-bg\)\][^"]*\b(?:w|h)-1[0-6]\b/;
+// The same tile in a Tailwind tint (bg-accent/10, bg-amber-500/10): the city pages'
+// "Why choose" and "Common IT challenges" grids used this until 2026-12-14.
+const TINT_TILE = /className="[^"]*\b(?:w|h)-1[0-6]\b[^"]*\bbg-[a-z]+(?:-\d+)?\/1[05]\b|className="[^"]*\bbg-[a-z]+(?:-\d+)?\/1[05]\b[^"]*\b(?:w|h)-1[0-6]\b/;
 
 describe("no stock AI card patterns", () => {
   it("has no icon-in-a-tile blocks", () => {
-    const hits = files.filter((f) => ICON_TILE.test(readFileSync(f, "utf8")));
+    const hits = files.filter((f) => {
+      const src = readFileSync(f, "utf8");
+      return ICON_TILE.test(src) || TINT_TILE.test(src);
+    });
     expect(hits).toEqual([]);
   });
 

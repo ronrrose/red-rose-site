@@ -128,7 +128,7 @@ ul, ol { padding: 0; list-style: none; }
 h1, h2, h3, h4 {
   font-family: var(--font-display); font-weight: var(--display-weight);
   letter-spacing: var(--display-tracking); text-wrap: balance; overflow-wrap: break-word;
-  hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4;
+  hyphens: manual; -webkit-hyphens: manual;
 }
 h1, .t-h1 { font-size: var(--t-h1); line-height: 1.04; }
 h2, .t-h2 { font-size: var(--t-h2); line-height: 1.1; }

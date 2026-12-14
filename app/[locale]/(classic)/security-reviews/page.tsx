@@ -15,7 +15,6 @@ import {
 import { localeAlternates, pageOpenGraph } from "@/lib/metadata";
 import type { Locale } from "@/i18n/config";
 import DotPattern from "@/components/magicui/dot-pattern";
-import TrustStrip from "@/components/TrustStrip";
 import FaqList from "@/components/FaqList";
 import RuledList from "@/components/RuledList";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site-config";
@@ -56,7 +55,7 @@ const AREA_ICONS = [Globe, Code2, Cloud, PhoneCall];
 const WHY_ICONS = [Briefcase, BadgeCheck, ShieldCheck, MapPin];
 
 const btnPrimary =
-  "inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-brand-700 px-8 py-4 text-lg font-semibold text-white shadow-lg shadow-brand-700/20 transition-colors hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[.98] sm:w-auto";
+  "inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-brand-700 px-5 py-4 text-base font-semibold text-white sm:px-8 sm:text-lg shadow-lg shadow-brand-700/20 transition-colors hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[.98] sm:w-auto";
 const textLink =
   "font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
@@ -236,8 +235,7 @@ export default function SecurityReviewsPage() {
         </div>
       </section>
 
-      <TrustStrip />
-
+      {/* The footer carries the trust line; a second copy here sat right on top of it. */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(securityReviewsSchema()).replace(/</g, "\\u003c") }}

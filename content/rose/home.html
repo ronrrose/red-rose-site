@@ -407,13 +407,32 @@
     // the dock
     const dock = document.querySelector('[data-rose-dock]'), say = dock.querySelector('[data-dock-say]'), dl = dock.querySelector('[data-dock-line]'),
           da = dock.querySelector('[data-dock-actions]'), me = dock.querySelector('[data-dock-me]');
-    let hidden = false, timer;
+    let hidden = false, ready = false, timer; // ready: the hero (and Rose in it) is behind you
     const show = (text, withActions) => { dl.textContent = text; da.hidden = !withActions; say.hidden = false; me.setAttribute('aria-expanded', 'true');
       clearTimeout(timer); if (!withActions) timer = setTimeout(() => { say.hidden = true; me.setAttribute('aria-expanded', 'false'); }, 5000); };
+    // Where Rose may sit (site audit, 2026-12-14). On the small-Rose screens she waits until the first screen has
+    // scrolled away (or the end of a page too short to scroll that far), so she never covers its words and buttons;
+    // on every screen she steps aside while her corner is over a form, so she never sits on a field, a checkbox or
+    // a submit button. She comes back once the corner is clear. Under reduced motion she fades in without moving.
+    const small = matchMedia('(max-width: 1023px), (pointer: coarse)');
+    const overForm = () => {
+      const r = me.getBoundingClientRect(), t = getComputedStyle(dock).transform, dy = t === 'none' ? 0 : new DOMMatrix(t).m42;
+      return Array.from(document.forms).some(f => { const b = f.getBoundingClientRect();
+        return b.width > 0 && b.height > 0 && r.left - 8 < b.right && r.right + 8 > b.left && r.top - dy - 8 < b.bottom && r.bottom - dy + 8 > b.top; });
+    };
+    let raf = 0;
+    const place = () => {
+      const on = ready && !hidden && (!small.matches || scrollY >= Math.min(innerHeight, document.documentElement.scrollHeight - innerHeight - 2)) && !overForm();
+      if (!on && dock.classList.contains('is-on') && !say.hidden) { say.hidden = true; me.setAttribute('aria-expanded', 'false'); }
+      dock.classList.toggle('is-on', on);
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; place(); }); };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    if (window.ResizeObserver) new ResizeObserver(queue).observe(document.body);
     new IntersectionObserver(([e]) => {
-      const on = !e.isIntersecting && !hidden; dock.classList.toggle('is-on', on);
+      ready = !e.isIntersecting; place();
       if (!e.isIntersecting && !v.paused) v.pause(), rose.classList.remove('is-playing'), setActs('<button class="btn btn--primary" type="button" data-rose-play>Keep going</button>');
-      if (!on) say.hidden = true;
     }, { threshold: 0.15 }).observe(rose);
     const said = new Set();
     const sayObs = new IntersectionObserver(es => es.forEach(e => {
