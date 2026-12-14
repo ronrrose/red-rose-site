@@ -191,7 +191,8 @@ describe("site-wide positioning", () => {
   it("links the page from the nav, footer, sitemap and llms.txt, and keeps the no-prices line", () => {
     expect(readFileSync("components/NavBar.tsx", "utf8")).toContain('{ href: "/security-reviews", key: "security" }');
     const footer = readFileSync("components/Footer.tsx", "utf8");
-    expect(footer).toMatch(/"HIPAA compliance",\s+href: "\/security-reviews"/);
+    // Since Dec 13, 2026 "HIPAA compliance" goes to its own page; Cybersecurity still lands here.
+    expect(footer).toMatch(/"HIPAA compliance",\s+href: "\/hipaa-compliance"/);
     expect(footer).toMatch(/"Cybersecurity",\s+href: "\/security-reviews"/);
     expect(readFileSync("app/sitemap.ts", "utf8")).toContain("${base}/security-reviews");
     const llms = readFileSync("public/llms.txt", "utf8");

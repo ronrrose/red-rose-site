@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
   const city = getCityBySlug(params.city);
   if (!city) return {};
 
-  const title = `Managed IT Services for Dental Practices in ${city.name}, FL`;
-  const description = `HIPAA-focused managed IT services for dental practices in ${city.name}, ${city.nearbyCities.join(", ")}, and throughout ${city.county} County. Microsoft 365, cybersecurity, and AI-driven workflow solutions. Microsoft Partner.`;
+  const title = `IT Support and Managed IT Services in ${city.name}, FL`;
+  const description = `IT support and managed IT for practices and businesses in ${city.name}, ${city.nearbyCities.join(", ")} and ${city.county} County. HIPAA-focused dental IT specialists.`;
 
   return {
     title,
