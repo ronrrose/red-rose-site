@@ -33,6 +33,7 @@ const nameMap: Record<string, string> = {
   "business-process-audit": "Business process audit",
   "computer-repair": "Computer repair",
   "ftc-safeguards-rule-wisp": "WISP and FTC Safeguards Rule",
+  "hipaa-compliance": "HIPAA compliance",
   // City slugs, so "st-petersburg" reads "St. Petersburg", not "St-petersburg"
   ...Object.fromEntries(cities.map((c) => [c.slug, c.name])),
 };
@@ -120,16 +121,20 @@ export default function Breadcrumbs() {
           {crumbs.map((crumb, i) => {
             const isLast = i === crumbs.length - 1;
             return (
+              // The chevron trails each crumb instead of leading the next, so when
+              // the trail wraps on a phone the new line starts with words, not a lone ">".
               <li key={crumb.href} className="flex items-center gap-1.5">
-                {i > 0 && <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
                 {isLast ? (
                   <span className="text-ink font-medium" aria-current="page">
                     {crumb.label}
                   </span>
                 ) : (
-                  <Link href={crumb.href} className="whitespace-nowrap hover:text-accent transition-colors">
-                    {crumb.label}
-                  </Link>
+                  <>
+                    <Link href={crumb.href} className="whitespace-nowrap hover:text-accent transition-colors">
+                      {crumb.label}
+                    </Link>
+                    <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </>
                 )}
               </li>
             );

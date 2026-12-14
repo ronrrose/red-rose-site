@@ -41,7 +41,7 @@ export default function NavBar() {
       className="fixed top-0 w-full z-50 border-b border-line/50 nav-backdrop"
       aria-label="Main navigation"
     >
-      <div className="container-site flex items-center justify-between h-20">
+      <div className="container-site flex items-center justify-between gap-6 h-20">
         {/* Logo */}
         {/* Cropped mark plus a real-text wordmark: the old 48px square was
             mostly transparent padding, so the rose rendered about 30px tall
@@ -68,11 +68,15 @@ export default function NavBar() {
         </Link>
 
         {/* Desktop Links */}
-        {/* Eight links: gap-4 (and the CTA's lg:px-4 below) keeps the whole
-            header inside 1024, where the wordmark is screen-reader only;
-            xl has room for the wider gap. */}
-        <div className="hidden lg:flex items-center gap-4 xl:gap-7">
-          {navLinks.map((l) => (
+        {/* Seven links: the logo is the way home here, as in the redesigned
+            header (the phone menu keeps Home). With "Book a complimentary IT
+            checkup" (262px) and the phone number, eight links at gap-7 ran
+            55px past the row at 1280 and up and "Contact" touched the number;
+            seven at gap-5 leave the gap-6 between the groups. gap-4 (and the
+            CTA's lg:px-4 below) keeps the header inside 1024, where the
+            wordmark is screen-reader only. */}
+        <div className="hidden lg:flex items-center gap-4 xl:gap-5">
+          {navLinks.filter((l) => l.href !== "/").map((l) => (
             <Link
               key={l.href}
               href={l.href}

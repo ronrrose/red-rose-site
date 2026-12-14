@@ -154,7 +154,7 @@
     <div class="closing__links">
             <div class="grid">
         <div class="span-6 stack-4">
-          <address class="footer__address">8433 Enterprise Cir<br>Bradenton, FL 34202</address>
+          <address class="footer__address">8433 Enterprise Cir<br>Suite 100<br>Bradenton, FL 34202</address>
           <p><a class="link" href="tel:+19412064709">(941) 206-4709</a></p>
           <p><a class="link" href="mailto:info@redrosetechnologies.com">info@redrosetechnologies.com</a></p>
           <p class="t-small muted">Monday to Friday, 8am to 6pm Eastern. <a class="link" href="https://www.openstreetmap.org/search?query=8433%20Enterprise%20Cir%20Bradenton%20FL%2034202">Get directions</a></p>
@@ -195,9 +195,30 @@
           da = dock.querySelector('[data-dock-actions]'), me = dock.querySelector('[data-dock-me]');
     const show = text => { dl.textContent = text; da.hidden = false; say.hidden = false; me.setAttribute('aria-expanded', 'true'); };
     const hide = () => { say.hidden = true; me.setAttribute('aria-expanded', 'false'); };
-    setTimeout(() => dock.classList.add('is-on'), 1200);
+    let hidden = false, ready = false; // ready: her entrance, 1.2s after load
+    // Where Rose may sit (site audit, 2026-12-14). On the small-Rose screens she waits until the first screen has
+    // scrolled away (or the end of a page too short to scroll that far), so she never covers its words and buttons;
+    // on every screen she steps aside while her corner is over a form, so she never sits on a field, a checkbox or
+    // a submit button. She comes back once the corner is clear. Under reduced motion she fades in without moving.
+    const small = matchMedia('(max-width: 1023px), (pointer: coarse)');
+    const overForm = () => {
+      const r = me.getBoundingClientRect(), t = getComputedStyle(dock).transform, dy = t === 'none' ? 0 : new DOMMatrix(t).m42;
+      return Array.from(document.forms).some(f => { const b = f.getBoundingClientRect();
+        return b.width > 0 && b.height > 0 && r.left - 8 < b.right && r.right + 8 > b.left && r.top - dy - 8 < b.bottom && r.bottom - dy + 8 > b.top; });
+    };
+    let raf = 0;
+    const place = () => {
+      const on = ready && !hidden && (!small.matches || scrollY >= Math.min(innerHeight, document.documentElement.scrollHeight - innerHeight - 2)) && !overForm();
+      if (!on && dock.classList.contains('is-on') && !say.hidden) { say.hidden = true; me.setAttribute('aria-expanded', 'false'); }
+      dock.classList.toggle('is-on', on);
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; place(); }); };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    if (window.ResizeObserver) new ResizeObserver(queue).observe(document.body);
+    setTimeout(() => { ready = true; place(); }, 1200);
     me.addEventListener('click', () => say.hidden ? show('Want a complimentary IT checkup, or my 28-second tour first?') : hide());
-    dock.querySelector('[data-dock-close]').addEventListener('click', () => { hide(); dock.classList.remove('is-on'); });
+    dock.querySelector('[data-dock-close]').addEventListener('click', () => { hidden = true; hide(); dock.classList.remove('is-on'); });
     // Escape closes her card and puts focus back on her (WCAG 2.1.1, QA 2026-12-09)
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !say.hidden) { say.hidden = true; me.setAttribute('aria-expanded', 'false'); if (dock.contains(document.activeElement)) me.focus(); } });
   }

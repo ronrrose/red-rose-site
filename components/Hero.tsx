@@ -71,12 +71,12 @@ export default function Hero({
 
         {(primaryCta || secondaryCta) && (
           <div
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
+            className="flex flex-col lg:flex-row items-center justify-center gap-4 mb-12"
           >
             {primaryCta && (
               <Link
                 href={primaryCta.href}
-                className="w-full sm:w-auto px-8 py-4 bg-brand-700 hover:bg-brand-800 text-white rounded-xl font-semibold text-lg transition-all shadow-lg shadow-brand-700/20 flex items-center justify-center gap-2 group"
+                className="w-full sm:w-auto px-5 sm:px-8 py-4 bg-brand-700 hover:bg-brand-800 text-white rounded-xl font-semibold text-base sm:text-lg transition-all shadow-lg shadow-brand-700/20 flex items-center justify-center gap-2 group"
               >
                 {primaryCta.label}
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -85,7 +85,7 @@ export default function Hero({
             {secondaryCta && (
               <Link
                 href={secondaryCta.href}
-                className="w-full sm:w-auto px-8 py-4 bg-transparent hover:bg-raised text-ink rounded-xl font-semibold text-lg transition-all border border-line"
+                className="w-full sm:w-auto px-5 sm:px-8 py-4 bg-transparent hover:bg-raised text-ink rounded-xl font-semibold text-base sm:text-lg transition-all border border-line"
               >
                 {secondaryCta.label}
               </Link>
@@ -98,9 +98,11 @@ export default function Hero({
             className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-faded font-medium"
           >
             {trustItems.map((item) => (
-              <span key={item} className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                {item}
+              // The dot sits on the first line, and a long item wraps under its own text,
+              // so on a phone the dot never floats beside a centered two-line item.
+              <span key={item} className="flex items-start gap-2 text-left">
+                <span aria-hidden="true" className="mt-[0.5em] w-1.5 h-1.5 shrink-0 rounded-full bg-accent" />
+                <span>{item}</span>
               </span>
             ))}
           </div>

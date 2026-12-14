@@ -4,6 +4,13 @@
 
 /* ─── Reusable component classes ─── */
 @layer components {
+  /* In the components layer, so a width beside it wins: "container-site max-w-3xl"
+     on the articles, privacy and terms. In the utilities layer max-w-7xl overrode
+     it and article lines ran about 1,200px wide. */
+  .container-site {
+    @apply max-w-7xl mx-auto px-5 sm:px-8;
+  }
+
   .nav-backdrop {
     background: var(--nav-bg);
     -webkit-backdrop-filter: blur(16px);
@@ -118,9 +125,6 @@
     @apply py-20 md:py-28;
   }
 
-  .container-site {
-    @apply max-w-7xl mx-auto px-5 sm:px-8;
-  }
 }
 
 /* Scroll reveal (components/Reveal.tsx). Server HTML never carries these

@@ -19,23 +19,25 @@ export const PHONE_SCHEMA = "+1-941-206-4709";
 export const PHONE_PLACEHOLDER = "(941) 555-0123";
 
 /* ── Address ──────────────────────────────────────────────────────────────
- * The office address exactly as the Google Business Profile lists it:
- * "8433 Enterprise Cir, Bradenton, FL 34202" (no suite; the postal city for
- * 34202 is Bradenton). The profile keeps it hidden as a service-area business;
+ * The office address: "8433 Enterprise Cir, Suite 100, Bradenton, FL 34202".
+ * Street and city match the Google Business Profile (the postal city for 34202
+ * is Bradenton). Suite 100 is the leased office (Ron, Dec 13, 2026) and matches
+ * the lease, invoices, IRS and state filings; it goes on the profile as address
+ * line 2. The profile keeps it hidden as a service-area business;
  * the site shows it so Google sees one consistent name, address and phone.
  * Lakewood Ranch stays the city we name in marketing copy (HOME_CITY below).
  * Consumers: footer microdata, LocalBusiness and /security-reviews JSON-LD,
  * Ava's briefing, and the security check's follow-up email footer.
  * Set both to null to fall back to a city-only address.
  */
-export const STREET_ADDRESS: string | null = "8433 Enterprise Cir";
+export const STREET_ADDRESS: string | null = "8433 Enterprise Cir, Suite 100";
 export const POSTAL_CODE: string | null = "34202";
 
 export const ADDRESS_LOCALITY = "Bradenton";
 export const ADDRESS_REGION = "FL";
 export const ADDRESS_COUNTRY = "US";
 
-/** "8433 Enterprise Cir, Bradenton, FL 34202", or city and state only. */
+/** "8433 Enterprise Cir, Suite 100, Bradenton, FL 34202", or city and state only. */
 export const FULL_ADDRESS = [STREET_ADDRESS, `${ADDRESS_LOCALITY}, ${ADDRESS_REGION}${POSTAL_CODE ? ` ${POSTAL_CODE}` : ""}`]
   .filter(Boolean)
   .join(", ");

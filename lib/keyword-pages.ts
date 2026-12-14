@@ -122,6 +122,11 @@ export const itRiskAssessment: KeywordPage = {
   ],
   related: [
     {
+      href: "/hipaa-compliance",
+      label: "HIPAA compliance",
+      description: "The full HIPAA security risk assessment for medical and dental practices.",
+    },
+    {
       href: "/penetration-testing",
       label: "Penetration testing",
       description: "When you need proof of what an attacker could actually reach.",
@@ -518,12 +523,15 @@ export const businessProcessAudit: KeywordPage = {
 export const computerRepair: KeywordPage = {
   path: "/computer-repair",
   label: "Computer repair",
-  title: "Computer repair in Bradenton, FL",
+  title: "Computer repair Sarasota, Bradenton",
   description:
-    "Computer repair for businesses and practices in Bradenton, Lakewood Ranch and Sarasota: laptop and desktop repair, virus removal and upgrades.",
+    "Computer repair for businesses and practices in Sarasota, Bradenton and Lakewood Ranch: laptop and desktop repair, virus removal and upgrades.",
   keywords: [
+    "computer repair sarasota",
     "computer repair bradenton",
     "computer repair lakewood ranch",
+    "computer repair near me",
+    "laptop repair near me",
     "virus removal",
     "laptop repair",
   ],
@@ -724,6 +732,153 @@ export const ftcSafeguardsWisp: KeywordPage = {
   },
 };
 
+/*
+ * Sources for the facts on /hipaa-compliance (checked 2026-12-13):
+ * - 45 CFR 164.308(a)(1)(ii)(A) and (B): risk analysis ("an accurate and
+ *   thorough assessment of the potential risks and vulnerabilities" to
+ *   electronic protected health information) and risk management are required
+ *   implementation specifications for covered entities and business associates.
+ *   https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.308
+ * - 164.308(a)(5): security awareness and training for the workforce.
+ * - 164.308(a)(7): contingency plan, including a data backup plan and a
+ *   disaster recovery plan.
+ * - 164.312: technical safeguards (access control, audit controls, integrity,
+ *   person or entity authentication, transmission security).
+ * - 164.308(b) and 164.502(e): business associate agreements.
+ * - 164.316(b): written policies and documentation, kept for six years and
+ *   reviewed periodically. 164.306(e): security measures reviewed and modified
+ *   as needed.
+ * - HHS Office for Civil Rights: risk analysis failures are a stated focus of
+ *   its enforcement (Risk Analysis Initiative, announced 2024).
+ *   https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/index.html
+ * - HHS Security Risk Assessment Tool (ONC and OCR), built for small and
+ *   medium-sized practices. https://www.healthit.gov/topic/privacy-security-and-hipaa/security-risk-assessment-tool
+ * Red Rose claims are limited to lib/red-rose-knowledge.ts: HIPAA compliance
+ * service (security assessments, policies, ongoing compliance), the Full HIPAA
+ * security assessment package priced after a complimentary review, a BAA with
+ * every managed service client, the HIPAA Security Specialist credential,
+ * human-verified findings, and the AI use policy. Never promise an outcome.
+ */
+export const hipaaCompliance: KeywordPage = {
+  path: "/hipaa-compliance",
+  label: "HIPAA compliance",
+  title: "HIPAA compliance, risk assessment",
+  description:
+    "HIPAA security risk assessments, written policies and ongoing compliance support for medical and dental practices in Sarasota, Bradenton and Tampa Bay.",
+  keywords: [
+    "hipaa compliance",
+    "hipaa risk assessment",
+    "hipaa compliance consultant",
+    "hipaa it compliance",
+    "hipaa security risk assessment",
+  ],
+  kicker: "HIPAA compliance",
+  h1: "HIPAA compliance and security risk assessments for medical and dental practices",
+  intro: `The HIPAA Security Rule requires every practice that handles electronic patient information, and every business associate that touches it, to run an accurate and thorough risk analysis and then manage the risks it finds. Red Rose Technologies runs that HIPAA security risk assessment for medical, dental and occupational health practices in ${AREA}, writes the policies with you and keeps the safeguards current. Our founder holds the HIPAA Security Specialist credential.`,
+  lists: [
+    {
+      heading: "What the HIPAA Security Rule asks for",
+      items: [
+        "A risk analysis of where electronic patient information lives and what could expose it",
+        "A risk management plan that brings those risks down to a reasonable level",
+        "Technical safeguards such as access controls, audit logs and secure transmission",
+        "Security awareness training for your staff",
+        "A contingency plan with data backup and disaster recovery",
+        "A business associate agreement with every vendor that handles patient information",
+        "Written policies and records of your security work, kept for six years and reviewed periodically",
+      ],
+    },
+    {
+      heading: "What we do",
+      items: [
+        "A full HIPAA security risk assessment, with every finding verified by a person",
+        "A prioritized findings report and a fix plan in plain English",
+        "Security policies and procedures written with you, to match how your practice actually works",
+        "A business associate agreement with every managed service client",
+        "24/7 monitoring, patching and backup behind the policies",
+        "A written AI use policy, so patient information stays out of consumer AI tools",
+        "A re-scan after the fixes, then ongoing compliance support as your practice changes",
+      ],
+    },
+    {
+      heading: "How it works",
+      ordered: true,
+      items: [
+        "A complimentary review call about your practice and what worries you",
+        "A written scope, so you know exactly what is covered",
+        "The assessment: your systems, devices, vendors and practice software",
+        "Your findings report, fix plan and policies, walked through with you",
+        "A re-scan once the fixes are in, then ongoing support",
+      ],
+    },
+  ],
+  related: [
+    {
+      href: "/dental",
+      label: "Dental practices",
+      description: "IT and security built around Dentrix, Eaglesoft, Open Dental and Curve Dental.",
+    },
+    {
+      href: "/it-risk-assessment",
+      label: "IT risk assessment",
+      description: "The same kind of assessment for offices outside healthcare.",
+    },
+    {
+      href: "/complimentary-security-check",
+      label: "Complimentary Practice Security Check",
+      description: "A first look at your website, email spoofing protection and staff use of AI.",
+    },
+  ],
+  disclaimer:
+    "This page is a plain-language summary, not legal advice. No vendor can certify a practice as HIPAA compliant; your attorney or compliance counsel signs off on the legal side.",
+  faqHeading: "HIPAA compliance: common questions",
+  faqs: [
+    {
+      question: "Is a HIPAA risk assessment required?",
+      answer:
+        "Yes. The HIPAA Security Rule lists risk analysis and risk management as required for every covered practice and business associate, and the HHS Office for Civil Rights has made missing risk analyses a focus of its enforcement.",
+    },
+    {
+      question: "How often should we do one?",
+      answer:
+        "HIPAA does not set a fixed schedule. The Security Rule says to review your safeguards as needed and your written policies periodically, so a yearly assessment, plus one after a big change such as new practice software, a new office or a move to the cloud, is a sensible rhythm.",
+    },
+    {
+      question: "Can we use the HHS Security Risk Assessment Tool ourselves?",
+      answer:
+        "Yes, and it is a good place for a small practice to start. The tool asks the right questions; the work is in answering them accurately for your own systems and then fixing what it turns up.",
+    },
+    {
+      question: "Will you sign a business associate agreement?",
+      answer:
+        "Yes. Any vendor with access to electronic patient information must sign one, and we sign a business associate agreement with every managed service client.",
+    },
+    {
+      question: "Do you need to see patient records?",
+      answer:
+        "No. We review systems, settings, devices and vendors, not patient charts. Patient records are never sent to AI models, and every finding is verified by a person.",
+    },
+    {
+      question: "Can you make us HIPAA compliant?",
+      answer:
+        "No vendor can certify that. HIPAA compliance is an ongoing program your practice runs. We do the assessment, write the policies with you, put the safeguards in place and keep them current, so you can show the work if anyone asks.",
+    },
+    {
+      question: "How much does a HIPAA risk assessment cost?",
+      answer: PRICING_ANSWER,
+    },
+  ],
+  ctaHeading: "Know where your practice stands on HIPAA",
+  ctaSubtitle:
+    "Start with a complimentary review call. We will tell you where your practice stands and what to do first.",
+  schema: {
+    name: "HIPAA compliance and security risk assessment",
+    serviceType: "HIPAA security risk assessment and compliance",
+    description:
+      "HIPAA security risk assessments, fix plans, written security policies and ongoing compliance support for medical, dental and occupational health practices.",
+  },
+};
+
 export const KEYWORD_PAGES: KeywordPage[] = [
   itRiskAssessment,
   cybersecuritySmallBusiness,
@@ -731,4 +886,5 @@ export const KEYWORD_PAGES: KeywordPage[] = [
   businessProcessAudit,
   computerRepair,
   ftcSafeguardsWisp,
+  hipaaCompliance,
 ];

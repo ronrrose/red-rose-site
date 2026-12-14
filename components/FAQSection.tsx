@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { keepTogether } from "@/lib/keep-together";
 
 interface FAQ {
   question: string;
@@ -35,7 +36,7 @@ export default function FAQSection({ label = "FAQ", heading, faqs }: FAQSectionP
       <div className="container-site">
         <div className="text-center max-w-3xl mx-auto mb-14">
           <p className="text-accent font-semibold tracking-wide uppercase text-sm mb-3">{label}</p>
-          <h2 className="text-3xl md:text-5xl font-bold text-ink">{heading}</h2>
+          <h2 className="text-3xl md:text-5xl font-bold text-ink text-balance">{keepTogether(heading)}</h2>
         </div>
         <div className="max-w-3xl mx-auto space-y-3">
           {faqs.map((faq, i) => (
