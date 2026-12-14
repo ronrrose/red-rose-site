@@ -26,7 +26,7 @@ describe("Ava is retired", () => {
     try {
       hits = execFileSync(
         "git",
-        ["grep", "-l", "-E", "/api/(chat|speak|liveavatar)|AvaStream|AvaLive|ChatWidget|liveavatar-web-sdk", "--", "app", "components", "lib"],
+        ["grep", "-l", "-E", "/api/(chat|speak|liveavatar)|AvaStream|AvaLive|ChatWidget|FloatingAiAssistant|liveavatar-web-sdk", "--", "app", "components", "lib"],
         { encoding: "utf8" },
       ).trim();
     } catch (e) {

@@ -11,7 +11,8 @@
         "test:watch": "vitest",
         "typecheck": "tsc --noEmit",
         "migrate": "node scripts/migrate.mjs",
-        "indexnow": "node scripts/indexnow.mjs"
+        "indexnow": "node scripts/indexnow.mjs",
+    "contrast": "node scripts/contrast-check.mjs"
     },
     "dependencies": {
         "@anthropic-ai/sdk": "^1.0.0",
