@@ -2,7 +2,6 @@ import { describe, it, expect } from "vitest";
 import { confirmationMessage, buildNote, splitName } from "@/lib/leads/create-lead";
 import { isOptOutMessage } from "@/lib/quo/messages";
 import { escapeMentions, externalIdFor } from "@/lib/quo/contacts";
-import { mightContainContactDetails, parseExtraction } from "@/lib/chat/extract-lead";
 import { SMS_CONSENT_TEXT } from "@/lib/consent";
 import {
   createSessionToken,
@@ -142,68 +141,6 @@ describe("buildNote", () => {
     const a = buildNote(contact, { summary: null, pageUrl: null, utm: { utm_source: "x", utm_medium: "y" } });
     const b = buildNote(contact, { summary: null, pageUrl: null, utm: { utm_medium: "y", utm_source: "x" } });
     expect(a).toBe(b);
-  });
-});
-
-describe("mightContainContactDetails", () => {
-  it("passes text with a phone number or an email through to extraction", () => {
-    for (const text of [
-      "call me on 941 555 1234",
-      "(941) 555-1234",
-      "9415551234",
-      "jane@example.com",
-      "my email is Jane.Doe@practice.co.uk",
-    ]) {
-      expect(mightContainContactDetails(text), text).toBe(true);
-    }
-  });
-
-  it("filters out the ordinary turns, so most chats cost nothing extra", () => {
-    for (const text of [
-      "Do you support Dentrix?",
-      "We have 12 staff",
-      "Our server is 3 years old",
-      "What does managed IT cost?",
-      "",
-    ]) {
-      expect(mightContainContactDetails(text), text).toBe(false);
-    }
-  });
-});
-
-describe("parseExtraction", () => {
-  it("parses a plain JSON object", () => {
-    const parsed = parseExtraction('{"name":"Jane","phone":"941-555-1234","email":null,"company":null,"summary":"Slow server."}');
-    expect(parsed).toEqual({
-      name: "Jane",
-      phone: "941-555-1234",
-      email: null,
-      company: null,
-      summary: "Slow server.",
-    });
-  });
-
-  it("tolerates a code fence around the JSON", () => {
-    const parsed = parseExtraction('```json\n{"name":"Jane","phone":null,"email":null,"company":null,"summary":null}\n```');
-    expect(parsed?.name).toBe("Jane");
-  });
-
-  it('treats the string "null" as absent', () => {
-    const parsed = parseExtraction('{"name":"null","phone":"  ","email":null,"company":null,"summary":null}');
-    expect(parsed?.name).toBeNull();
-    expect(parsed?.phone).toBeNull();
-  });
-
-  it("returns null for output that is not JSON at all", () => {
-    expect(parseExtraction("I could not find any contact details.")).toBeNull();
-    expect(parseExtraction("")).toBeNull();
-  });
-
-  it("ignores prose wrapped around the object", () => {
-    const parsed = parseExtraction(
-      'Here you go: {"name":"Jane","phone":null,"email":null,"company":null,"summary":null} Hope that helps.'
-    );
-    expect(parsed?.name).toBe("Jane");
   });
 });
 

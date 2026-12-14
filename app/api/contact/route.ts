@@ -10,7 +10,7 @@ import { SMS_CONSENT_TEXT } from "@/lib/consent";
  *
  * Throwing at module scope broke every Preview build: Next evaluates route
  * modules while collecting page data, and RESEND_API_KEY is only set on
- * Production. Same pattern as getClient() in app/api/chat/route.ts.
+ * Production, so the client is built on first use instead.
  */
 function getResend(): Resend {
   const key = process.env.RESEND_API_KEY;
