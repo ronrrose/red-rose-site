@@ -1,0 +1,57 @@
+/* /check-in: the private client check-in. Kit tokens and classes (rose-kit.css); every rule is scoped to
+   main.check-in so it outranks the kit's main > section rules whatever order the stylesheets load in. */
+
+main.check-in > section { --h: 0; padding: calc(var(--nav) + var(--s-6)) 0 var(--s-8); }
+@media (min-width: 1024px) { main.check-in > section { padding: calc(var(--nav) + var(--s-8)) 0 var(--s-9); } }
+
+.check-in__panel { display: grid; gap: var(--s-4); max-width: 720px; margin-inline: auto; }
+.check-in__panel > .t-lead { max-width: 60ch; }
+.check-in__form { margin-top: var(--s-4); }
+
+/* the rating: five large choices in a row, native radios underneath for keyboards and screen readers */
+main.check-in .rating { margin: 0; padding: 0; border: 0; min-width: 0; }
+main.check-in .rating > legend { padding: 0; margin-bottom: var(--s-2); font-size: var(--t-small); font-weight: 500; }
+.rating__scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-2); }
+.rating__option { position: relative; display: grid; cursor: pointer; }
+.rating__option > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.rating__face {
+  display: grid; place-items: center; align-content: center; gap: 2px; min-height: 72px; padding: var(--s-2);
+  border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--bg); color: var(--ink);
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+}
+.rating__num { font: 500 24px/1 var(--font-display); }
+.rating__word { font-size: var(--t-small); line-height: 1.2; color: var(--muted); text-align: center; }
+.rating__option:hover > .rating__face { border-color: var(--ink); }
+.rating__option > input:checked + .rating__face { background: var(--action); border-color: var(--action); color: var(--action-ink); }
+.rating__option > input:checked + .rating__face .rating__word { color: var(--action-ink); }
+.rating__option > input:focus-visible + .rating__face { outline: 2px solid var(--action); outline-offset: 2px; }
+.rating__option > input[aria-invalid="true"] + .rating__face { border: 2px solid var(--error); }
+
+.check-in__privacy { max-width: 60ch; }
+.check-in__noscript { padding: var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--r-sm); }
+
+/* the thank-you: the same for every rating */
+.check-in__thanks { display: grid; gap: var(--s-4); margin-top: var(--s-4); padding: var(--s-6); border-radius: var(--r-sm);
+  background: var(--surface); }
+.check-in__thanks[hidden] { display: none; }
+.check-in__thanks > p { max-width: 60ch; }
+.check-in__thanks > h2:focus { outline: none; }
+.check-in__thanks > h2:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; }
+.check-in__personal { font-weight: 500; }
+.check-in__thanks .btn { min-height: 48px; }
+@keyframes check-in-in { from { opacity: 0; transform: translateY(8px); } }
+.check-in__thanks:not([hidden]) { animation: check-in-in 320ms var(--ease) both; }
+
+@media (max-width: 479px) {
+  .rating__scale { gap: 6px; }
+  .rating__face { min-height: 64px; padding: 6px 2px; }
+  .rating__word { font-size: 12px; }
+  .check-in__thanks { padding: var(--s-5); }
+  .check-in__thanks .btn { width: 100%; }
+}
+
+/* reduced motion: the thank-you appears in place and the choices change colour at once */
+@media (prefers-reduced-motion: reduce) {
+  .check-in__thanks:not([hidden]) { animation: none; }
+  .rating__face { transition: none; }
+}
