@@ -28,6 +28,7 @@ export default function PrivacyPage() {
           <p className="text-faded text-sm">Last updated: December 14, 2026</p>
           <h2 className="text-xl font-bold text-ink mt-8">1. Information we collect</h2>
           <p>When you use our contact form, we collect your name, email address, phone number, business type, your message, and whether you agreed to receive text messages. Our host keeps standard server logs, such as IP address, browser type, and pages requested. We do not use analytics or advertising trackers, and we do not record your screen or replay your visits.</p>
+          <p>When you run our complimentary website check, we read the public pages of the address you enter, the way a visitor&apos;s browser does, and we send that address to Google PageSpeed Insights to measure its speed and accessibility. We keep your name and contact details only if you ask us to email you the report.</p>
           <h2 className="text-xl font-bold text-ink mt-8">2. How we use your information</h2>
           <p>We use your information to respond to inquiries, provide IT services, send service-related communications, and improve our website. We do not sell, rent, or share your personal information with third parties for marketing purposes.</p>
           <h2 className="text-xl font-bold text-ink mt-8">3. Email and text messages</h2>
@@ -38,7 +39,7 @@ export default function PrivacyPage() {
           <p>Reading this site sets no analytics, advertising or tracking cookies, so there is no cookie banner. We set one cookie of our own, NEXT_LOCALE, which remembers the language the site is shown in. Your theme and accessibility settings are kept in your browser&apos;s local storage on your device and are never sent to us.</p>
           <p>Two Google services can set their own cookies, and neither loads until you use it. reCAPTCHA, which protects the contact form from spam, loads the first time you click into or type in the form. Google Maps loads only if you press Show map on the contact page. A visitor who only reads the site loads nothing from Google.</p>
           <h2 className="text-xl font-bold text-ink mt-8">6. Third-party services</h2>
-          <p>We use these service providers to run the site: Vercel (hosting), Neon (the database that stores inquiries), Resend (email delivery), Quo (our business phone and text messages), Roam (our booking calendar, which loads when you choose to book a call), and Google (reCAPTCHA and Maps, as described above). Each has its own privacy policy governing its use of data.</p>
+          <p>We use these service providers to run the site: Vercel (hosting), Neon (the database that stores inquiries), Resend (email delivery), Quo (our business phone and text messages), Roam (our booking calendar, which loads when you choose to book a call), and Google (reCAPTCHA and Maps, and PageSpeed Insights for the website check, as described above). Each has its own privacy policy governing its use of data.</p>
           <h2 className="text-xl font-bold text-ink mt-8">7. Children</h2>
           <p>This website is for businesses and adults. We do not knowingly collect information from children under 13. If we learn we have, we delete it.</p>
           <h2 className="text-xl font-bold text-ink mt-8">8. Your rights</h2>

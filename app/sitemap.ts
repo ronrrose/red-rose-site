@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/studio`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/penetration-testing`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/complimentary-security-check`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/website-check`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/security-reviews`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/dental`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/ai-consultant/lakewood-ranch`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },

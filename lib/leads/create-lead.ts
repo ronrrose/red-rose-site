@@ -34,6 +34,7 @@ export const LEAD_SOURCES = [
   "quo_inbound",
   "quo_reconcile",
   "security_check",
+  "website_check",
 ] as const;
 
 export const leadInputSchema = z.object({
