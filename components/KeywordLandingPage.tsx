@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import FAQSection from "@/components/FAQSection";
 import CTABanner from "@/components/CTABanner";
 import type { KeywordPage } from "@/lib/keyword-pages";
+import { keepTogether } from "@/lib/keep-together";
 import {
   HOME_CITY,
   ADDRESS_REGION,
@@ -49,28 +50,31 @@ export default function KeywordLandingPage({ page }: { page: KeywordPage }) {
         <div className="container-site relative z-10">
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-line bg-panel text-accent text-sm font-semibold mb-8">
             <MapPin className="w-4 h-4" aria-hidden="true" />
-            {page.kicker} · {HOME_CITY}, {ADDRESS_REGION}
+            {/* One text run, so it wraps as a sentence; only the place stays together (no lone "FL"). */}
+            <span>
+              {page.kicker} · <span className="whitespace-nowrap">{HOME_CITY}, {ADDRESS_REGION}</span>
+            </span>
           </span>
 
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-ink leading-[1.08] mb-8 max-w-4xl">
-            {page.h1}
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-ink leading-[1.08] mb-8 max-w-4xl text-pretty">
+            {keepTogether(page.h1)}
           </h1>
 
           <p className="text-lg md:text-xl text-secondary leading-relaxed max-w-3xl mb-8">
             {page.intro}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex flex-col md:flex-row gap-4">
             <a
               href={PHONE_HREF}
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-700 hover:bg-brand-800 text-white rounded-xl font-bold transition-all shadow-xl shadow-brand-700/20"
+              className="inline-flex items-center justify-center gap-2 px-5 sm:px-8 py-4 bg-brand-700 hover:bg-brand-800 text-white rounded-xl font-bold transition-all shadow-xl shadow-brand-700/20"
             >
               <Phone className="w-5 h-5" aria-hidden="true" />
               {PHONE_DISPLAY}
             </a>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-transparent hover:bg-raised text-ink rounded-xl font-bold transition-all border border-line"
+              className="inline-flex items-center justify-center gap-2 px-5 sm:px-8 py-4 bg-transparent hover:bg-raised text-ink rounded-xl font-bold transition-all border border-line"
             >
               {PRIMARY_CTA_LABEL}
               <ArrowRight className="w-5 h-5" aria-hidden="true" />
@@ -81,16 +85,21 @@ export default function KeywordLandingPage({ page }: { page: KeywordPage }) {
 
       {/* ── Lists ─────────────────────────────────────────────────────── */}
       <section className="section-padding border-t border-line">
-        <div className="container-site grid lg:grid-cols-2 gap-14 items-start">
+        {/* Side by side, each list's heading, intro and items share rows
+            (subgrid), so the two lists start on the same line even when one
+            heading wraps to two. */}
+        <div className="container-site grid lg:grid-cols-2 gap-x-14 gap-y-14 lg:gap-y-0">
           {page.lists.map((list) => {
             const ListTag = list.ordered ? "ol" : "ul";
             return (
-              <div key={list.heading}>
-                <h2 className="text-3xl md:text-4xl font-bold text-ink mb-8">
+              <div key={list.heading} className="lg:row-span-3 lg:grid lg:grid-rows-subgrid">
+                <h2 className="text-3xl md:text-4xl font-bold text-ink mb-8 text-balance">
                   {list.heading}
                 </h2>
-                {list.intro && (
+                {list.intro ? (
                   <p className="text-secondary leading-relaxed mb-6">{list.intro}</p>
+                ) : (
+                  <span aria-hidden="true" className="hidden lg:block" />
                 )}
                 <ListTag className="space-y-4">
                   {list.items.map((item, i) => (
@@ -170,16 +179,19 @@ export default function KeywordLandingPage({ page }: { page: KeywordPage }) {
           <h2 className="text-2xl md:text-3xl font-bold text-ink mb-8">
             Related services
           </h2>
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* A ruled list of links, not a row of cards; three across only when
+              there are three or six, so no slot sits empty. */}
+          <ul
+            className={`grid border-t border-line sm:grid-cols-2 sm:gap-x-10 ${
+              page.related.length % 3 === 0 ? "lg:grid-cols-3" : ""
+            }`}
+          >
             {page.related.map((r) => (
-              <li key={r.href}>
-                <Link
-                  href={r.href}
-                  className="glass-card rounded-2xl p-6 flex flex-col gap-2 h-full hover:border-accent transition-colors"
-                >
-                  <span className="text-ink font-semibold inline-flex items-center gap-2">
+              <li key={r.href} className="border-b border-line">
+                <Link href={r.href} className="group flex h-full flex-col gap-1 py-5">
+                  <span className="text-ink font-semibold inline-flex items-center gap-2 group-hover:text-accent transition-colors">
                     {r.label}
-                    <ArrowRight className="w-4 h-4 text-accent" aria-hidden="true" />
+                    <ArrowRight className="w-4 h-4 text-accent transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>
                   <span className="text-secondary text-sm leading-relaxed">
                     {r.description}
@@ -194,19 +206,21 @@ export default function KeywordLandingPage({ page }: { page: KeywordPage }) {
       {/* ── Not ready yet ─────────────────────────────────────────────── */}
       <section className="section-padding border-t border-line">
         <div className="container-site">
-          <div className="glass-card rounded-2xl p-8 md:p-10 max-w-3xl">
+          <div className="glass-card rounded-2xl p-6 md:p-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+            <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 text-accent font-semibold uppercase tracking-wide text-sm mb-4">
               <ShieldCheck className="w-4 h-4" aria-hidden="true" />
               Not ready to talk yet?
             </span>
-            <p className="text-secondary leading-relaxed mb-6">
+            <p className="text-secondary leading-relaxed">
               Run our complimentary practice security check. It takes about two
               minutes, looks only at public signals such as your website and
               email settings, and gives you the top fixes in plain English. Or
               work through the small business cybersecurity checklist on your
               own.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
+            </div>
+            <div className="flex flex-col sm:flex-row lg:flex-col gap-4 shrink-0">
               <Link
                 href="/complimentary-security-check"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent hover:bg-raised text-ink rounded-xl font-bold transition-all border border-line"

@@ -1,19 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import {
-  ArrowRight,
-  Shield,
-  Scan,
-  Plug,
-  MapPin,
-  CheckCircle2,
-  AlertTriangle,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { CityData } from "@/lib/city-data";
 import FAQSection from "@/components/FAQSection";
 import CTABanner from "@/components/CTABanner";
 import Reveal from "@/components/Reveal";
+import { keepTogether } from "@/lib/keep-together";
 import { PHONE_DISPLAY, PHONE_HREF, PRIMARY_CTA_LABEL } from "@/lib/site-config";
 
 /* Tiers: what each includes. No published prices (Ava and the FAQ say the same).
@@ -68,6 +61,7 @@ const challenges = [
 
 export default function CityLandingContent({ city }: { city: CityData }) {
   const servingLine = [city.name, ...city.nearbyCities].join(", ");
+  const cityName = keepTogether(city.name);
 
   return (
     <>
@@ -88,11 +82,11 @@ export default function CityLandingContent({ city }: { city: CityData }) {
           </div>
 
           <h1
-            className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-ink leading-[1.08] mb-8"
+            className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-ink leading-[1.08] mb-8 text-balance"
           >
             IT support and managed IT services in{" "}
             <span className="text-gradient bg-gradient-to-r from-brand-700 to-brand-500 dark:from-brand-400 dark:to-rose-300">
-              {`${city.name}, FL`}
+              {`${city.name},\u00a0FL`}
             </span>
           </h1>
 
@@ -109,18 +103,18 @@ export default function CityLandingContent({ city }: { city: CityData }) {
           </p>
 
           <div
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
+            className="flex flex-col md:flex-row items-center justify-center gap-4 mb-12"
           >
             <Link
               href="/contact"
-              className="w-full sm:w-auto px-8 py-4 bg-brand-700 hover:bg-brand-800 text-white rounded-xl font-semibold text-lg transition-all shadow-lg shadow-brand-700/20 flex items-center justify-center gap-2 group"
+              className="w-full md:w-auto px-5 sm:px-8 py-4 bg-brand-700 hover:bg-brand-800 text-white rounded-xl font-semibold text-base sm:text-lg transition-all shadow-lg shadow-brand-700/20 flex items-center justify-center gap-2 group"
             >
               {PRIMARY_CTA_LABEL}
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
             <a
               href={PHONE_HREF}
-              className="w-full sm:w-auto px-8 py-4 bg-transparent hover:bg-raised text-ink rounded-xl font-semibold text-lg transition-all border border-line"
+              className="w-full md:w-auto px-5 sm:px-8 py-4 bg-transparent hover:bg-raised text-ink rounded-xl font-semibold text-base sm:text-lg transition-all border border-line"
             >
               Call {PHONE_DISPLAY}
             </a>
@@ -142,58 +136,55 @@ export default function CityLandingContent({ city }: { city: CityData }) {
       </section>
 
       {/* ── Why Choose Us ────────────────────────────────── */}
+      {/* An editorial numbered list beside the heading, not a grid of equal
+          icon cards (the stock pattern the house rules ban). */}
       <section className="section-padding bg-panel border-y border-line">
-        <div className="container-site">
-          <div className="text-center max-w-3xl mx-auto mb-14">
+        <div className="container-site grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
             <p className="text-accent font-semibold tracking-wide uppercase text-sm mb-3">
               Why Us
             </p>
-            <h2 className="text-3xl md:text-5xl font-bold text-ink">
-              Why {city.name} dental practices choose Red Rose Technologies
+            <h2 className="text-3xl md:text-4xl font-bold text-ink text-balance">
+              Why {cityName} dental practices choose {keepTogether("Red Rose")} Technologies
             </h2>
           </div>
-          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <ol className="border-t border-line">
             {[
               {
-                icon: Shield,
                 title: "HIPAA compliance automation",
                 detail:
                   "Continuous monitoring, encryption, and documentation",
               },
               {
-                icon: Scan,
                 title: "Microsoft Sentinel SIEM",
                 detail: "Advanced threat detection and response",
               },
               {
-                icon: Plug,
                 title: "Practice management integration",
                 detail:
                   "Hands-on support for Dentrix, Eaglesoft and Open Dental",
               },
               {
-                icon: MapPin,
                 title: "Local support",
                 detail: `On-site service in ${city.name}, ${city.nearbyCities.join(", ")}, and ${city.county} County`,
               },
             ].map((item, i) => (
-              <Reveal
-                key={item.title}
-                delay={i * 100}
-                className="glass-card p-6 rounded-2xl flex gap-4"
-              >
-                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
-                  <item.icon className="w-6 h-6 text-accent" />
-                </div>
-                <div>
-                  <h3 className="text-ink font-bold mb-1">{item.title}</h3>
-                  <p className="text-faded text-sm leading-relaxed">
-                    {item.detail}
-                  </p>
-                </div>
-              </Reveal>
+              <li key={item.title} className="border-b border-line">
+                <Reveal
+                  delay={i * 100}
+                  className="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-4 py-6 md:grid-cols-[4.5rem_minmax(0,1fr)] md:py-8"
+                >
+                  <span aria-hidden="true" className="pt-1 text-sm font-semibold tabular-nums tracking-wider text-accent md:text-base">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-bold text-ink md:text-xl">{item.title}</h3>
+                    <p className="mt-1 text-secondary leading-relaxed">{item.detail}</p>
+                  </div>
+                </Reveal>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -204,15 +195,17 @@ export default function CityLandingContent({ city }: { city: CityData }) {
             <p className="text-accent font-semibold tracking-wide uppercase text-sm mb-3">
               Pricing
             </p>
-            <h2 className="text-3xl md:text-5xl font-bold text-ink mb-4">
-              Services for {city.name} dental offices
+            <h2 className="text-3xl md:text-5xl font-bold text-ink mb-4 text-balance">
+              Services for {cityName} dental offices
             </h2>
             <p className="text-secondary text-lg">
               Flat-rate pricing. No hidden fees. HIPAA compliance included in
               every tier.
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          {/* Three across from xl, in max-w-6xl: any narrower (lg included) and
+              "Book a complimentary IT checkup" wraps to two lines in every card. */}
+          <div className="grid xl:grid-cols-3 gap-8 max-w-xl xl:max-w-6xl mx-auto">
             {tiers.map((tier) => (
               <Reveal
                 key={tier.name}
@@ -271,26 +264,19 @@ export default function CityLandingContent({ city }: { city: CityData }) {
             <p className="text-accent font-semibold tracking-wide uppercase text-sm mb-3">
               Challenges
             </p>
-            <h2 className="text-3xl md:text-5xl font-bold text-ink">
-              Common IT challenges for {city.name} dental practices
+            <h2 className="text-3xl md:text-5xl font-bold text-ink text-balance">
+              Common IT challenges for {cityName} dental practices
             </h2>
           </div>
-          <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-            {challenges.map((c, i) => (
-              <Reveal
-                key={c}
-                delay={i * 100}
-                className="glass-card rounded-2xl p-6 flex items-start gap-4"
-              >
-                <div className="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center shrink-0">
-                  <AlertTriangle className="w-5 h-5 text-amber-500" />
-                </div>
-                <p className="text-ink font-medium text-sm leading-relaxed">
-                  {c}
-                </p>
-              </Reveal>
+          {/* A ruled list: a second grid of icon tiles would repeat the stock card pattern. */}
+          <ul className="mx-auto grid max-w-4xl border-t border-line md:grid-cols-2 md:gap-x-12">
+            {challenges.map((c) => (
+              <li key={c} className="flex items-start gap-4 border-b border-line py-5">
+                <span aria-hidden="true" className="mt-[0.7em] h-0.5 w-5 shrink-0 bg-accent" />
+                <span className="text-ink font-medium leading-relaxed">{c}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -326,7 +312,7 @@ export default function CityLandingContent({ city }: { city: CityData }) {
 
       {/* ── FAQ ──────────────────────────────────────────── */}
       <FAQSection
-        heading={`Dental IT FAQ for ${city.name}`}
+        heading={`Dental IT FAQ for ${cityName}`}
         faqs={[
           {
             question: `What is HIPAA compliance for dental practices in ${city.name}?`,
@@ -358,7 +344,7 @@ export default function CityLandingContent({ city }: { city: CityData }) {
 
       {/* ── CTA ──────────────────────────────────────────── */}
       <CTABanner
-        heading={`Ready to fix IT for your ${city.name} practice?`}
+        heading={`Ready to fix IT for your ${cityName} practice?`}
         subtitle="We'll run a complimentary checkup on your network, show you where the gaps are, and give you an honest plan. No pitch, no pressure."
         primaryLabel={PRIMARY_CTA_LABEL}
       />

@@ -57,7 +57,7 @@ export function ReviewCta({
         href={BOOKING_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-brand-700 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[.98] sm:w-auto"
+        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-brand-700 px-6 py-3 text-center text-base font-semibold text-white text-balance transition-colors hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[.98] sm:w-auto"
       >
         {REVIEW_CTA_LABEL}
         <ArrowUpRight className="h-5 w-5" aria-hidden="true" />

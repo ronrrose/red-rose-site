@@ -47,7 +47,10 @@ const LOGOS = [
     meta: "JPG, 1024 x 1024",
     width: 1024,
     height: 1024,
-    tile: "bg-[#0b0b0c]",
+    // The JPG carries its own black square, shaded from corner to corner, so no tile
+    // colour can hide its edge. Show it as what it is: the file, framed, on the card.
+    tile: "bg-raised",
+    frame: "rounded-lg shadow-sm ring-1 ring-black/10",
   },
   {
     title: "Emblem, tightly cropped",
@@ -111,7 +114,7 @@ export default function BrandPage() {
                   width={l.width}
                   height={l.height}
                   sizes="(min-width: 768px) 300px, 80vw"
-                  className="h-full w-auto object-contain"
+                  className={`h-full w-auto object-contain ${l.frame ?? ""}`}
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">

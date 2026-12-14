@@ -5,6 +5,7 @@ import { localeAlternates, localeUrl } from "@/lib/metadata";
 import FAQSection from "@/components/FAQSection";
 import CTABanner from "@/components/CTABanner";
 import { aiConsultantLakewoodRanchFaqs } from "@/lib/faq-data";
+import { keepTogether } from "@/lib/keep-together";
 import {
   HOME_CITY,
   ADDRESS_REGION,
@@ -126,8 +127,8 @@ export default function AiConsultantLakewoodRanchPage() {
             {HOME_CITY}, {ADDRESS_REGION}
           </span>
 
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-ink leading-[1.08] mb-8 max-w-4xl">
-            AI consultant in Lakewood Ranch, Florida
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-ink leading-[1.08] mb-8 max-w-4xl text-balance">
+            {keepTogether("AI consultant in Lakewood Ranch, Florida")}
           </h1>
 
           {/* The quotable passage: a complete answer in the first paragraph. */}

@@ -64,9 +64,9 @@ const FAQS = [
 ];
 
 const btnPrimary =
-  "inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-brand-700 px-8 py-4 text-lg font-semibold text-white shadow-lg shadow-brand-700/20 transition-colors hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[.98] sm:w-auto";
+  "inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-brand-700 px-5 py-4 text-base font-semibold text-white sm:px-8 sm:text-lg shadow-lg shadow-brand-700/20 transition-colors hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[.98] sm:w-auto";
 const btnSecondary =
-  "inline-flex min-h-[48px] w-full items-center justify-center rounded-xl border border-line bg-transparent px-8 py-4 text-lg font-semibold text-ink transition-colors hover:bg-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[.98] sm:w-auto";
+  "inline-flex min-h-[48px] w-full items-center justify-center rounded-xl border border-line bg-transparent px-5 py-4 text-base font-semibold text-ink sm:px-8 sm:text-lg transition-colors hover:bg-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[.98] sm:w-auto";
 
 export default function DentalPage() {
   return (
@@ -89,10 +89,10 @@ export default function DentalPage() {
             Managed IT, cybersecurity and HIPAA compliance support for dental offices across Lakewood Ranch, Bradenton,
             Sarasota and Tampa Bay, from one accountable team.
           </p>
-          <div className="mb-4 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="mb-4 flex flex-col items-center justify-center gap-4 lg:flex-row">
             <Link href="/complimentary-security-check" className={btnPrimary}>
               Run the complimentary security check
-              <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              <ArrowRight className="hidden h-5 w-5 sm:block" aria-hidden="true" />
             </Link>
             <Link href="/contact" className={btnSecondary}>
               {PRIMARY_CTA_LABEL}
@@ -155,7 +155,7 @@ export default function DentalPage() {
           </p>
           <Link href="/complimentary-security-check" className={btnPrimary}>
             Run the complimentary security check
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            <ArrowRight className="hidden h-5 w-5 sm:block" aria-hidden="true" />
           </Link>
           <p className="mx-auto mt-4 max-w-2xl text-sm text-faded">{RESULT_DISCLAIMER}</p>
           <p className="mx-auto mt-6 max-w-2xl text-base text-secondary">
