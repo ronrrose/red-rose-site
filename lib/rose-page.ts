@@ -63,3 +63,14 @@ export function chromeAroundMain(html: string): { before: string; after: string 
   }
   return { before: html.slice(0, open), after: html.slice(close + "</main>".length) };
 }
+
+/**
+ * The page chrome without Rose's corner dock (the aside and the script that
+ * runs it). The private client check-in uses it: a client telling us how we
+ * did should not get Rose offering them a checkup over the form.
+ */
+export function withoutRoseDock(html: string): string {
+  const out = html.replace(/<aside class="rose-dock"[\s\S]*?<\/aside>\s*<script>[\s\S]*?<\/script>/, "");
+  if (out === html) throw new Error("expected Rose's dock in the page markup");
+  return out;
+}

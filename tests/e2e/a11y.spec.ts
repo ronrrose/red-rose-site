@@ -11,7 +11,7 @@ import fixture from "./fixtures/scan-result.json";
  * results, lead form and quiz states are tested without touching the network.
  */
 
-const PAGES = ["/", "/managed-it", "/studio", "/ai-clinics", "/credits", "/accessibility", "/about", "/contact", "/privacy", "/dental", "/complimentary-security-check", "/security-reviews", "/hipaa-compliance", "/computer-repair", "/managed-it/sarasota"];
+const PAGES = ["/", "/managed-it", "/studio", "/ai-clinics", "/credits", "/accessibility", "/about", "/contact", "/privacy", "/dental", "/complimentary-security-check", "/security-reviews", "/hipaa-compliance", "/computer-repair", "/managed-it/sarasota", "/check-in"];
 
 /**
  * Below-the-fold sections fade in on scroll (components/Reveal.tsx) and sit
@@ -213,5 +213,47 @@ for (const width of [1024, 1280, 1440]) {
       expect(lastRight).toBeLessThanOrEqual(ctaLeft);
       expect(await sideways(page)).toBe(0);
     }
+  });
+}
+
+/**
+ * The private client check-in: every rating ends on the same thank-you and the
+ * same Google review button (never a review gate). A low rating only adds the
+ * "Ron will reach out" line. The API is intercepted, so nothing is emailed.
+ */
+for (const [rating, low] of [["1", true], ["3", true], ["4", false], ["5", false]] as const) {
+  test(`client check-in: rating ${rating} shows the thank-you and the Google button, passes axe`, async ({ page }) => {
+    const sent: unknown[] = [];
+    await page.route("**/api/check-in", async (r) => {
+      sent.push(r.request().postDataJSON());
+      await r.fulfill({ contentType: "application/json", body: JSON.stringify({ ok: true }) });
+    });
+    await page.goto("/check-in");
+    await expect(page.getByRole("heading", { level: 1, name: "How did we do?" })).toBeVisible();
+    // Nothing points to Google before the client has sent their check-in.
+    await expect(page.getByRole("link", { name: /Google review/ })).toBeHidden();
+
+    // Inline validation first.
+    await page.getByRole("button", { name: "Send to Ron" }).click();
+    await expect(page.getByText("Choose a rating from 1 to 5.", { exact: true })).toBeVisible();
+    await expect(page.getByText("Write your name.", { exact: true })).toBeVisible();
+    expect(await axe(page)).toEqual([]);
+
+    await page.getByRole("group", { name: "Your rating, 1 to 5" }).getByLabel(new RegExp(`^${rating} `)).check();
+    await page.getByLabel("Anything we should fix or do better? (optional)").fill("Answer the phone faster.");
+    await page.getByLabel("Your name").fill("Pat Client");
+    await page.getByLabel("Your email").fill("pat@example.com");
+    await page.getByRole("button", { name: "Send to Ron" }).click();
+
+    const thanks = page.getByRole("heading", { name: "Thank you" });
+    await expect(thanks).toBeVisible();
+    await expect(thanks).toBeFocused();
+    const google = page.getByRole("link", { name: /^Also leave a Google review/ });
+    await expect(google).toBeVisible();
+    await expect(google).toHaveAttribute("href", "https://share.google/tGJtyjJKQ6D4T4dH7");
+    await expect(page.getByText("Ron will reach out to you personally to make this right.", { exact: true })).toBeVisible({ visible: low });
+    expect(sent).toEqual([expect.objectContaining({ rating: Number(rating), name: "Pat Client", email: "pat@example.com", feedback: "Answer the phone faster." })]);
+    expect(await axe(page)).toEqual([]);
+    expect(await sideways(page)).toBe(0);
   });
 }
