@@ -33,6 +33,7 @@ const nameMap: Record<string, string> = {
   "business-process-audit": "Business process audit",
   "computer-repair": "Computer repair",
   "ftc-safeguards-rule-wisp": "WISP and FTC Safeguards Rule",
+  "hipaa-compliance": "HIPAA compliance",
   // City slugs, so "st-petersburg" reads "St. Petersburg", not "St-petersburg"
   ...Object.fromEntries(cities.map((c) => [c.slug, c.name])),
 };

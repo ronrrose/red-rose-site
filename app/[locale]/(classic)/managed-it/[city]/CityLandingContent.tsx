@@ -83,14 +83,14 @@ export default function CityLandingContent({ city }: { city: CityData }) {
           <div>
             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-line bg-panel text-accent text-sm font-semibold mb-8">
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse-slow" />
-              Dental IT in {city.name}
+              IT support in {city.name}
             </span>
           </div>
 
           <h1
             className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-ink leading-[1.08] mb-8"
           >
-            Managed IT services for dental practices in{" "}
+            IT support and managed IT services in{" "}
             <span className="text-gradient bg-gradient-to-r from-brand-700 to-brand-500 dark:from-brand-400 dark:to-rose-300">
               {`${city.name}, FL`}
             </span>
@@ -99,11 +99,13 @@ export default function CityLandingContent({ city }: { city: CityData }) {
           <p
             className="max-w-2xl mx-auto text-lg md:text-xl text-secondary leading-relaxed mb-10"
           >
-            Red Rose Technologies provides specialized IT support for dental
-            offices in {city.name} and surrounding areas. As a Microsoft Partner
-            with expertise in HIPAA compliance and dental practice management
-            software, we help {city.name} dentists secure patient data, prevent
-            downtime, and streamline operations.
+            Red Rose Technologies provides IT support and managed IT services
+            for medical and dental practices, offices and small businesses in{" "}
+            {city.name} and surrounding areas. Dental practices are our
+            specialty: as a Microsoft Partner with expertise in HIPAA compliance
+            and dental practice management software, we help {city.name}{" "}
+            dentists secure patient data, prevent downtime, and streamline
+            operations.
           </p>
 
           <div

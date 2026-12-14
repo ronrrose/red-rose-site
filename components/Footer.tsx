@@ -10,7 +10,7 @@ const serviceLinks = [
   { label: "Managed IT & security",   href: "/managed-it" },
   { label: "Dental IT support",       href: "/dental" },
   { label: "Complimentary security check",     href: "/complimentary-security-check" },
-  { label: "HIPAA compliance",        href: "/security-reviews" },
+  { label: "HIPAA compliance",        href: "/hipaa-compliance" },
   { label: "Cybersecurity",           href: "/security-reviews" },
   { label: "Penetration testing",     href: "/penetration-testing" },
   { label: "Cloud setup & migration", href: "/managed-it" },
