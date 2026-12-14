@@ -72,17 +72,41 @@
     var still = function () { return matchMedia('(prefers-reduced-motion: reduce)').matches; };
     var say = dock.querySelector('[data-dock-say]'), dl = dock.querySelector('[data-dock-line]'),
         da = dock.querySelector('[data-dock-actions]'), me = dock.querySelector('[data-dock-me]');
-    var hidden = false, timer;
+    var hidden = false, ready = false, timer; // ready: her entrance, 1.2s after load
     function show(text, withActions, ms) {
       if (hidden) return;
       dl.textContent = text; da.hidden = !withActions; say.hidden = false; me.setAttribute('aria-expanded', 'true');
       clearTimeout(timer);
       if (!withActions) timer = setTimeout(function () { say.hidden = true; me.setAttribute('aria-expanded', 'false'); }, ms || 5000);
     }
+    // Where Rose may sit (site audit, 2026-12-14). On the small-Rose screens she waits until the first screen has
+    // scrolled away (or the end of a page too short to scroll that far), so she never covers its words and buttons;
+    // on every screen she steps aside while her corner is over a form, so she never sits on a field, a checkbox or
+    // a submit button. She comes back once the corner is clear. Under reduced motion she fades in without moving.
+    const small = matchMedia('(max-width: 1023px), (pointer: coarse)');
+    const overForm = () => {
+      const r = me.getBoundingClientRect(), t = getComputedStyle(dock).transform, dy = t === 'none' ? 0 : new DOMMatrix(t).m42;
+      return Array.from(document.forms).some(f => { const b = f.getBoundingClientRect();
+        return b.width > 0 && b.height > 0 && r.left - 8 < b.right && r.right + 8 > b.left && r.top - dy - 8 < b.bottom && r.bottom - dy + 8 > b.top; });
+    };
+    let raf = 0;
+    const place = () => {
+      const on = ready && !hidden && (!small.matches || scrollY >= Math.min(innerHeight, document.documentElement.scrollHeight - innerHeight - 2)) && !overForm();
+      if (!on && dock.classList.contains('is-on') && !say.hidden) { say.hidden = true; me.setAttribute('aria-expanded', 'false'); }
+      dock.classList.toggle('is-on', on);
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; place(); }); };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    if (window.ResizeObserver) new ResizeObserver(queue).observe(document.body);
+    // On a long reading page (privacy, terms, accessibility, the resources articles, the brand page) she is in the
+    // corner but keeps her card closed until she is tapped: her greeting opened over the text there (audit, 2026-12-14).
+    var reading = /^\/(?:en\/)?(?:privacy|terms|accessibility|brand|resources\/[^/]+)\/?$/.test(location.pathname);
     setTimeout(function () {
-      dock.classList.add('is-on');
+      ready = true; place();
       // On phones her greeting covered the hero's buttons (QA, 2026-12-09), and on an open iPhone Duo (669px)
       // it covered headings (2026-12-10): she speaks on her own only on a desktop-size screen with a mouse.
+      if (reading || !dock.classList.contains('is-on')) return;
       if (!still() && matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) show("I'm Rose, Red Rose Technologies' AI-generated host. Tap me any time.", false, 6000);
     }, 1200);
     me.addEventListener('click', function () {

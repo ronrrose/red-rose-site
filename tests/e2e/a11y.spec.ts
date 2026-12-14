@@ -150,8 +150,10 @@ for (const width of [1024, 1280, 1440]) {
     // The classic nav (every page but the redesigned home, /managed-it and /credits).
     await page.goto("/about");
     // The first lg:flex group holds the page links; the second is the phone and CTA.
+    // Seven links: the desktop row leaves out Home, since the logo goes home (site health, 2026-12-14).
     const links = page.locator('nav[aria-label="Main navigation"] .lg\\:flex').first().locator("a");
-    await expect(links).toHaveCount(8);
+    await expect(links).toHaveCount(7);
+    await expect(links.filter({ hasText: /^Home$/ })).toHaveCount(0);
     const heights = await links.evaluateAll((as) => as.map((a) => (a as HTMLElement).getBoundingClientRect().height));
     for (const h of heights) expect(h).toBeLessThan(24);
     // The links end before the phone/CTA group starts, so nothing overlaps.
