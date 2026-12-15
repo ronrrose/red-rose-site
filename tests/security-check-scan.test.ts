@@ -5,6 +5,8 @@ import { runScan } from "@/lib/security-check/scan";
 import { isBlockedAddress } from "@/lib/security-check/ip";
 import type { NetDeps } from "@/lib/security-check/safe-fetch";
 import { buildReportPdf, toWinAnsi } from "@/lib/security-check/pdf";
+import { PDFArray, PDFDict, PDFDocument, PDFName, PDFString } from "pdf-lib";
+import { CONTACT_LINKS } from "@/lib/report-brand";
 import { signResult, signToken, verifyResult, verifyToken } from "@/lib/security-check/tokens";
 import { followupConfig, followupEmail, reportEmail } from "@/lib/security-check/emails";
 
@@ -113,6 +115,27 @@ describe("report PDF and emails", () => {
     expect(Buffer.from(pdf.slice(0, 5)).toString()).toBe("%PDF-");
     expect(pdf.length).toBeGreaterThan(3000);
     expect(toWinAnsi("a—b “q” 🦷")).toBe('a-b "q" ');
+  });
+
+  it("opens with the Red Rose header banner and closes with the signature card and clickable contact links", async () => {
+    const r = await runScan("weak-practice.com", { deps: deps(), txtLookup: noDns, budgetMs: 8000 });
+    if (!r.ok) throw new Error("scan failed");
+    const bytes = await buildReportPdf({ scan: r.result, practice: "Smile Dental", preparedFor: "Dr. Lee", quiz: null });
+    // Two PNGs (banner and card), each stored with its transparency mask as a second image object.
+    expect(Buffer.from(bytes).toString("latin1").match(/\/Subtype\s*\/Image/g)?.length).toBe(4);
+    const doc = await PDFDocument.load(bytes);
+    const uris: string[] = [];
+    for (const page of doc.getPages()) {
+      const annots = page.node.lookupMaybe(PDFName.of("Annots"), PDFArray);
+      for (let i = 0; i < (annots?.size() ?? 0); i++) {
+        const action = annots!.lookup(i, PDFDict).lookupMaybe(PDFName.of("A"), PDFDict);
+        const uri = action?.lookupMaybe(PDFName.of("URI"), PDFString);
+        if (uri) uris.push(uri.decodeText());
+      }
+    }
+    expect(uris).toEqual(CONTACT_LINKS.map((l) => l.url));
+    const pageOneImages = doc.getPages()[0].node.Resources()?.lookupMaybe(PDFName.of("XObject"), PDFDict);
+    expect(pageOneImages?.keys().length).toBeGreaterThan(0);
   });
 
   it("escapes visitor text in emails and carries the disclaimer", async () => {

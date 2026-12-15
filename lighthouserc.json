@@ -10,7 +10,8 @@
         "http://localhost:3000/complimentary-security-check",
         "http://localhost:3000/dental",
         "http://localhost:3000/security-reviews",
-        "http://localhost:3000/work"
+        "http://localhost:3000/work",
+        "http://localhost:3000/website-check"
       ],
       "numberOfRuns": 3
     },

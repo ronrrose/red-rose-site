@@ -1,4 +1,4 @@
-import { PDFDocument, PDFString, StandardFonts, rgb, type PDFFont, type PDFImage, type PDFPage, type RGB } from "pdf-lib";
+import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFImage, type PDFPage, type RGB } from "pdf-lib";
 import {
   SITE_CHECK_LABELS,
   SITE_RESULT_DISCLAIMER,
@@ -7,7 +7,16 @@ import {
   type SpeedMeasure,
   type WebsiteCheckResult,
 } from "@/lib/website-check/types";
-import { BOOKING_URL, PHONE_HREF, SITE_URL } from "@/lib/site-config";
+import { SITE_URL } from "@/lib/site-config";
+import {
+  CONFIDENTIALITY_NOTICE,
+  CONTACT_LINKS,
+  LINK_SEPARATOR,
+  WINE,
+  drawBrandImage,
+  drawLinkLine,
+  type LinkPart,
+} from "@/lib/report-brand";
 import { REPORT_HEADER_PNG, REPORT_SIGNATURE_PNG } from "@/lib/website-check/brand-images";
 
 /**
@@ -30,8 +39,6 @@ const PAGE = { w: 612, h: 792, margin: 54, footer: 30 };
 const INK = rgb(0.1, 0.1, 0.12);
 const MUTED = rgb(0.35, 0.35, 0.4);
 const BRAND = rgb(0.6, 0.07, 0.12);
-/** Wine #1A0306, the brand's heading colour. */
-const WINE = rgb(26 / 255, 3 / 255, 6 / 255);
 const FAIL = rgb(0.68, 0.1, 0.1);
 const WARN = rgb(0.55, 0.36, 0.0);
 const PASS = rgb(0.1, 0.45, 0.2);
@@ -75,8 +82,7 @@ export type BlockStyle =
   | "links";
 
 export type BrandImage = "header" | "signature";
-/** One piece of a links line; with a url it is drawn as a clickable link. */
-export type LinkPart = { text: string; url?: string };
+export { CONFIDENTIALITY_NOTICE, CONTACT_LINKS, type LinkPart };
 
 /**
  * keep: room to reserve before the block so a heading is not left alone at the foot of a page.
@@ -90,23 +96,10 @@ export type Block = {
   gap?: number;
   keep?: number;
   image?: BrandImage;
+  /** For an image: a divider above it that moves to the next page with it. */
+  ruleAbove?: boolean;
   links?: LinkPart[];
 };
-
-/** The link line under the signature card (red-rose-doc-brand). Images are not clickable, so this line is. */
-export const CONTACT_LINKS: LinkPart[] = [
-  { text: "Book a 30-min strategy call", url: BOOKING_URL || "https://ro.am/ronrose/meeting" },
-  { text: "941-206-4709", url: PHONE_HREF },
-  { text: "rrose@redrosetechnologies.com", url: "mailto:rrose@redrosetechnologies.com" },
-  { text: "redrosetechnologies.com", url: `${SITE_URL}/` },
-];
-
-/** The document confidentiality notice, worded as the brand kit has it. */
-export const CONFIDENTIALITY_NOTICE =
-  "Red Rose Technologies Confidentiality Notice: This document is intended solely for the individual or organization it was prepared for. It may contain information that is proprietary, privileged or confidential. If you received it in error, please notify Red Rose Technologies at rrose@redrosetechnologies.com and delete all copies.";
-
-/** Middle dot between links, as in the email signature. */
-const LINK_SEPARATOR = `  ${String.fromCharCode(0xb7)}  `;
 
 export type ReportInput = {
   result: WebsiteCheckResult;
@@ -274,11 +267,10 @@ export function reportBlocks(input: ReportInput): Block[] {
   add("A member from our team will reach out to go through these results with you and answer questions.", "body", { gap: 4 });
   add(`Red Rose Studio builds and looks after practice websites: ${STUDIO_URL}`, "body", { gap: 10 });
   add(SITE_RESULT_DISCLAIMER, "small", { gap: 8 });
-  add("", "rule");
   add(
     "Signature card: Ron Rose, Founder and Chief Technology Officer, Red Rose Technologies. 941-206-4709 (call or text).",
     "image",
-    { image: "signature", gap: 8, keep: 40 }
+    { image: "signature", gap: 8, keep: 40, ruleAbove: true }
   );
   add(CONTACT_LINKS.map((l) => l.text).join(LINK_SEPARATOR), "links", { links: CONTACT_LINKS, gap: 10 });
   add(CONFIDENTIALITY_NOTICE, "fine", { gap: 0 });
@@ -346,52 +338,28 @@ export function wrap(text: string, font: PDFFont, size: number, width: number): 
   return lines;
 }
 
-/** A clickable link over the area just drawn. */
-function addLink(ctx: Ctx, url: string, x: number, y: number, width: number, height: number) {
-  const annot = ctx.doc.context.obj({
-    Type: "Annot",
-    Subtype: "Link",
-    Rect: [x, y, x + width, y + height],
-    Border: [0, 0, 0],
-    A: { Type: "Action", S: "URI", URI: PDFString.of(url) },
-  });
-  ctx.page.node.addAnnot(ctx.doc.context.register(annot));
-}
+const COLUMN = { left: PAGE.margin, width: PAGE.w - PAGE.margin * 2 };
 
 function drawImage(ctx: Ctx, block: Block) {
-  const img = ctx.images[block.image ?? "header"];
-  const width = PAGE.w - PAGE.margin * 2;
-  const height = (width * img.height) / img.width;
-  ensure(ctx, height + (block.keep ?? 0));
-  ctx.page.drawImage(img, { x: PAGE.margin, y: ctx.y - height, width, height });
-  ctx.y -= height + (block.gap ?? 4);
+  drawBrandImage(ctx, ctx.images[block.image ?? "header"], {
+    ...COLUMN,
+    ensure: (needed) => ensure(ctx, needed),
+    gap: block.gap ?? 4,
+    keep: block.keep,
+    ruleAbove: block.ruleAbove,
+  });
 }
 
 function drawLinks(ctx: Ctx, block: Block) {
-  const size = 9.5;
-  const lh = size * 1.5;
-  const right = PAGE.w - PAGE.margin;
-  const sepWidth = ctx.font.widthOfTextAtSize(LINK_SEPARATOR, size);
-  let x = PAGE.margin;
-  ensure(ctx, lh);
-  (block.links ?? []).forEach((part, i) => {
-    const text = toWinAnsi(part.text);
-    const width = ctx.font.widthOfTextAtSize(text, size);
-    if (i > 0) {
-      if (x + sepWidth + width > right) {
-        ctx.y -= lh;
-        ensure(ctx, lh);
-        x = PAGE.margin;
-      } else {
-        ctx.page.drawText(LINK_SEPARATOR, { x, y: ctx.y - size, size, font: ctx.font, color: MUTED });
-        x += sepWidth;
-      }
-    }
-    ctx.page.drawText(text, { x, y: ctx.y - size, size, font: ctx.font, color: part.url ? BRAND : INK });
-    if (part.url) addLink(ctx, part.url, x, ctx.y - size - 2, width, size + 4);
-    x += width;
+  drawLinkLine(ctx, block.links ?? [], {
+    ...COLUMN,
+    ensure: (needed) => ensure(ctx, needed),
+    gap: block.gap ?? 4,
+    size: 9.5,
+    link: BRAND,
+    text: INK,
+    separator: MUTED,
   });
-  ctx.y -= lh + (block.gap ?? 4);
 }
 
 function draw(ctx: Ctx, block: Block) {
