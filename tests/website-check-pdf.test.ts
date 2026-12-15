@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { PDFDocument, StandardFonts } from "pdf-lib";
+import { PDFArray, PDFDict, PDFDocument, PDFName, PDFString, StandardFonts } from "pdf-lib";
 import {
+  CONFIDENTIALITY_NOTICE,
+  CONTACT_LINKS,
   buildWebsiteReportPdf,
   formatCheckedAt,
   reportBlocks,
@@ -123,7 +125,7 @@ describe("the report PDF", () => {
       "Why it matters: Booking pages can reveal that a person is a patient.",
       "Fix: Remove the tracking tool from booking and portal pages.",
       "Working well: HTTPS everywhere.",
-      "3. Patient privacy: Fail",
+      "3. Patient privacy: At risk",
       "- Meta Pixel on the booking page",
       "Performance score: 48 out of 100",
       "Main content shown after: 4.2 s",
@@ -137,7 +139,7 @@ describe("the report PDF", () => {
       "Requests made to smiledental.com: 3",
       "HEAD https://smiledental.com/sitemap.xml: timeout",
       "Google PageSpeed Insights also loaded the homepage",
-      "(941) 206-4709",
+      "941-206-4709",
       "https://www.redrosetechnologies.com/studio",
       "A member from our team will reach out",
     ]) {
@@ -200,6 +202,51 @@ describe("the report PDF", () => {
     });
     const pdf = await pdfOk(await buildWebsiteReportPdf(input(many)));
     expect(pdf.getPageCount()).toBeGreaterThan(3);
+  });
+
+  it("opens with the Red Rose header banner and closes with the signature card, links and confidentiality notice", () => {
+    const blocks = reportBlocks(input());
+    expect(blocks[0]).toMatchObject({ style: "image", image: "header" });
+    expect(blocks[1]).toMatchObject({ style: "title", text: "Complimentary Practice Website Check" });
+    const [card, links, notice] = blocks.slice(-3);
+    expect(card).toMatchObject({ style: "image", image: "signature" });
+    expect(links.style).toBe("links");
+    expect(links.links).toEqual(CONTACT_LINKS);
+    expect(notice).toMatchObject({ style: "fine", text: CONFIDENTIALITY_NOTICE });
+    expect(CONTACT_LINKS.map((l) => l.url)).toEqual([
+      "https://ro.am/ronrose/meeting",
+      "tel:+19412064709",
+      "mailto:rrose@redrosetechnologies.com",
+      "https://www.redrosetechnologies.com/",
+    ]);
+  });
+
+  it("uses the same status words as the results page", () => {
+    const r = sampleResult();
+    const checks = r.checks.map((c, i) => ({ ...c, status: (["pass", "warn", "fail", "skipped", "error"] as const)[i] }));
+    const text = blockText(input({ ...r, checks }));
+    expect(text).toContain(": Pass");
+    expect(text).toContain(": Needs attention");
+    expect(text).toContain(": At risk");
+    expect(text).toContain(": Not measured");
+    expect(text).not.toMatch(/: (Fail|Not run|Could not check)$/m);
+  });
+
+  it("embeds both brand images and makes every contact link clickable", async () => {
+    const bytes = await buildWebsiteReportPdf(input());
+    // Two PNGs, each stored with its transparency mask as a second image object.
+    expect(Buffer.from(bytes).toString("latin1").match(/\/Subtype\s*\/Image/g)?.length).toBe(4);
+    const doc = await PDFDocument.load(bytes);
+    const uris: string[] = [];
+    for (const page of doc.getPages()) {
+      const annots = page.node.lookupMaybe(PDFName.of("Annots"), PDFArray);
+      for (let i = 0; i < (annots?.size() ?? 0); i++) {
+        const action = annots!.lookup(i, PDFDict).lookupMaybe(PDFName.of("A"), PDFDict);
+        const uri = action?.lookupMaybe(PDFName.of("URI"), PDFString);
+        if (uri) uris.push(uri.decodeText());
+      }
+    }
+    expect(uris).toEqual(CONTACT_LINKS.map((l) => l.url));
   });
 
   it("formats the check time in Eastern time and falls back on a bad date", () => {
