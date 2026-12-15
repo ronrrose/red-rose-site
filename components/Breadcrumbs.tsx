@@ -14,6 +14,7 @@ const nameMap: Record<string, string> = {
   "managed-it": "Managed IT",
   "penetration-testing": "Penetration testing",
   "complimentary-security-check": "Complimentary practice security check",
+  "website-check": "Complimentary website check",
   "security-reviews": "Security reviews",
   unsubscribe: "Unsubscribe",
   dental: "Dental practices",
