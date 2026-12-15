@@ -106,9 +106,18 @@ describe("redesigned pages: wiring", () => {
     }
     for (const f of Object.values(PAGES)) {
       for (const [, path] of Array.from(read(f).matchAll(/href="(\/[^"#?]*)/g))) {
+        // a link to a document the site serves (a PDF in public/) is a file, not a page
+        if (/\.\w+$/.test(path) && existsSync(`public${path}`)) continue;
         expect({ f, path, exists: routes.has(path) }).toEqual({ f, path, exists: true });
       }
     }
+  });
+
+  it("links the sample care report from /studio, as a tagged PDF screen readers can follow (Ron, 2026-12-14)", () => {
+    const href = "/work/red-rose-studio-care-report-sample-2026-12.pdf";
+    expect(studio).toContain(`<a class="link" href="${href}">See a sample care report (PDF)</a>`);
+    const pdf = readFileSync(`public${href}`).toString("latin1");
+    for (const key of ["/StructTreeRoot", "/MarkInfo", "/Lang"]) expect({ key, found: pdf.includes(key) }).toEqual({ key, found: true });
   });
 
   it("serves every local asset the markup names", () => {
