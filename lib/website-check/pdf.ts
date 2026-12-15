@@ -1,4 +1,4 @@
-import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage, type RGB } from "pdf-lib";
+import { PDFDocument, PDFString, StandardFonts, rgb, type PDFFont, type PDFImage, type PDFPage, type RGB } from "pdf-lib";
 import {
   SITE_CHECK_LABELS,
   SITE_RESULT_DISCLAIMER,
@@ -7,12 +7,18 @@ import {
   type SpeedMeasure,
   type WebsiteCheckResult,
 } from "@/lib/website-check/types";
-import { PHONE_DISPLAY, SITE_URL } from "@/lib/site-config";
+import { BOOKING_URL, PHONE_HREF, SITE_URL } from "@/lib/site-config";
+import { REPORT_HEADER_PNG, REPORT_SIGNATURE_PNG } from "@/lib/website-check/brand-images";
 
 /**
  * The emailed Website Check report, built in-house with pdf-lib (MIT, pure
  * JavaScript, no service call), the same way as the Security Check report.
  * Standard Helvetica, so no font files ship with the function.
+ *
+ * Red Rose document brand (red-rose-doc-brand): the wine header banner opens
+ * page 1, and the report closes with Ron's signature card, a line of
+ * clickable links and the confidentiality notice. Both images are PNGs held
+ * in brand-images.ts.
  *
  * The content is assembled first as plain blocks (reportBlocks), then drawn.
  * Tests read the blocks; the PDF only renders them.
@@ -24,6 +30,8 @@ const PAGE = { w: 612, h: 792, margin: 54, footer: 30 };
 const INK = rgb(0.1, 0.1, 0.12);
 const MUTED = rgb(0.35, 0.35, 0.4);
 const BRAND = rgb(0.6, 0.07, 0.12);
+/** Wine #1A0306, the brand's heading colour. */
+const WINE = rgb(26 / 255, 3 / 255, 6 / 255);
 const FAIL = rgb(0.68, 0.1, 0.1);
 const WARN = rgb(0.55, 0.36, 0.0);
 const PASS = rgb(0.1, 0.45, 0.2);
@@ -49,10 +57,56 @@ export function toWinAnsi(s: string): string {
 
 /* ── Content ────────────────────────────────────────────────────────────── */
 
-export type BlockStyle = "brand" | "title" | "meta" | "muted" | "grade" | "h2" | "body" | "small" | "fine" | "pass" | "warn" | "fail" | "rule";
+export type BlockStyle =
+  | "brand"
+  | "title"
+  | "meta"
+  | "muted"
+  | "grade"
+  | "h2"
+  | "body"
+  | "small"
+  | "fine"
+  | "pass"
+  | "warn"
+  | "fail"
+  | "rule"
+  | "image"
+  | "links";
 
-/** keep: room to reserve before the block so a heading is not left alone at the foot of a page. */
-export type Block = { text: string; style: BlockStyle; indent?: number; gap?: number; keep?: number };
+export type BrandImage = "header" | "signature";
+/** One piece of a links line; with a url it is drawn as a clickable link. */
+export type LinkPart = { text: string; url?: string };
+
+/**
+ * keep: room to reserve before the block so a heading is not left alone at the foot of a page.
+ * An "image" block draws a brand image full width (its text is the description);
+ * a "links" block draws its parts on one line, each with a url clickable.
+ */
+export type Block = {
+  text: string;
+  style: BlockStyle;
+  indent?: number;
+  gap?: number;
+  keep?: number;
+  image?: BrandImage;
+  links?: LinkPart[];
+};
+
+/** The link line under the signature card (red-rose-doc-brand). Images are not clickable, so this line is. */
+export const CONTACT_LINKS: LinkPart[] = [
+  { text: "Book a 30-min strategy call", url: BOOKING_URL || "https://ro.am/ronrose/meeting" },
+  { text: "941-206-4709", url: PHONE_HREF },
+  { text: "rrose@redrosetechnologies.com", url: "mailto:rrose@redrosetechnologies.com" },
+  { text: "redrosetechnologies.com", url: `${SITE_URL}/` },
+];
+
+/** The document confidentiality notice, worded as the brand kit has it. */
+export const CONFIDENTIALITY_NOTICE =
+  "Red Rose Technologies Confidentiality Notice: This document is intended solely for the individual or organization it was prepared for. It may contain information that is proprietary, privileged or confidential. If you received it in error, please notify Red Rose Technologies at rrose@redrosetechnologies.com and delete all copies.";
+
+/** Middle dot between links, as in the email signature. */
+const LINK_SEPARATOR = `  ${String.fromCharCode(0xb7)}  `;
 
 export type ReportInput = {
   result: WebsiteCheckResult;
@@ -63,9 +117,9 @@ export type ReportInput = {
 const STATUS_WORD: Record<SiteCheckStatus, string> = {
   pass: "Pass",
   warn: "Needs attention",
-  fail: "Fail",
-  skipped: "Not run",
-  error: "Could not check",
+  fail: "At risk",
+  skipped: "Not measured",
+  error: "Not measured",
 };
 const STATUS_STYLE: Record<SiteCheckStatus, BlockStyle> = { pass: "pass", warn: "warn", fail: "fail", skipped: "muted", error: "muted" };
 
@@ -130,7 +184,7 @@ export function reportBlocks(input: ReportInput): Block[] {
   const b: Block[] = [];
   const add = (text: string, style: BlockStyle, opts: Omit<Block, "text" | "style"> = {}) => b.push({ text, style, ...opts });
 
-  add("Red Rose Technologies", "brand", { gap: 2 });
+  add("Red Rose Technologies. IT and security for healthcare practices. Website check report.", "image", { image: "header", gap: 16 });
   add("Complimentary Practice Website Check", "title", { gap: 6 });
   add(`Website: ${r.host}`, "meta", { gap: 0 });
   if (printable(input.practice)) add(`Practice: ${input.practice}`, "meta", { gap: 0 });
@@ -218,23 +272,29 @@ export function reportBlocks(input: ReportInput): Block[] {
 
   add("How to reach us", "h2", { gap: 6, keep: 90 });
   add("A member from our team will reach out to go through these results with you and answer questions.", "body", { gap: 4 });
-  add(`Call us at ${PHONE_DISPLAY}.`, "body", { gap: 2 });
   add(`Red Rose Studio builds and looks after practice websites: ${STUDIO_URL}`, "body", { gap: 10 });
-  add(SITE_RESULT_DISCLAIMER, "small", { gap: 2 });
-  add(`Red Rose Technologies LLC, ${SITE_URL.replace("https://", "")}`, "small", { gap: 0 });
+  add(SITE_RESULT_DISCLAIMER, "small", { gap: 8 });
+  add("", "rule");
+  add(
+    "Signature card: Ron Rose, Founder and Chief Technology Officer, Red Rose Technologies. 941-206-4709 (call or text).",
+    "image",
+    { image: "signature", gap: 8, keep: 40 }
+  );
+  add(CONTACT_LINKS.map((l) => l.text).join(LINK_SEPARATOR), "links", { links: CONTACT_LINKS, gap: 10 });
+  add(CONFIDENTIALITY_NOTICE, "fine", { gap: 0 });
   return b;
 }
 
 /* ── Rendering ──────────────────────────────────────────────────────────── */
 
 type Look = { size: number; bold: boolean; color: RGB };
-const LOOK: Record<Exclude<BlockStyle, "rule">, Look> = {
+const LOOK: Record<Exclude<BlockStyle, "rule" | "image" | "links">, Look> = {
   brand: { size: 11, bold: true, color: BRAND },
-  title: { size: 20, bold: true, color: INK },
+  title: { size: 20, bold: true, color: WINE },
   meta: { size: 11, bold: false, color: INK },
   muted: { size: 11, bold: false, color: MUTED },
   grade: { size: 16, bold: true, color: INK },
-  h2: { size: 14, bold: true, color: INK },
+  h2: { size: 14, bold: true, color: WINE },
   body: { size: 10.5, bold: false, color: INK },
   small: { size: 10, bold: false, color: MUTED },
   fine: { size: 8.5, bold: false, color: MUTED },
@@ -243,7 +303,7 @@ const LOOK: Record<Exclude<BlockStyle, "rule">, Look> = {
   fail: { size: 11.5, bold: true, color: FAIL },
 };
 
-type Ctx = { doc: PDFDocument; page: PDFPage; y: number; font: PDFFont; bold: PDFFont };
+type Ctx = { doc: PDFDocument; page: PDFPage; y: number; font: PDFFont; bold: PDFFont; images: Record<BrandImage, PDFImage> };
 
 function newPage(ctx: Ctx) {
   ctx.page = ctx.doc.addPage([PAGE.w, PAGE.h]);
@@ -286,7 +346,57 @@ export function wrap(text: string, font: PDFFont, size: number, width: number): 
   return lines;
 }
 
+/** A clickable link over the area just drawn. */
+function addLink(ctx: Ctx, url: string, x: number, y: number, width: number, height: number) {
+  const annot = ctx.doc.context.obj({
+    Type: "Annot",
+    Subtype: "Link",
+    Rect: [x, y, x + width, y + height],
+    Border: [0, 0, 0],
+    A: { Type: "Action", S: "URI", URI: PDFString.of(url) },
+  });
+  ctx.page.node.addAnnot(ctx.doc.context.register(annot));
+}
+
+function drawImage(ctx: Ctx, block: Block) {
+  const img = ctx.images[block.image ?? "header"];
+  const width = PAGE.w - PAGE.margin * 2;
+  const height = (width * img.height) / img.width;
+  ensure(ctx, height + (block.keep ?? 0));
+  ctx.page.drawImage(img, { x: PAGE.margin, y: ctx.y - height, width, height });
+  ctx.y -= height + (block.gap ?? 4);
+}
+
+function drawLinks(ctx: Ctx, block: Block) {
+  const size = 9.5;
+  const lh = size * 1.5;
+  const right = PAGE.w - PAGE.margin;
+  const sepWidth = ctx.font.widthOfTextAtSize(LINK_SEPARATOR, size);
+  let x = PAGE.margin;
+  ensure(ctx, lh);
+  (block.links ?? []).forEach((part, i) => {
+    const text = toWinAnsi(part.text);
+    const width = ctx.font.widthOfTextAtSize(text, size);
+    if (i > 0) {
+      if (x + sepWidth + width > right) {
+        ctx.y -= lh;
+        ensure(ctx, lh);
+        x = PAGE.margin;
+      } else {
+        ctx.page.drawText(LINK_SEPARATOR, { x, y: ctx.y - size, size, font: ctx.font, color: MUTED });
+        x += sepWidth;
+      }
+    }
+    ctx.page.drawText(text, { x, y: ctx.y - size, size, font: ctx.font, color: part.url ? BRAND : INK });
+    if (part.url) addLink(ctx, part.url, x, ctx.y - size - 2, width, size + 4);
+    x += width;
+  });
+  ctx.y -= lh + (block.gap ?? 4);
+}
+
 function draw(ctx: Ctx, block: Block) {
+  if (block.style === "image") return drawImage(ctx, block);
+  if (block.style === "links") return drawLinks(ctx, block);
   if (block.style === "rule") {
     ensure(ctx, 12);
     ctx.page.drawLine({
@@ -323,6 +433,10 @@ export async function buildWebsiteReportPdf(input: ReportInput): Promise<Uint8Ar
     y: PAGE.h - PAGE.margin,
     font: await doc.embedFont(StandardFonts.Helvetica),
     bold: await doc.embedFont(StandardFonts.HelveticaBold),
+    images: {
+      header: await doc.embedPng(REPORT_HEADER_PNG),
+      signature: await doc.embedPng(REPORT_SIGNATURE_PNG),
+    },
   };
 
   for (const block of reportBlocks(input)) draw(ctx, block);
