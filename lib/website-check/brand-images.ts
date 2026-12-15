@@ -6,8 +6,9 @@
  * 2x for a 672 px column):
  *   header:    rr_brand.py header --title "Website check report"
  *   signature: rr_brand.py signature  (Ron's Outlook signature card, vCard QR)
- * To refresh after the Outlook signature changes, re-render both and replace
- * the strings below.
+ * The signature card is shared with the security check report, whose header
+ * banner is in lib/security-check/brand-images.ts. To refresh after the
+ * Outlook signature changes, re-render and replace the strings below.
  */
 
 /** Wine banner: logo tile, name, tagline and "WEBSITE CHECK REPORT". 1344 x 264 px. */

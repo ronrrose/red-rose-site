@@ -3,10 +3,17 @@ import { RESULT_DISCLAIMER, REVIEW_BADGE, type ScanResult } from "@/lib/security
 import { QUIZ, QUIZ_TIE_IN, scoreQuiz, type QuizAnswers } from "@/lib/security-check/quiz";
 import { BOOKING_URL, PHONE_DISPLAY, PRIMARY_CTA_LABEL, SITE_URL } from "@/lib/site-config";
 import { OFFERS } from "@/lib/security-check/offers";
+import { SECURITY_REPORT_HEADER_PNG } from "@/lib/security-check/brand-images";
+import { REPORT_SIGNATURE_PNG } from "@/lib/website-check/brand-images";
+import { CONFIDENTIALITY_NOTICE, CONTACT_LINKS, WINE, drawBrandImage, drawLinkLine } from "@/lib/report-brand";
 
 /**
  * The emailed report, built in-house with pdf-lib (MIT, pure JavaScript, no
  * service call). Standard Helvetica, so no font files ship with the function.
+ *
+ * Red Rose document brand (red-rose-doc-brand): the wine header banner opens
+ * page 1, and the report closes with Ron's signature card, a line of
+ * clickable links and the confidentiality notice.
  */
 
 const PAGE = { w: 612, h: 792, margin: 54 };
@@ -72,6 +79,8 @@ function text(ctx: Ctx, s: string, opts: { size?: number; bold?: boolean; color?
   ctx.y -= opts.gap ?? 4;
 }
 
+const COLUMN = { left: PAGE.margin, width: PAGE.w - PAGE.margin * 2 };
+
 function rule(ctx: Ctx) {
   ensure(ctx, 12);
   ctx.page.drawLine({
@@ -107,9 +116,10 @@ export async function buildReportPdf(input: ReportInput): Promise<Uint8Array> {
     bold: await doc.embedFont(StandardFonts.HelveticaBold),
   };
   const { scan } = input;
+  const ensureRoom = (needed: number) => ensure(ctx, needed);
 
-  text(ctx, "Red Rose Technologies", { size: 11, bold: true, color: BRAND, gap: 2 });
-  text(ctx, "Complimentary Practice Security Check", { size: 20, bold: true, gap: 6 });
+  drawBrandImage(ctx, await doc.embedPng(SECURITY_REPORT_HEADER_PNG), { ...COLUMN, ensure: ensureRoom, gap: 16 });
+  text(ctx, "Complimentary Practice Security Check", { size: 20, bold: true, color: WINE, gap: 6 });
   text(ctx, `Website: ${scan.host}`, { size: 11, gap: 0 });
   text(ctx, `Practice: ${input.practice}`, { size: 11, gap: 0 });
   text(ctx, `Prepared for: ${input.preparedFor}`, { size: 11, gap: 0 });
@@ -119,7 +129,7 @@ export async function buildReportPdf(input: ReportInput): Promise<Uint8Array> {
   text(ctx, RESULT_DISCLAIMER, { size: 10, color: MUTED, gap: 10 });
   rule(ctx);
 
-  text(ctx, scan.findings.length ? "What to fix first" : "What we found", { size: 14, bold: true, gap: 6 });
+  text(ctx, scan.findings.length ? "What to fix first" : "What we found", { size: 14, bold: true, color: WINE, gap: 6 });
   if (!scan.findings.length) text(ctx, "No problems turned up in the public signals we check.", { gap: 8 });
   scan.findings.forEach((f, i) => {
     ensure(ctx, 70);
@@ -133,7 +143,7 @@ export async function buildReportPdf(input: ReportInput): Promise<Uint8Array> {
   }
   rule(ctx);
 
-  text(ctx, "Every check", { size: 14, bold: true, gap: 6 });
+  text(ctx, "Every check", { size: 14, bold: true, color: WINE, gap: 6 });
   scan.checks.forEach((c, i) => {
     ensure(ctx, 40);
     text(ctx, `${i + 1}. ${c.label}: ${STATUS_WORD[c.status]}`, { bold: true, size: 11, color: STATUS_COLOR[c.status], gap: 2 });
@@ -145,7 +155,7 @@ export async function buildReportPdf(input: ReportInput): Promise<Uint8Array> {
   if (input.quiz && Object.keys(input.quiz).length) {
     const q = scoreQuiz(input.quiz);
     rule(ctx);
-    text(ctx, `Shadow AI Risk Check: ${q.level} risk`, { size: 14, bold: true, gap: 6 });
+    text(ctx, `Shadow AI Risk Check: ${q.level} risk`, { size: 14, bold: true, color: WINE, gap: 6 });
     text(ctx, QUIZ_TIE_IN, { size: 10.5, gap: 6 });
     q.topRisks.forEach((r, i) => {
       text(ctx, `${i + 1}. ${r.title}`, { bold: true, size: 11, gap: 2 });
@@ -160,7 +170,7 @@ export async function buildReportPdf(input: ReportInput): Promise<Uint8Array> {
   }
 
   rule(ctx);
-  text(ctx, "Next step", { size: 14, bold: true, gap: 6 });
+  text(ctx, "Next step", { size: 14, bold: true, color: WINE, gap: 6 });
   text(ctx, `Book a complimentary 30-minute review of your results: ${BOOKING_URL}`, { gap: 2 });
   text(ctx, `Or call us at ${PHONE_DISPLAY}.`, { gap: 6 });
   for (const o of OFFERS) {
@@ -171,7 +181,7 @@ export async function buildReportPdf(input: ReportInput): Promise<Uint8Array> {
   ctx.y -= 8;
 
   rule(ctx);
-  text(ctx, "What this check did", { size: 12, bold: true, gap: 4 });
+  text(ctx, "What this check did", { size: 12, bold: true, color: WINE, gap: 4 });
   text(
     ctx,
     "Passive checks only. We read what any visitor or mail server can see in public: the homepage, its redirects, and public DNS records for email. Nothing else on the site was requested.",
@@ -181,8 +191,11 @@ export async function buildReportPdf(input: ReportInput): Promise<Uint8Array> {
   for (const r of reqs) text(ctx, `${r.method} ${r.url}: ${r.status ?? r.error ?? "no answer"}`, { size: 8.5, color: MUTED, gap: 0 });
   text(ctx, `Plus ${scan.requests.length - reqs.length} DNS lookups for email records.`, { size: 8.5, color: MUTED, gap: 8 });
   text(ctx, REVIEW_BADGE, { size: 9.5, bold: true, gap: 2 });
-  text(ctx, RESULT_DISCLAIMER, { size: 9.5, color: MUTED, gap: 2 });
-  text(ctx, `Red Rose Technologies LLC, ${SITE_URL.replace("https://", "")}`, { size: 9.5, color: MUTED });
+  text(ctx, RESULT_DISCLAIMER, { size: 9.5, color: MUTED, gap: 8 });
+
+  drawBrandImage(ctx, await doc.embedPng(REPORT_SIGNATURE_PNG), { ...COLUMN, ensure: ensureRoom, gap: 8, keep: 40, ruleAbove: true });
+  drawLinkLine(ctx, CONTACT_LINKS, { ...COLUMN, ensure: ensureRoom, gap: 10, size: 9.5, link: BRAND, text: INK, separator: MUTED });
+  text(ctx, CONFIDENTIALITY_NOTICE, { size: 8.5, color: MUTED, gap: 0 });
 
   return doc.save();
 }
