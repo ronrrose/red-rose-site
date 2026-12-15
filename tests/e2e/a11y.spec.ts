@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import fixture from "./fixtures/scan-result.json";
+import { frameBeforeResults } from "./slow-frame";
 
 /**
  * Rose Standard Gate 1: zero serious or critical axe violations, and no
@@ -57,7 +58,10 @@ test("complimentary security check: results, lead form and quiz pass axe", async
   await expect(page.getByText("Tick the box to confirm you own or manage this domain and authorize the check.", { exact: true })).toBeVisible();
 
   await page.getByLabel(/I own or manage this domain/).check();
+  await frameBeforeResults(page);
   await page.getByRole("button", { name: "Run the complimentary check" }).click();
+  // Focus moves to the result heading, even when the next frame comes before the results are drawn.
+  await expect(page.locator("#results-heading")).toBeFocused();
   await expect(page.getByRole("heading", { name: "What to fix first" })).toBeVisible();
   await expect(page.getByText("This complimentary check covers public signals only. It is not a full security assessment or a HIPAA compliance determination.", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Reviewed by Red Rose Technologies, verified in Anthropic's Cyber Verification Program (Defense Access)", { exact: true })).toBeVisible();

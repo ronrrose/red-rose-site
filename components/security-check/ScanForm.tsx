@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { flushSync } from "react-dom";
 import { Loader2, ArrowRight } from "lucide-react";
 import { AUTHORIZATION_TEXT } from "@/lib/security-check/types";
 import { useSecurityCheck } from "@/components/security-check/SecurityCheckState";
@@ -46,18 +47,20 @@ export default function ScanForm() {
         setError({ field: res.status === 400 ? "domain" : "form", message: data?.error ?? "The check could not run just now. Please try again." });
         return;
       }
-      setScan({
-        scanId: data.scanId,
-        result: data.result,
-        signature: data.signature ?? null,
-        note: data.cached ? data.message : null,
-        followups: data.followups === true,
-      });
-      requestAnimationFrame(() => {
-        const el = document.getElementById("results-heading");
-        el?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-        el?.focus({ preventScroll: true });
-      });
+      // Draw the results now, then move focus to them. Waiting a frame was not enough: on a slow device the frame
+      // can come before React has drawn the results, and focus stayed on the form.
+      flushSync(() =>
+        setScan({
+          scanId: data.scanId,
+          result: data.result,
+          signature: data.signature ?? null,
+          note: data.cached ? data.message : null,
+          followups: data.followups === true,
+        })
+      );
+      const heading = document.getElementById("results-heading");
+      heading?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      heading?.focus({ preventScroll: true });
     } catch {
       setError({ field: "form", message: "The check could not run just now. Check your connection and try again." });
     } finally {

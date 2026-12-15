@@ -1,4 +1,5 @@
 import { test, expect, type Page, type Route } from "@playwright/test";
+import { frameBeforeResults } from "./slow-frame";
 import AxeBuilder from "@axe-core/playwright";
 import {
   SITE_AUTHORIZATION_TEXT,
@@ -230,9 +231,10 @@ test("progress, then results with every status, in the contract's order", async 
   await expect(page.locator('#check-form [role="status"][aria-live="polite"]')).toContainText("This can take up to a minute.");
   await expect(page.getByRole("button", { name: "Checking your website" })).toBeDisabled();
   expect(await axe(page)).toEqual([]);
+  await frameBeforeResults(page);
   release();
 
-  // Results: focus moves to the result heading.
+  // Results: focus moves to the result heading, even when the next frame comes before the results are drawn.
   const heading = page.locator("#results-heading");
   await expect(heading).toBeFocused();
   await expect(heading).toContainText("www.smiledental-example.com");

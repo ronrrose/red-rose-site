@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { flushSync } from "react-dom";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { SITE_AUTHORIZATION_TEXT, type WebsiteCheckRequest, type WebsiteCheckResponse } from "@/lib/website-check/types";
 import { useWebsiteCheck } from "@/components/website-check/WebsiteCheckState";
@@ -95,12 +96,12 @@ export default function CheckForm() {
         if (res.status === 400) domainRef.current?.focus();
         return;
       }
-      setCheck({ result: data.result, signature: data.signature ?? null, note: data.message ?? null });
-      requestAnimationFrame(() => {
-        const el = document.getElementById("results-heading");
-        el?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-        el?.focus({ preventScroll: true });
-      });
+      // Draw the results now, then move focus to them. Waiting a frame was not enough: on a slow device the frame
+      // can come before React has drawn the results, and focus stayed on the form.
+      flushSync(() => setCheck({ result: data.result, signature: data.signature ?? null, note: data.message ?? null }));
+      const heading = document.getElementById("results-heading");
+      heading?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      heading?.focus({ preventScroll: true });
     } catch (err) {
       const aborted = err instanceof DOMException && err.name === "AbortError";
       setError({ field: "form", message: aborted ? MESSAGES.timeout : MESSAGES.offline });
