@@ -11,6 +11,7 @@ import {
   checkInSchema,
   checkInRateLimited,
 } from "@/lib/check-in";
+import { ipAddress } from "@vercel/functions";
 
 /**
  * POST /api/check-in: a client's private check-in, sent to Ron.
@@ -24,7 +25,7 @@ import {
 const FAILED = `Not sent. Your answers are still here; try again, or call us at ${PHONE_DISPLAY}.`;
 
 export async function POST(req: NextRequest) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.ip || "unknown";
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || ipAddress(req) || "unknown";
   if (checkInRateLimited(ip)) {
     return NextResponse.json({ error: `Too many check-ins at once. Call us at ${PHONE_DISPLAY}.` }, { status: 429 });
   }

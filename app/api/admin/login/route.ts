@@ -6,6 +6,7 @@ import {
   createSessionToken,
   sessionCookieOptions,
 } from "@/lib/admin/session";
+import { ipAddress } from "@vercel/functions";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -27,7 +28,7 @@ function withinRateLimit(ip: string): boolean {
 }
 
 export async function POST(req: NextRequest) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.ip || "unknown";
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || ipAddress(req) || "unknown";
 
   if (!withinRateLimit(ip)) {
     return NextResponse.json({ error: "Too many attempts. Wait a few minutes." }, { status: 429 });

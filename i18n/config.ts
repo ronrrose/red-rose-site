@@ -8,3 +8,8 @@ export const locales = ["en"] as const;
 export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = "en";
+
+/** Route segments arrive as plain strings; this narrows one to a known locale. */
+export function isLocale(value: string): value is Locale {
+  return (locales as readonly string[]).includes(value);
+}

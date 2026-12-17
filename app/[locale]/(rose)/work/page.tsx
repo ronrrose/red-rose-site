@@ -1,3 +1,6 @@
+/* eslint-disable @next/next/no-html-link-for-pages --
+   The contact links go from the redesigned (rose) layout to a classic page, a different
+   root layout, so they stay plain: moving between root layouts needs a full page load. */
 /* eslint-disable @next/next/no-img-element --
    The screenshots are WebP files encoded and decode-checked ahead of time
    (content/work/sites.ts), served as they are with srcset, like the rest of
@@ -15,7 +18,8 @@ const TITLE = "Websites we build and look after";
 const DESCRIPTION =
   "Live websites Red Rose Studio built or looks after each month, for clients and our own brands, with desktop and phone screenshots and links.";
 
-export async function generateMetadata({ params }: { params: { locale: Locale } }): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+  const params = await paramsPromise;
   return {
     title: TITLE,
     description: DESCRIPTION,

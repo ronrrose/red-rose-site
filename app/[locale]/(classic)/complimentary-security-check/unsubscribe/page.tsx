@@ -9,7 +9,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function UnsubscribePage({ searchParams }: { searchParams: { t?: string } }) {
+export default async function UnsubscribePage({ searchParams: searchParamsPromise }: { searchParams: Promise<{ t?: string }> }) {
+  const searchParams = await searchParamsPromise;
   return (
     <section className="section-padding pt-32 md:pt-44" aria-labelledby="unsub-heading">
       <div className="container-site max-w-2xl">

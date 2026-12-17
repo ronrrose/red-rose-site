@@ -7,10 +7,11 @@ import { SITE_URL } from "@/lib/site-config";
 
 /** Keyword landing page. Copy and claims live in lib/keyword-pages.ts. */
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: Locale };
+  params: Promise<{ locale: Locale }>;
 }): Promise<Metadata> {
+  const params = await paramsPromise;
   return {
     title: page.title,
     description: page.description,

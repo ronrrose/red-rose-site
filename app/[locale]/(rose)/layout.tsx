@@ -10,7 +10,6 @@ import type { Viewport } from "next";
 import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
 import ReloadIfSoftNavigated from "@/components/rose/ReloadIfSoftNavigated";
-import type { Locale } from "@/i18n/config";
 
 // Self-hosted at build time (the CSP allows fonts from this origin only).
 const display = Red_Hat_Display({ subsets: ["latin"], variable: "--font-rh-display", display: "swap" });
@@ -52,13 +51,14 @@ const MODULES = [
   "/assets/site/focus-guard.js", // keeps keyboard focus clear of the fixed header and Rose
 ];
 
-export default function RoseLayout({
+export default async function RoseLayout({
   children,
-  params,
+  params: paramsPromise,
 }: {
   children: ReactNode;
-  params: { locale: Locale };
+  params: Promise<{ locale: string }>;
 }) {
+  const params = await paramsPromise;
   return (
     <html
       lang={params.locale}

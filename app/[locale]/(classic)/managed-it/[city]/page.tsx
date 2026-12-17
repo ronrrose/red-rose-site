@@ -6,7 +6,7 @@ import { cities, getCityBySlug } from "@/lib/city-data";
 import CityLandingContent from "./CityLandingContent";
 
 interface CityPageProps {
-  params: { locale: Locale; city: string };
+  params: Promise<{ locale: Locale; city: string }>;
 }
 
 // Unknown city slugs get the branded 404 rather than an on-demand render.
@@ -18,7 +18,8 @@ export async function generateStaticParams() {
   );
 }
 
-export async function generateMetadata({ params }: CityPageProps): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: CityPageProps): Promise<Metadata> {
+  const params = await paramsPromise;
   const city = getCityBySlug(params.city);
   if (!city) return {};
 
@@ -36,7 +37,8 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
   };
 }
 
-export default function CityPage({ params }: CityPageProps) {
+export default async function CityPage({ params: paramsPromise }: CityPageProps) {
+  const params = await paramsPromise;
   const city = getCityBySlug(params.city);
   if (!city) notFound();
 

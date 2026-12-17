@@ -4,10 +4,11 @@ import { CONTACT_EMAIL, PHONE_DISPLAY } from "@/lib/site-config";
 import type { Locale } from "@/i18n/config";
 
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: Locale };
+  params: Promise<{ locale: Locale }>;
 }): Promise<Metadata> {
+  const params = await paramsPromise;
   return {
     title: "Terms of Service",
     description:

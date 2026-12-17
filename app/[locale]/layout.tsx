@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { locales, type Locale } from "@/i18n/config";
+import { isLocale, locales } from "@/i18n/config";
 
 /*
  * The locale segment only checks the locale. Each route group renders its own
@@ -18,14 +18,15 @@ export async function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export default function LocaleSegmentLayout({
+export default async function LocaleSegmentLayout({
   children,
-  params,
+  params: paramsPromise,
 }: {
   children: ReactNode;
-  params: { locale: Locale };
+  params: Promise<{ locale: string }>;
 }) {
-  if (!locales.includes(params.locale)) {
+  const params = await paramsPromise;
+  if (!isLocale(params.locale)) {
     notFound();
   }
   return children;

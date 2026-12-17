@@ -1,3 +1,6 @@
+/* eslint-disable @next/next/no-html-link-for-pages --
+   This 404 page has its own <html>, outside the site's layouts, so its links stay plain:
+   moving between root layouts needs a full page load. */
 import type { Metadata } from "next";
 import SpotTheHackEmbed from "@/components/SpotTheHackEmbed";
 import { PRIMARY_CTA_LABEL } from "@/lib/site-config";

@@ -26,10 +26,11 @@ const PATH = "/dental-it/lakewood-ranch";
  */
 
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: Locale };
+  params: Promise<{ locale: Locale }>;
 }): Promise<Metadata> {
+  const params = await paramsPromise;
   const title = "Dental IT Support in Lakewood Ranch, FL";
   const description =
     "Dental IT support in Lakewood Ranch, Florida for Dentrix, Eaglesoft, Open Dental and Curve Dental. 24/7 monitoring, backup, HIPAA aware security and a signed BAA. No contracts, no hidden fees.";

@@ -6,7 +6,8 @@ import html from "@/content/rose/home.html";
 
 // Same search terms as the previous homepage, cut to fit search results: title 61 characters,
 // description 152 (the gate scan warns past 65 and 165).
-export async function generateMetadata({ params }: { params: { locale: Locale } }): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+  const params = await paramsPromise;
   return {
     title: { absolute: "Medical & Dental IT and Cybersecurity | Red Rose Technologies" },
     description:

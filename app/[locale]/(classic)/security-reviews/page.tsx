@@ -42,7 +42,8 @@ import {
  * components/Hero.tsx), so no framer-motion and no Reveal on this page.
  */
 
-export async function generateMetadata({ params }: { params: { locale: Locale } }): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+  const params = await paramsPromise;
   return {
     title: { absolute: TITLE },
     description: DESCRIPTION,
