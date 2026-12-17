@@ -18,7 +18,8 @@ import { RESULT_DISCLAIMER } from "@/lib/security-check/types";
  * beyond Ron's rule that managed IT is quoted after the complimentary checkup.
  */
 
-export async function generateMetadata({ params }: { params: { locale: Locale } }): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+  const params = await paramsPromise;
   return {
     title: "HIPAA-Focused IT and Security for Dental Practices",
     description:

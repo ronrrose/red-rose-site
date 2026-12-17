@@ -4,6 +4,7 @@ import { z } from "zod";
 import { PHONE_DISPLAY } from "@/lib/site-config";
 import { createLead } from "@/lib/leads/create-lead";
 import { SMS_CONSENT_TEXT } from "@/lib/consent";
+import { ipAddress } from "@vercel/functions";
 
 /**
  * Lazily construct the Resend client.
@@ -212,7 +213,7 @@ export async function POST(req: NextRequest) {
   try {
     const ip =
       req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-      req.ip ||
+      ipAddress(req) ||
       "unknown";
     if (!rateLimit(ip)) {
       return NextResponse.json(

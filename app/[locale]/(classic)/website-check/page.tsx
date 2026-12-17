@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { localeAlternates, pageOpenGraph } from "@/lib/metadata";
 import type { Locale } from "@/i18n/config";
 import FaqList from "@/components/FaqList";
@@ -8,7 +9,8 @@ import CheckForm from "@/components/website-check/CheckForm";
 import ResultsSection, { TalkLink } from "@/components/website-check/ResultsSection";
 import { SITE_CHECK_LABELS, SITE_RESULT_DISCLAIMER } from "@/lib/website-check/types";
 
-export async function generateMetadata({ params }: { params: { locale: Locale } }): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+  const params = await paramsPromise;
   return {
     title: { absolute: "Complimentary Website Check for Practices | Red Rose" },
     description:
@@ -173,9 +175,9 @@ export default function WebsiteCheckPage() {
           <p className="mt-10 max-w-3xl border-t border-line pt-6 text-sm leading-relaxed text-secondary [text-wrap:pretty]">
             We never ask for patient information. We record the website address, the time and the authorization you
             ticked, and we keep your name and contact details only if you ask for the report. Our{" "}
-            <a href="/privacy" className="font-semibold text-accent underline underline-offset-4 hover:no-underline">
+            <Link href="/privacy" className="font-semibold text-accent underline underline-offset-4 hover:no-underline">
               privacy policy
-            </a>{" "}
+            </Link>{" "}
             has the details.
           </p>
         </div>
@@ -195,12 +197,12 @@ export default function WebsiteCheckPage() {
             </p>
             <p className="mt-4 text-sm text-secondary">
               Also see the{" "}
-              <a
+              <Link
                 href="/complimentary-security-check"
                 className="font-semibold text-accent underline underline-offset-4 hover:no-underline"
               >
                 complimentary security check
-              </a>{" "}
+              </Link>{" "}
               for your website and email settings.
             </p>
           </div>

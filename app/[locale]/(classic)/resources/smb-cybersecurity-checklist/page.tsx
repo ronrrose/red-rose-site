@@ -4,10 +4,11 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: Locale };
+  params: Promise<{ locale: Locale }>;
 }): Promise<Metadata> {
+  const params = await paramsPromise;
   return {
     title: "The SMB Cybersecurity Checklist: 12 Things to Do Before You Get Hacked",
     description:

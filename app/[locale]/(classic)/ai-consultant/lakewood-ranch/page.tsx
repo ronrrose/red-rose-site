@@ -26,10 +26,11 @@ const PATH = "/ai-consultant/lakewood-ranch";
  */
 
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: Locale };
+  params: Promise<{ locale: Locale }>;
 }): Promise<Metadata> {
+  const params = await paramsPromise;
   const title = "AI Consultant in Lakewood Ranch, FL";
   const description =
     "Red Rose Technologies is an AI and automation consultancy in Lakewood Ranch, Florida. We find where your business loses time and money first, then automate only the parts that should be automated.";

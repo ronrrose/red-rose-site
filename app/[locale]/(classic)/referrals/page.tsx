@@ -7,10 +7,11 @@ import { SITE_URL } from "@/lib/site-config";
 
 /** Referral program (option D, approved by Ron 2026-12-12). Copy lives in lib/referral-program.ts. */
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: Locale };
+  params: Promise<{ locale: Locale }>;
 }): Promise<Metadata> {
+  const params = await paramsPromise;
   return {
     title: page.title,
     description: page.description,

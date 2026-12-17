@@ -3,7 +3,7 @@ import "../../globals.css";
 import { NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 import { Inter } from "next/font/google";
-import { locales, type Locale } from "@/i18n/config";
+import { isLocale } from "@/i18n/config";
 import ThemeProvider from "@/components/ThemeProvider";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
@@ -22,14 +22,15 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
  */
 export default async function LocaleLayout({
   children,
-  params,
+  params: paramsPromise,
 }: {
   children: ReactNode;
-  params: { locale: Locale };
+  params: Promise<{ locale: string }>;
 }) {
+  const params = await paramsPromise;
   const { locale } = params;
 
-  if (!locales.includes(locale)) {
+  if (!isLocale(locale)) {
     notFound();
   }
 

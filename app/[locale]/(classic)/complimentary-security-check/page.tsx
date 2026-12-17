@@ -14,7 +14,8 @@ import { ReviewCta } from "@/components/security-check/ScanResults";
 import { QUIZ_TIE_IN } from "@/lib/security-check/quiz";
 import { RESULT_DISCLAIMER } from "@/lib/security-check/types";
 
-export async function generateMetadata({ params }: { params: { locale: Locale } }): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+  const params = await paramsPromise;
   return {
     title: "Complimentary Practice Security Check",
     description:

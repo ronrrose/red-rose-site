@@ -8,7 +8,6 @@ import type { SecurityCheckStore } from "@/lib/security-check/store";
 export function clientIp(req: NextRequest): string {
   return (
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    req.ip ||
     req.headers.get("x-real-ip") ||
     "unknown"
   );

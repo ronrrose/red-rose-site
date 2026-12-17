@@ -4,7 +4,8 @@ import type { Locale } from "@/i18n/config";
 import RosePage from "@/components/rose/RosePage";
 import html from "@/content/rose/studio.html";
 
-export async function generateMetadata({ params }: { params: { locale: Locale } }): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+  const params = await paramsPromise;
   return {
     title: { absolute: "Red Rose Studio: Websites and Marketing for Practices" },
     description:

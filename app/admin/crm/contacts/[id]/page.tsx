@@ -13,7 +13,8 @@ import SetupNotice from "@/app/admin/crm/SetupNotice";
 
 export const dynamic = "force-dynamic";
 
-export default async function ContactPage({ params }: { params: { id: string } }) {
+export default async function ContactPage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise;
   if (!isDbConfigured()) return <SetupNotice />;
 
   // Ids are bigserial. Reject anything else before it reaches the query.
