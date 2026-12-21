@@ -69,9 +69,9 @@ test.describe("Rose on a phone (390x844)", () => {
     await page.waitForTimeout(1800);
     expect(await dock(page), "on the first screen").toMatchObject({ on: false, visible: false });
 
-    // past the first screen and past Rose in the hero, with no form under her corner
+    // past the first screen and the hero, with no form under her corner (Rose herself is in the three-teams section)
     const past = await page.evaluate(() => {
-      const hero = document.querySelector("[data-rose]")!.getBoundingClientRect();
+      const hero = document.querySelector("main > section.hero")!.getBoundingClientRect();
       return Math.ceil(Math.max(window.innerHeight, hero.bottom + window.scrollY)) + 40;
     });
     await scrollToY(page, past);
