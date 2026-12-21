@@ -104,12 +104,17 @@ export const SITE_URL = "https://www.redrosetechnologies.com";
  * Technology Solution, Pune" (nebulatechsol.co.in) to logged-out visitors, so
  * it was not ours and told answer engines the wrong entity is us. Ron gave the
  * LLC's correct Facebook page on 2026-12-13.
+ *
+ * Added 2026-12-21: the LLC's claimed Yelp page (Red Rose Technologies, 8433
+ * Enterprise Cir, Bradenton, (941) 206-4709). The homepage reviews section
+ * links it as "Find us on Yelp", never as a request for reviews (Yelp's rules).
  */
 export const GOOGLE_BUSINESS_PROFILE_URL = "https://maps.google.com/?cid=5775578853837261386";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/red-rose-technologies-llc";
 export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=100069184922451";
+export const YELP_URL = "https://www.yelp.com/biz/red-rose-technologies-bradenton";
 
-export const PROFILE_URLS: string[] = [GOOGLE_BUSINESS_PROFILE_URL, LINKEDIN_URL, FACEBOOK_URL];
+export const PROFILE_URLS: string[] = [GOOGLE_BUSINESS_PROFILE_URL, LINKEDIN_URL, FACEBOOK_URL, YELP_URL];
 
 /* ── IndexNow ─────────────────────────────────────────────────────────────
  * Submitting a URL to IndexNow pushes it to Bing and Yandex within minutes

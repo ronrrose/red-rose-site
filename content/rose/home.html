@@ -116,6 +116,12 @@
   /* Below 1024px the grid stacks and a photo frame has no row height to stretch to (it measured 0px, so the
      photo vanished on tablets and phones). Stacked, each photo frame takes a ratio of its own. */
   @media (max-width: 1023px) { .frame--photo:has(> .frame__img, > picture) { --ratio: 66%; } #ron .frame--photo { --ratio: 100%; } }
+  /* Google reviews (Ron, 2026-12-21): quoted as written, no review schema (Google treats it as self-serving) */
+  .reviews__card .reviews__stars { color: #b8860b; letter-spacing: 2px; font-size: 18px; line-height: 1; margin: 0; }
+  .reviews__card blockquote { margin: 0; color: var(--ink); font-size: var(--t-body); line-height: 1.55; flex: 1; }
+  .reviews__card figcaption { margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
+  .reviews__card figcaption strong { display: block; color: var(--ink); font-weight: 500; }
+  .reviews__cta { margin-top: var(--s-8); }
 </style>
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -226,6 +232,36 @@
           <blockquote>We've worked with Ron since 2011. He built out our enterprise network for over 115 staff members, and it's still running strong today.</blockquote>
           <div class="person"><span><span class="person__name">Jonathan Hill</span><span class="person__role">MIS Director, Hollywood Nonprofit</span></span></div>
         </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews" data-rose-say="Our clients rate us 5.0 on Google." aria-labelledby="reviews-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="reviews-h">Rated 5.0 on Google</h2>
+        <p>Three Google reviews as of December 2026, quoted as written. Read them in full on Google, and find us on Yelp.</p>
+      </div>
+      <div class="grid" style="row-gap: var(--s-6)">
+        <figure class="card reviews__card span-4">
+          <p class="reviews__stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <blockquote>Ron Rose from Red Rose Technologies is a consummate professional. ... We really appreciate that he offers the convenience of scheduling consultations with him and consistently delivers an excellent turnaround time. ... We couldn&rsquo;t be happier and would absolutely recommend him to others!</blockquote>
+          <figcaption><strong>Nancy Figueroa</strong>Tax practice client, Google review</figcaption>
+        </figure>
+        <figure class="card reviews__card span-4">
+          <p class="reviews__stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <blockquote>Their AI support is knowledgeable and practical. They helped us put AI tools to work in ways that made a real difference in our daily operations, without the hype. ... That kind of personal support is rare.</blockquote>
+          <figcaption><strong>Brian Sookhai</strong>Google review</figcaption>
+        </figure>
+        <figure class="card reviews__card span-4">
+          <p class="reviews__stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <blockquote>Excellent service! Their team is always professional, responsive, and willing to help with anything we need. They provide reliable technology solutions and are always there to support us.</blockquote>
+          <figcaption><strong>Katherin Suarez Ruiz</strong>Google review</figcaption>
+        </figure>
+      </div>
+      <div class="btn-row reviews__cta">
+        <a class="btn btn--primary" href="https://maps.google.com/?cid=5775578853837261386" target="_blank" rel="noopener">Read our Google reviews</a>
+        <a class="btn btn--secondary" href="https://www.yelp.com/biz/red-rose-technologies-bradenton" target="_blank" rel="noopener">Find us on Yelp</a>
       </div>
     </div>
   </section>

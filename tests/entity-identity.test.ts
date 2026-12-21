@@ -46,11 +46,12 @@ describe("business identity schema", () => {
     expect(urls.filter((u) => /linkedin\.com\/company\/red-rose-technologies\/?$/.test(u))).toEqual([]);
   });
 
-  it("links the LinkedIn and Facebook pages Ron confirmed as ours (2026-12-12, Facebook corrected 2026-12-13)", () => {
+  it("links the LinkedIn, Facebook and Yelp pages Ron confirmed as ours (2026-12-12, Facebook corrected 2026-12-13, Yelp added 2026-12-21)", () => {
     expect(business().sameAs).toEqual([
       "https://maps.google.com/?cid=5775578853837261386",
       "https://www.linkedin.com/company/red-rose-technologies-llc",
       "https://www.facebook.com/profile.php?id=100069184922451",
+      "https://www.yelp.com/biz/red-rose-technologies-bradenton",
     ]);
   });
 

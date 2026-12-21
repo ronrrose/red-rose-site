@@ -143,6 +143,7 @@ about what any client will get:
 - Google Business Profile: https://maps.google.com/?cid=5775578853837261386
 - LinkedIn: https://www.linkedin.com/company/red-rose-technologies-llc
 - Facebook: https://www.facebook.com/profile.php?id=100069184922451
+- Yelp: https://www.yelp.com/biz/red-rose-technologies-bradenton
 - Rose, the host in the videos on redrosetechnologies.com, is an AI-generated
   host, not a real person or an employee. The site labels her as AI-generated
   wherever she appears. Questions go to the Red Rose team at (941) 206-4709.
