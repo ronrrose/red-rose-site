@@ -57,6 +57,9 @@ function isGibberish(text: string): boolean {
   const words = text.split(/\s+/);
   for (const word of words) {
     if (word.length < 4) continue;
+    // An all-caps word is an acronym (HIPAA, MSP, CPAP), not a random string, so it is skipped.
+    // "HIPAA paperwork" from the homepage checkup was being dropped as gibberish (2026-12-21).
+    if (!/[a-z]/.test(word)) continue;
     const midCaps = (word.slice(1).match(/[A-Z]/g) || []).length;
     if (midCaps >= 2 && midCaps / word.length > 0.3) return true;
   }
