@@ -73,10 +73,8 @@
 
   @media (max-width: 1023px) {
     /* one column: Rose gets her own full height below the buttons, the card sits left of her, never on her */
-    main > .hero:has(.rose) { height: auto; min-height: 100svh; }   /* the hero grows to hold her, never runs into the next section */
-    main > .hero:has(.rose) { overflow-x: clip; }   /* her beam and floor ring sit off-centre here: clip them at the screen edge so the page never scrolls sideways */
-    main > .hero:has(.rose) > .wrap, main > .hero:has(.rose) > .wrap > .hero-text { height: auto; }
-    .rose { --shift: 120px; flex: none; min-height: 0; height: auto; margin-top: 40px; }
+        main > section:has(.rose) { overflow-x: clip; }   /* her beam and floor ring sit off-centre here: clip them at the screen edge so the page never scrolls sideways */
+        .rose { --shift: 120px; flex: none; min-height: 0; height: auto; margin-top: 40px; }
     .rose__figure { height: 560px; margin-left: calc(var(--shift) * 2); }
     .rose__beam, .rose__base { left: calc(50% + var(--shift)); }
     .rose__bubble { left: 0; top: 64px; width: 230px; }
@@ -122,6 +120,36 @@
   .reviews__card figcaption { margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
   .reviews__card figcaption strong { display: block; color: var(--ink); font-weight: 500; }
   .reviews__cta { margin-top: var(--s-8); }
+  /* Threat first (Ron, 2026-12-21): the hero leads with what can shut a practice down, with sourced numbers only */
+  .hero-stats { align-self: center; display: grid; gap: var(--s-4); padding: var(--s-6); }
+  .hero-stats .t-label { margin: 0; }
+  .hero-stats__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+  .hero-stats__list li { display: grid; grid-template-columns: minmax(6.5rem, max-content) 1fr; gap: var(--s-4); align-items: baseline; padding-top: var(--s-4); border-top: 1px solid var(--line); }
+  .hero-stats__list li:first-child { border-top: 0; padding-top: 0; }
+  .hero-stats__num { font: 600 clamp(1.75rem, 3vw, 2.25rem)/1.1 var(--font-display, inherit); color: var(--p-accent); white-space: nowrap; }
+  .hero-stats__src { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+  .hero-stats__src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 1023px) { .hero-stats { margin-top: var(--s-8); } }
+  @media (max-width: 479px) { .hero-stats__list li { grid-template-columns: 1fr; gap: var(--s-1); } }
+  .threat { display: flex; flex-direction: column; gap: var(--s-3); }
+  .threat > * { margin: 0; }
+  .threat h3 { font-size: var(--t-h4, 1.25rem); line-height: 1.25; }
+  .threat__fix { margin-top: auto !important; padding-top: var(--s-3); border-top: 1px solid var(--line); font-size: var(--t-small); }
+  .lockdown { margin: 0; padding: 0; list-style: none; }
+  .lockdown .rows__value { font-weight: 600; color: var(--p-accent); }
+  /* Rose now stands in the three-teams section, beside the front door she talks about */
+  #doors .rose__figure { height: min(calc(100svh - 160px), 640px); }
+  /* the checkup's three questions: one tap each */
+  .choice { grid-column: 1 / -1; border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--s-2); }
+  .choice legend { padding: 0; margin-bottom: var(--s-2); font-size: var(--t-small); font-weight: 500; }
+  .choice__opts { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .choice__opts label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4); border: 1px solid var(--line-strong); border-radius: 999px;
+    font-size: var(--t-small); font-weight: 500; cursor: pointer; transition: background-color .2s cubic-bezier(.22,1,.36,1), border-color .2s cubic-bezier(.22,1,.36,1); }
+  .choice__opts label:hover { border-color: var(--p-accent); }
+  .choice__opts input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .choice__opts label:has(input:checked) { background: var(--p-accent); border-color: var(--p-accent); color: #fff; }
+  .choice__opts label:has(input:focus-visible) { outline: 2px solid var(--p-accent); outline-offset: 2px; }
+  .checkup__next[hidden] { display: none; }
 </style>
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -146,7 +174,7 @@
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#start">How we start</a></div>
+      <div class="nav__item"><a class="nav__link" href="#lockdown">Lockdown</a></div>
       <div class="nav__item"><a class="nav__link" href="#results">Results</a></div>
       <div class="nav__item"><a class="nav__link" href="#ron">About</a></div>
     </nav>
@@ -163,49 +191,75 @@
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Lakewood Ranch, Florida</p>
-        <h1 id="hero-h">IT and security for healthcare practices</h1>
-        <p class="hero__lead">We find where your practice is losing time and money, then secure and automate what matters. Your call goes to our team, led by Ron Rose, who holds the HIPAA Security Specialist credential.</p>
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>IT and security for healthcare practices, Lakewood Ranch, Florida</p>
+        <h1 id="hero-h">One phished email can close your practice for a week</h1>
+        <p class="hero__lead">Most health data breaches now start with hacking, and a staff mailbox is a common way in. Our team, led by HIPAA Security Specialist Ron Rose, locks down your email, backups and computers so your practice stays open and your patient data stays private.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#checkup">Book a complimentary IT checkup<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#doors">See the three teams</a>
+          <a class="btn btn--secondary" href="#lockdown">See what we lock down</a>
         </div>
       </div>
-            <div class="rose span-6 start-7" data-rose data-enter-media>
-        <div class="rose__beam" aria-hidden="true"></div>
-        <div class="rose__base" aria-hidden="true"></div>
-        <div class="rose__figure">
-          <picture><source type="image/avif" srcset="/img/rose-still-420.avif 420w, /img/rose-still-626.avif 626w" sizes="(max-width: 639px) 235px, (max-width: 1023px) 274px, 372px"><img src="/img/rose-still.png?v=10" width="626" height="1280" alt="Rose, the AI-generated host of Red Rose Technologies, in a red suit" fetchpriority="high"></picture>
-          <video playsinline preload="none" aria-hidden="true" tabindex="-1"><track kind="captions" src="/rose/rose-house.vtt" srclang="en" label="English"></video>
-          <button type="button" data-rose-play aria-label="Play Rose's 28-second tour, with captions"></button>
-        </div>
-        <div class="rose__bubble">
-          <p class="rose__tag">Rose, AI-generated host</p>
-          <p class="rose__line" data-rose-line aria-live="polite">Hi, I'm Rose. May I give you a 28-second tour?</p>
-          <div class="rose__actions" data-rose-actions>
-            <button class="btn btn--primary" type="button" data-rose-play>Play the 28-second tour</button>
-          </div>
-        </div>
-      </div>
+      <aside class="hero-stats card span-6 start-7" data-enter-media aria-labelledby="stats-h">
+        <p class="t-label" id="stats-h">What practices are up against</p>
+        <ul class="hero-stats__list">
+          <li><span class="hero-stats__num">800+</span><span>large health data breaches were reported to HHS in 2025, the most in any year. About 4 in 5 were hacking.</span></li>
+          <li><span class="hero-stats__num">1 in 4</span><span>of those breaches involved a staff email account someone broke into.</span></li>
+          <li><span class="hero-stats__num">About 5</span><span>US dental businesses a month were posted on ransomware leak sites, October 2025 to September 2026.</span></li>
+        </ul>
+        <p class="hero-stats__src">Sources: <a href="https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf" target="_blank" rel="noopener">HHS breach portal</a>; HIPAA Journal's analysis of that portal; ransomware leak-site tracking published by dental IT researchers.</p>
+      </aside>
     </div></div>
   </section>
 
-  <section class="section" id="doors" data-rose-say="Three teams, one front door. The IT and security team signs your BAA." aria-labelledby="doors-h">
+  <section class="section" id="threats" data-rose-say="Three ways a practice gets shut down, and what we do about each." aria-labelledby="threats-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="threats-h">Three ways a practice gets shut down</h2>
+        <p>What each one does to a practice, and what we put in place so it does not happen to yours.</p>
+      </div>
+      <div class="grid" style="row-gap: var(--s-6)">
+        <article class="card threat span-4">
+          <p class="t-label">Email takeover</p>
+          <h3>Someone signs in as your front desk</h3>
+          <p>A stolen password opens a staff mailbox: years of referrals, lab results and billing, and invoices sent from your own address.</p>
+          <p class="threat__fix"><strong>What we do:</strong> two-step sign-in on every mailbox, phishing filters, and an alert when someone signs in from somewhere new.</p>
+        </article>
+        <article class="card threat span-4">
+          <p class="t-label">Ransomware lockout</p>
+          <h3>Monday morning, every screen is locked</h3>
+          <p>Schedules, charts and imaging are out of reach. Patients are rescheduled until you pay or restore.</p>
+          <p class="threat__fix"><strong>What we do:</strong> security software on every computer that alerts our team, and backups we restore on a test so you know they work.</p>
+        </article>
+        <article class="card threat span-4">
+          <p class="t-label">Vendor breach</p>
+          <h3>A company you trust is breached</h3>
+          <p>A software or IT vendor with access to your systems is hacked, and your patient data goes with it.</p>
+          <p class="threat__fix"><strong>What we do:</strong> a list of every vendor that touches patient data, a signed BAA from each, and access removed when it is no longer needed.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lockdown" data-rose-say="The Practice Lockdown: six safeguards, in order." aria-labelledby="lockdown-h">
     <div class="wrap grid">
       <div class="span-5">
         <div class="section-head">
-          <h2 id="doors-h">Three teams behind one front door</h2>
-          <p>Each team has its own people, access and agreement. The IT and security team signs your BAA.</p>
+          <h2 id="lockdown-h">The Practice Lockdown</h2>
+          <p>Six safeguards we put in place first, in this order. The complimentary IT checkup shows which ones your practice already has, and the Red Rose Shield plan keeps them running.</p>
         </div>
-        <ul class="rows">
-          <li><a class="rows__name link" href="/studio">Red Rose Studio</a><p>Your website, search listings and marketing.</p><span class="rows__value">Websites</span></li>
-          <li><a class="rows__name link" href="/managed-it">Red Rose Shield</a><p>Help desk, network, backups, security and HIPAA.</p><span class="rows__value">IT and security</span></li>
-          <li><a class="rows__name link" href="/ai-clinics">Red Rose Labs</a><p>AI for the phones, the front desk and the paperwork.</p><span class="rows__value">Automation</span></li>
-        </ul>
-        <p class="t-small muted">Active security incident? Immediate response: <a class="link" href="tel:+19412064709">(941) 206-4709</a></p>      </div>
-      <div class="frame frame--photo span-6 start-7" data-moment="photo-push">
-        <picture><source type="image/avif" srcset="/assets/img/photo-estate-640.avif 640w, /assets/img/photo-estate-960.avif 960w, /assets/img/photo-estate-1280.avif 1280w, /assets/img/photo-estate-1600.avif 1600w, /assets/img/photo-estate-1920.avif 1920w" sizes="(max-width: 1023px) 100vw, 800px"><img class="frame__img" src="/assets/img/photo-estate-1280.jpg" srcset="/assets/img/photo-estate-640.jpg 640w, /assets/img/photo-estate-960.jpg 960w, /assets/img/photo-estate-1280.jpg 1280w, /assets/img/photo-estate-1600.jpg 1600w, /assets/img/photo-estate-1920.jpg 1920w" sizes="(max-width: 1023px) 100vw, 800px" width="1280" height="854" alt="A modern white house at dusk, its lit front path leading to the front door" loading="lazy" decoding="async" data-source="unsplash" data-subject="a front door"></picture>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#checkup">Book a complimentary IT checkup</a>
+          <a class="btn btn--secondary" href="/managed-it">See the Shield plan</a>
+        </div>
       </div>
+      <ol class="rows lockdown span-6 start-7">
+        <li><span class="rows__name">Two-step sign-in everywhere</span><p>Every mailbox, remote login and admin account.</p><span class="rows__value">1</span></li>
+        <li><span class="rows__name">Backups that are tested</span><p>We restore from them on a schedule, not just run them.</p><span class="rows__value">2</span></li>
+        <li><span class="rows__name">Security software on every computer</span><p>Endpoint protection that reports to our team.</p><span class="rows__value">3</span></li>
+        <li><span class="rows__name">Phishing training for your staff</span><p>Short lessons and practice emails, so the front desk spots the fake.</p><span class="rows__value">4</span></li>
+        <li><span class="rows__name">A HIPAA security risk assessment</span><p>Written down, with what to fix first.</p><span class="rows__value">5</span></li>
+        <li><span class="rows__name">BAAs in place</span><p>From us and from every vendor that touches patient data.</p><span class="rows__value">6</span></li>
+      </ol>
     </div>
   </section>
 
@@ -287,6 +341,38 @@
     </div>
   </section>
 
+  <section class="section" id="doors" data-rose-say="Three teams, one front door. Play my tour any time." aria-labelledby="doors-h">
+    <div class="wrap grid">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="doors-h">Three teams behind one front door</h2>
+          <p>Each team has its own people, access and agreement. The IT and security team signs your BAA.</p>
+        </div>
+        <ul class="rows">
+          <li><a class="rows__name link" href="/studio">Red Rose Studio</a><p>Your website, search listings and marketing.</p><span class="rows__value">Websites</span></li>
+          <li><a class="rows__name link" href="/managed-it">Red Rose Shield</a><p>Help desk, network, backups, security and HIPAA.</p><span class="rows__value">IT and security</span></li>
+          <li><a class="rows__name link" href="/ai-clinics">Red Rose Labs</a><p>AI for the phones, the front desk and the paperwork.</p><span class="rows__value">Automation</span></li>
+        </ul>
+        <p class="t-small muted">Active security incident? Immediate response: <a class="link" href="tel:+19412064709">(941) 206-4709</a></p>      </div>
+            <div class="rose span-6 start-7" data-rose>
+        <div class="rose__beam" aria-hidden="true"></div>
+        <div class="rose__base" aria-hidden="true"></div>
+        <div class="rose__figure">
+          <picture><source type="image/avif" srcset="/img/rose-still-420.avif 420w, /img/rose-still-626.avif 626w" sizes="(max-width: 639px) 235px, (max-width: 1023px) 274px, 372px"><img src="/img/rose-still.png?v=10" width="626" height="1280" alt="Rose, the AI-generated host of Red Rose Technologies, in a red suit" loading="lazy" decoding="async"></picture>
+          <video playsinline preload="none" aria-hidden="true" tabindex="-1"><track kind="captions" src="/rose/rose-house.vtt" srclang="en" label="English"></video>
+          <button type="button" data-rose-play aria-label="Play Rose's 28-second tour, with captions"></button>
+        </div>
+        <div class="rose__bubble">
+          <p class="rose__tag">Rose, AI-generated host</p>
+          <p class="rose__line" data-rose-line aria-live="polite">Hi, I'm Rose. May I give you a 28-second tour?</p>
+          <div class="rose__actions" data-rose-actions>
+            <button class="btn btn--primary" type="button" data-rose-play>Play the 28-second tour</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="faq" data-rose-say="Questions practices ask us first." aria-labelledby="faq-h">
     <div class="wrap grid">
       <div class="span-4">
@@ -302,17 +388,27 @@
     </div>
   </section>
 
-  <section class="section" id="checkup" data-rose-say="Tell us about your practice and a member from our team will reach out." aria-labelledby="checkup-h">
+  <section class="section" id="checkup" data-rose-say="Three taps and your name. Our team will reach out." aria-labelledby="checkup-h">
     <div class="wrap grid">
       <div class="span-5">
         <div class="section-head">
-          <h2 id="checkup-h">Tell us about your practice</h2>
-          <p>A member from our team will reach out to you shortly to set a time for the checkup, at your office or on a video call. There is no charge and nothing to sign.</p>
+          <h2 id="checkup-h">Book your complimentary IT checkup</h2>
+          <p>Three taps and your name. A member from our team will reach out shortly to set a time, at your office or on a video call. There is no charge and nothing to sign.</p>
         </div>
+        <p class="t-small muted">Rather pick a time yourself? <a class="link" href="https://ro.am/ronrose/meeting" target="_blank" rel="noopener">Book on our calendar</a>.</p>
         <p class="t-small muted">Prefer to speak directly? Monday to Friday, 8am to 6pm Eastern: <a class="link" href="tel:+19412064709">(941) 206-4709</a></p>
       </div>
       <div class="span-6 start-7">
                 <form class="form" action="/api/contact" method="post" data-checkup-form data-recaptcha-key="__RECAPTCHA_SITE_KEY__" data-sent="Your checkup request is in. A member from our team will reach out to you shortly." novalidate>
+          <fieldset class="choice"><legend>What kind of practice?</legend>
+            <div class="choice__opts"><label><input type="radio" name="practiceType" value="Dental" aria-describedby="f-type-err">Dental</label><label><input type="radio" name="practiceType" value="Medical" aria-describedby="f-type-err">Medical</label><label><input type="radio" name="practiceType" value="Other healthcare" aria-describedby="f-type-err">Other healthcare</label><label><input type="radio" name="practiceType" value="Not healthcare" aria-describedby="f-type-err">Not healthcare</label></div>
+            <p class="field__error" id="f-type-err" hidden>Pick one.</p></fieldset>
+          <fieldset class="choice"><legend>How many computers?</legend>
+            <div class="choice__opts"><label><input type="radio" name="computers" value="1 to 5" aria-describedby="f-computers-err">1 to 5</label><label><input type="radio" name="computers" value="6 to 15" aria-describedby="f-computers-err">6 to 15</label><label><input type="radio" name="computers" value="16 to 40" aria-describedby="f-computers-err">16 to 40</label><label><input type="radio" name="computers" value="More than 40" aria-describedby="f-computers-err">More than 40</label></div>
+            <p class="field__error" id="f-computers-err" hidden>Pick one.</p></fieldset>
+          <fieldset class="choice"><legend>What worries you most?</legend>
+            <div class="choice__opts"><label><input type="radio" name="worry" value="Email and phishing" aria-describedby="f-worry-err">Email and phishing</label><label><input type="radio" name="worry" value="Ransomware and backups" aria-describedby="f-worry-err">Ransomware and backups</label><label><input type="radio" name="worry" value="HIPAA paperwork" aria-describedby="f-worry-err">HIPAA paperwork</label><label><input type="radio" name="worry" value="Slow or broken IT" aria-describedby="f-worry-err">Slow or broken IT</label></div>
+            <p class="field__error" id="f-worry-err" hidden>Pick one.</p></fieldset>
           <div class="field"><label for="f-first">First name</label>
             <input id="f-first" name="firstName" type="text" autocomplete="given-name" required aria-describedby="f-first-err">
             <p class="field__error" id="f-first-err" hidden>Write your first name.</p></div>
@@ -325,15 +421,13 @@
           <div class="field"><label for="f-phone">Phone (optional)</label>
             <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-err">
             <p class="field__error" id="f-phone-err" hidden>Write a phone number with its area code.</p></div>
-          <div class="field"><label for="f-practice">Practice name</label>
-            <input id="f-practice" name="practice" type="text" autocomplete="organization" required aria-describedby="f-practice-err">
+          <div class="field field--full"><label for="f-practice">Practice name (optional)</label>
+            <input id="f-practice" name="practice" type="text" autocomplete="organization" aria-describedby="f-practice-err">
             <p class="field__error" id="f-practice-err" hidden>Write the name of your practice.</p></div>
-          <div class="field"><label for="f-worry">What should we look at first</label>
-            <input id="f-worry" name="message" type="text" autocomplete="off" aria-describedby="f-worry-err">
-            <p class="field__error" id="f-worry-err" hidden>Write a few words.</p></div>
           <p class="sr-only" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></p>
           <div class="btn-row"><button class="btn btn--primary" type="submit">Book a complimentary IT checkup</button></div>
           <p class="form__status" role="status" data-form-status></p>
+          <p class="checkup__next" data-after-sent hidden>Want a time now? <a class="link" href="https://ro.am/ronrose/meeting" target="_blank" rel="noopener">Pick one on our calendar</a>.</p>
         </form>
       </div>
     </div>
@@ -387,7 +481,7 @@
 </aside>
 
 <script>
-  // Rose: idle in the hero, talks in place (cut-out film, captions in her bubble), then follows in the corner.
+  // Rose: idle in the three-teams section, talks in place (cut-out film, captions in her bubble), and follows in the corner once the first screen has gone.
   {
     const rose = document.querySelector('[data-rose]');
     const v = rose.querySelector('video'), line = rose.querySelector('[data-rose-line]'), acts = rose.querySelector('[data-rose-actions]');
@@ -423,13 +517,13 @@
       line.textContent = "Book a complimentary IT checkup, or take a look around. I'll be right here.";
       setActs('<a class="btn btn--primary" href="#checkup">Book a complimentary IT checkup</a><button class="btn btn--secondary" type="button" data-rose-play>Replay</button>');
     });
-    window.roseReplay = () => { document.getElementById('top').scrollIntoView({ behavior: still() ? 'auto' : 'smooth' }); v.currentTime = 0; setTimeout(play, still() ? 0 : 600); };
+    window.roseReplay = () => { rose.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'center' }); v.currentTime = 0; setTimeout(play, still() ? 0 : 600); };
 
     // A link ending in ?rose=play (Ron's email signature) starts the tour on arrival.
     // Browsers hold back sound until a tap, so if they refuse she plays muted with her captions and offers sound.
     if (new URLSearchParams(location.search).get('rose') === 'play' && !still()) {
       const playing = () => { rose.classList.add('is-playing'); setActs('<button class="btn btn--secondary" type="button" data-rose-play>Pause</button>'); };
-      v.src = SRC; started = true;
+      rose.scrollIntoView({ block: 'center' }); v.src = SRC; started = true;
       v.play().then(playing).catch(() => {
         v.muted = true;
         v.play().then(() => {
@@ -443,7 +537,7 @@
     // the dock
     const dock = document.querySelector('[data-rose-dock]'), say = dock.querySelector('[data-dock-say]'), dl = dock.querySelector('[data-dock-line]'),
           da = dock.querySelector('[data-dock-actions]'), me = dock.querySelector('[data-dock-me]');
-    let hidden = false, ready = false, timer; // ready: the hero (and Rose in it) is behind you
+    let hidden = false, ready = false, timer; // ready: the hero and Rose's own spot are both out of view
     const show = (text, withActions) => { dl.textContent = text; da.hidden = !withActions; say.hidden = false; me.setAttribute('aria-expanded', 'true');
       clearTimeout(timer); if (!withActions) timer = setTimeout(() => { say.hidden = true; me.setAttribute('aria-expanded', 'false'); }, 5000); };
     // Where Rose may sit (site audit, 2026-12-14). On the small-Rose screens she waits until the first screen has
@@ -466,10 +560,14 @@
     addEventListener('scroll', queue, { passive: true });
     addEventListener('resize', queue);
     if (window.ResizeObserver) new ResizeObserver(queue).observe(document.body);
-    new IntersectionObserver(([e]) => {
-      ready = !e.isIntersecting; place();
-      if (!e.isIntersecting && !v.paused) v.pause(), rose.classList.remove('is-playing'), setActs('<button class="btn btn--primary" type="button" data-rose-play>Keep going</button>');
-    }, { threshold: 0.15 }).observe(rose);
+    // she docks once both the hero and her own spot in the three-teams section are out of view
+    const heroEl = document.querySelector('main > .hero'), inView = new Map();
+    const seen = new IntersectionObserver(es => {
+      es.forEach(e => inView.set(e.target, e.isIntersecting));
+      ready = ![...inView.values()].some(Boolean); place();
+      if (inView.get(rose) === false && !v.paused) v.pause(), rose.classList.remove('is-playing'), setActs('<button class="btn btn--primary" type="button" data-rose-play>Keep going</button>');
+    }, { threshold: 0.15 });
+    seen.observe(rose); if (heroEl) seen.observe(heroEl);
     const said = new Set();
     const sayObs = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting || hidden || still() || !matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches || said.has(e.target.id) || !dock.classList.contains('is-on')) return;
