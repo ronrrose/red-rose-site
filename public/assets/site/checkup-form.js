@@ -14,6 +14,7 @@ for (const form of document.querySelectorAll('form[data-checkup-form]')) {
   const status = form.querySelector('[data-form-status]');
   const button = form.querySelector('[type="submit"]');
   const say = text => { if (status) status.textContent = text || ''; };
+  // a radio group's RadioNodeList gives the checked option's value
   const value = name => (form.elements.namedItem(name)?.value || '').trim();
 
   let recaptchaLoaded = null;
@@ -76,12 +77,21 @@ for (const form of document.querySelectorAll('form[data-checkup-form]')) {
     const wait = setTimeout(() => say(form.dataset.sending || 'Sending'), 300);
 
     const look = value('message');
+    // the homepage asks three one-tap questions (practiceType, computers, worry); the other pages ask what to look at
+    const practice = value('practice'), type = value('practiceType'), computers = value('computers'), worry = value('worry');
     const body = {
       firstName: value('firstName'),
       lastName: value('lastName'),
       email: value('email'),
       phone: value('phone') || undefined,
-      message: [`Practice: ${value('practice')}`, look && `What to look at first: ${look}`].filter(Boolean).join('\n'),
+      businessType: type || undefined,
+      message: [
+        practice && `Practice: ${practice}`,
+        type && `Practice type: ${type}`,
+        computers && `Computers: ${computers}`,
+        worry && `Biggest worry: ${worry}`,
+        look && `What to look at first: ${look}`,
+      ].filter(Boolean).join('\n') || undefined,
       website: form.elements.namedItem('website')?.value || '',
       pageUrl: location.href,
       utm: utm(),
@@ -99,6 +109,9 @@ for (const form of document.querySelectorAll('form[data-checkup-form]')) {
       clearTimeout(wait);
       form.reset();
       say(form.dataset.sent || 'Sent.');
+      // the homepage then offers its calendar link, for a visitor who wants a time now
+      const next = form.querySelector('[data-after-sent]');
+      if (next) next.hidden = false;
     } catch (error) {
       clearTimeout(wait);
       // the API's own reason ("Please enter a valid email address."), else the kit's connection message

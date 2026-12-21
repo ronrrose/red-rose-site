@@ -58,7 +58,7 @@ describe("where Rose may sit (site audit, 2026-12-14)", () => {
   it("never switches her on except through that rule", () => {
     for (const [name, src] of Object.entries(COPIES)) {
       expect({ name, direct: /classList\.(add|toggle)\('is-on'(?!, on\))/.test(src) }).toEqual({ name, direct: false });
-      expect({ name, viaRule: src.includes("ready = true; place();") || src.includes("ready = !e.isIntersecting; place();") }).toEqual({ name, viaRule: true });
+      expect({ name, viaRule: src.includes("ready = true; place();") || src.includes("ready = !e.isIntersecting; place();") || src.includes("ready = ![...inView.values()].some(Boolean); place();") /* home: hero and Rose both out of view (2026-12-21) */ }).toEqual({ name, viaRule: true });
     }
   });
 

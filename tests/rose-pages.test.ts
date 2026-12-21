@@ -129,11 +129,17 @@ describe("redesigned pages: wiring", () => {
     }
   });
 
-  it("keeps Rose's tour in the hero, with no second tour section (Ron, 2026-12-08)", () => {
+  it("keeps one Rose tour, in the three-teams section, with the hero leading on the threat (Ron, 2026-12-21)", () => {
     expect(home).not.toMatch(/id="meet"|rose-stage|\/rose\/walk\//);
-    const hero = home.slice(home.indexOf('<section class="hero'), home.indexOf("</section>", home.indexOf('<section class="hero')));
-    expect(hero).toMatch(/<button[^>]*data-rose-play[^>]*>Play the 28-second tour<\/button>/);
-    expect(hero).toMatch(/rose\/rose-house\.vtt/);
+    const section = (start: string) => home.slice(home.indexOf(start), home.indexOf("</section>", home.indexOf(start)));
+    const hero = section('<section class="hero');
+    expect(hero).not.toContain("data-rose");
+    expect(hero).toContain("hero-stats");
+    const doors = section('id="doors"');
+    expect(doors).toMatch(/<button[^>]*data-rose-play[^>]*>Play the 28-second tour<\/button>/);
+    expect(doors).toMatch(/rose\/rose-house\.vtt/);
+    expect(home.match(/data-rose[ >]/g)?.length).toBe(1);
+    expect(home.match(/Play the 28-second tour/g)?.length).toBe(1);
   });
 
   it("names no Wikimedia photographs: every photo is free to use without a credit line", () => {
@@ -156,12 +162,18 @@ describe("redesigned pages: wiring", () => {
   });
 
   it("posts the checkup form fields the contact API reads", () => {
-    for (const html of [home, shield, studio]) {
+    const expected: [string, string[]][] = [
+      // the homepage: three one-tap questions, then name and email (Ron, 2026-12-21)
+      [home, ["practiceType", "computers", "worry", "firstName", "lastName", "email", "phone", "practice", "website"]],
+      [shield, ["firstName", "lastName", "email", "phone", "practice", "message", "website"]],
+      [studio, ["firstName", "lastName", "email", "phone", "practice", "message", "website"]],
+    ];
+    for (const [html, want] of expected) {
       const form = html.match(/<form[^>]*data-checkup-form[\s\S]*?<\/form>/)?.[0] ?? "";
       expect(form).toContain('action="/api/contact"');
       expect(form).toContain('data-recaptcha-key="__RECAPTCHA_SITE_KEY__"');
-      const names = Array.from(form.matchAll(/name="([^"]+)"/g), (m) => m[1]);
-      expect(names).toEqual(["firstName", "lastName", "email", "phone", "practice", "message", "website"]);
+      const names = Array.from(form.matchAll(/name="([^"]+)"/g), (m) => m[1]).filter((n, i, all) => all.indexOf(n) === i);
+      expect(names).toEqual(want);
     }
     expect(credits).not.toContain("<form");
   });
