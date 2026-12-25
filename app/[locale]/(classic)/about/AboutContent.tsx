@@ -84,6 +84,9 @@ export default function AboutContent() {
               <p>
                 I built Red Rose Technologies to do it differently. We lead with security. We build with compliance. And we teach business owners how to use AI tools that actually make a difference, not just the ones that look good in a demo.
               </p>
+              <p className="text-sm text-faded">
+                Red Rose Technologies LLC (Florida, founded 2019) is not affiliated with Red Rose Technologies Ltd in the UK.
+              </p>
             </div>
           </div>
         </div>
